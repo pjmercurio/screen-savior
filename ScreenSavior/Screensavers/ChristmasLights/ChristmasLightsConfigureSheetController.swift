@@ -151,9 +151,9 @@ final class ChristmasLightsConfigureSheetController: NSObject, NSWindowDelegate 
     }
 
     /// A stand-in for the screen for the bulbs' light to fall on: a
-    /// throwback Mac OS X desktop (Finder window, Dock and all), filling the
-    /// preview and lined up with its top so the menu bar sits under the
-    /// string. Falls back to a plain backdrop if the picture is missing.
+    /// screenshot of a macOS desktop (Finder, Stickies and Calculator
+    /// windows), filling the preview and lined up with its top so the menu
+    /// bar sits under the string. Falls back to a plain backdrop if the picture is missing.
     private static func previewBackground(aspect: CGFloat) -> CGImage? {
         let width = 840, height = max(1, Int(840 * aspect))
         if let url = Bundle.main.url(forResource: "christmaslights_preview", withExtension: "png"),

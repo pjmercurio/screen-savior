@@ -147,6 +147,7 @@
 		D8CE73E321D78026355C1099 /* ChristmasLightsScreensaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = E52F6A5B011863C9A982CAA2 /* ChristmasLightsScreensaver.swift */; };
 		B5A85FDFF9FF0568FB275515 /* ChristmasLightsSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DCCE68E0F53F25B2C2B73ED /* ChristmasLightsSettings.swift */; };
 		90E6F01B9A8A9D7A8B8EE933 /* ChristmasLightsShaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = 02E3A399EF18F5C36933E3E4 /* ChristmasLightsShaders.metal */; };
+		B9413E9FA4388A39C70029B0 /* christmaslights_preview.png in Resources */ = {isa = PBXBuildFile; fileRef = 01A9F6F2970F59130A0C2AC2 /* christmaslights_preview.png */; };
 		DA5AEEDB5680F2A008453188 /* WaterTankConfigureSheetController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B15DCF1A0A0CA041905D5B13 /* WaterTankConfigureSheetController.swift */; };
 		E7C4E1F076179E1CB5C57D3D /* WaterTankFish.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99F1584072A07CA645B6DD33 /* WaterTankFish.swift */; };
 		E6B9450330CC58AB53E4E6F0 /* WaterTankOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F0B7714878F4C15CF320B5F /* WaterTankOverlayView.swift */; };
@@ -303,6 +304,7 @@
 		E52F6A5B011863C9A982CAA2 /* ChristmasLightsScreensaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChristmasLightsScreensaver.swift; sourceTree = "<group>"; };
 		8DCCE68E0F53F25B2C2B73ED /* ChristmasLightsSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChristmasLightsSettings.swift; sourceTree = "<group>"; };
 		02E3A399EF18F5C36933E3E4 /* ChristmasLightsShaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = ChristmasLightsShaders.metal; sourceTree = "<group>"; };
+		01A9F6F2970F59130A0C2AC2 /* christmaslights_preview.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = christmaslights_preview.png; sourceTree = "<group>"; };
 		B15DCF1A0A0CA041905D5B13 /* WaterTankConfigureSheetController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaterTankConfigureSheetController.swift; sourceTree = "<group>"; };
 		99F1584072A07CA645B6DD33 /* WaterTankFish.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaterTankFish.swift; sourceTree = "<group>"; };
 		2F0B7714878F4C15CF320B5F /* WaterTankOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaterTankOverlayView.swift; sourceTree = "<group>"; };
@@ -668,6 +670,7 @@
 				E52F6A5B011863C9A982CAA2 /* ChristmasLightsScreensaver.swift */,
 				8DCCE68E0F53F25B2C2B73ED /* ChristmasLightsSettings.swift */,
 				02E3A399EF18F5C36933E3E4 /* ChristmasLightsShaders.metal */,
+				01A9F6F2970F59130A0C2AC2 /* christmaslights_preview.png */,
 			);
 			path = ChristmasLights;
 			sourceTree = "<group>";
@@ -749,6 +752,7 @@
 			files = (
 				644C03D9C2D89989A8F305C3 /* Assets.xcassets in Resources */,
 				AC44414F44B80F712CF1BF5D /* fenetresvolantes_sheen.png in Resources */,
+				B9413E9FA4388A39C70029B0 /* christmaslights_preview.png in Resources */,
 				72F6B3FFD39A7868E2928797 /* lotsaglass_back.jpg in Resources */,
 				BB06BB1D69BA64FA236496A3 /* lotsaglass_bottom.jpg in Resources */,
 				4293E991AD3CEC84CA04FBD0 /* lotsaglass_front.jpg in Resources */,
