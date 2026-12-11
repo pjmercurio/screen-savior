@@ -69,6 +69,9 @@ with a Debug build — see the script for details.)
     <td align="center" width="33%"><img src="docs/screenshots/pipes.jpg" alt="Pipes"><br><sub><b>Pipes</b></sub></td>
     <td align="center" width="33%"><img src="docs/screenshots/plasma-tunnel.jpg" alt="Plasma Tunnel"><br><sub><b>Plasma Tunnel</b></sub></td>
   </tr>
+  <tr>
+    <td align="center" width="33%"><img src="docs/screenshots/water-tank.jpg" alt="Water Tank"><br><sub><b>Water Tank</b></sub></td>
+  </tr>
 </table>
 <!-- screenshots:end -->
 
