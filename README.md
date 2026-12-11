@@ -180,6 +180,8 @@ Everything is in the menu bar icon:
   (`ScreensaverKind.isHidden`): it's left out of the menu and the random pick.
 - **Options…** — opens settings for whichever screensaver is currently
   selected. Grayed out if that screensaver has no settings.
+- **Open Screen Savior at login** — a checkbox at the bottom of every
+  Options window; it takes effect right away (no need to Save).
 - Move the mouse or press any key to send it home early.
 
 ### Screen Recording permission

@@ -73,6 +73,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         #if DEBUG
         startCaptureIfRequested()
+        snapshotOptionsIfRequested()
         #endif
     }
 
@@ -99,6 +100,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                     }
                     exit(0)
                 }
+            }
+        }
+    }
+
+    /// For checking layouts, debug builds only:
+    /// `-selectedScreensaver <kind> -optionsSnapshot <file.png>` opens that
+    /// screensaver's Options window, saves its contents as a PNG, and quits.
+    private func snapshotOptionsIfRequested() {
+        guard let output = UserDefaults.standard.string(forKey: "optionsSnapshot") else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
+            self?.showOptions()
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                if let content = NSApp.windows.first(where: { $0.isVisible && $0.title.contains("Options") || $0.isKeyWindow })?.contentView,
+                   let rep = content.bitmapImageRepForCachingDisplay(in: content.bounds) {
+                    content.cacheDisplay(in: content.bounds, to: rep)
+                    try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: output))
+                } else {
+                    NSLog("Screen Savior: no Options window to snapshot")
+                }
+                exit(0)
             }
         }
     }
@@ -129,6 +150,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func showOptions() {
         let module = ScreensaverRegistry.module(for: AppSettings.shared.selectedScreensaver)
         guard let window = module.makeConfigureWindow(onSave: {}) else { return }
+        OpenAtLogin.addCheckbox(to: window)
         NSApp.activate(ignoringOtherApps: true)
         window.makeKeyAndOrderFront(nil)
     }

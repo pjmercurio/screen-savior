@@ -69,6 +69,7 @@
 		DB9506B2EFD305A8C515E4AF /* CapturedWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAF4778FB5A6CB34CFA87813 /* CapturedWindow.swift */; };
 		E71640342757055E5571E80D /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1BA55121ACD0827600497C0 /* AppSettings.swift */; };
 		5C5A1E0F9D3B4A7E8C2B1F01 /* SettingsMigration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C5A1E0F9D3B4A7E8C2B1F02 /* SettingsMigration.swift */; };
+		5C5A1E0F9D3B4A7E8C2B1F03 /* OpenAtLogin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C5A1E0F9D3B4A7E8C2B1F04 /* OpenAtLogin.swift */; };
 		EB53D227CEDDDDBA148F3327 /* LatticeScreensaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D0566A8D339D020FB1B38A7 /* LatticeScreensaver.swift */; };
 		EB9B86016D40171AB81DC8EF /* HillsConfigureSheetController.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADA3227321E12A4F59464324 /* HillsConfigureSheetController.swift */; };
 		F17C442BFE46799DFD32EB74 /* circuittex.png in Resources */ = {isa = PBXBuildFile; fileRef = A58EAB12C534B1ACA92F4914 /* circuittex.png */; };
@@ -214,6 +215,7 @@
 		AF56FA22D4452E7D603E3E50 /* LatticeOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LatticeOverlayView.swift; sourceTree = "<group>"; };
 		B1BA55121ACD0827600497C0 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
 		5C5A1E0F9D3B4A7E8C2B1F02 /* SettingsMigration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsMigration.swift; sourceTree = "<group>"; };
+		5C5A1E0F9D3B4A7E8C2B1F04 /* OpenAtLogin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenAtLogin.swift; sourceTree = "<group>"; };
 		B7561FA9EB56AAD59ACAA73D /* shinytex.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = shinytex.png; sourceTree = "<group>"; };
 		BA78365F05F12445F41A08A0 /* LotsaWaterConfigureSheetController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LotsaWaterConfigureSheetController.swift; sourceTree = "<group>"; };
 		C4404F44D3B93A96EEB62D72 /* WaterFieldMapBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaterFieldMapBuilder.swift; sourceTree = "<group>"; };
@@ -454,6 +456,7 @@
 				D013AADFBADC8A77B972EF0B /* AppDelegate.swift */,
 				B1BA55121ACD0827600497C0 /* AppSettings.swift */,
 				5C5A1E0F9D3B4A7E8C2B1F02 /* SettingsMigration.swift */,
+				5C5A1E0F9D3B4A7E8C2B1F04 /* OpenAtLogin.swift */,
 				1E640C09E204197433224F6D /* DesktopBackgroundCapture.swift */,
 				EF191177B1EAF120DD479B4F /* Assets.xcassets */,
 				97EA61A91F886F3AEB96C7FA /* HoverInfoButton.swift */,
@@ -832,6 +835,7 @@
 				4552C9E2142ACDAD3552C6DE /* AppDelegate.swift in Sources */,
 				E71640342757055E5571E80D /* AppSettings.swift in Sources */,
 				5C5A1E0F9D3B4A7E8C2B1F01 /* SettingsMigration.swift in Sources */,
+				5C5A1E0F9D3B4A7E8C2B1F03 /* OpenAtLogin.swift in Sources */,
 				445E7BA708FB605EE7F5CFED /* DesktopBackgroundCapture.swift in Sources */,
 				2E75BB52B0719722EE58006A /* MovingPhotos3DConfigureSheetController.swift in Sources */,
 				5DCBEE2FD6475DCC9FFD6B1A /* MovingPhotos3DController.swift in Sources */,
