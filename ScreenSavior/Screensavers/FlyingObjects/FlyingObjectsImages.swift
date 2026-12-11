@@ -1,5 +1,12 @@
 import Cocoa
 
+/// One picture that flies, and (for bubbles) the picture it bursts into
+/// when it pops.
+struct FlyingObjectsSprite {
+    var image: CGImage
+    var burst: CGImage? = nil
+}
+
 /// Where the pictures of the flying objects come from: the built-in
 /// drawings, or the user's own images in the Flying Objects folder.
 enum FlyingObjectsImages {
@@ -50,22 +57,23 @@ enum FlyingObjectsImages {
     /// The pictures to fly for a choice. "My Images" with an empty folder
     /// (or "Emojis" with no emojis typed) falls back to stars, so there's
     /// always something on screen.
-    static func images(for choice: FlyingObjectsSettings.Choice, emojis: String,
-                       size: Int = FlyingObjectsArt.cellSize) -> [CGImage] {
-        var images: [CGImage]
+    static func sprites(for choice: FlyingObjectsSettings.Choice, emojis: String,
+                        size: Int = FlyingObjectsArt.cellSize) -> [FlyingObjectsSprite] {
+        func plain(_ images: [CGImage]) -> [FlyingObjectsSprite] { images.map { FlyingObjectsSprite(image: $0) } }
+        var sprites: [FlyingObjectsSprite]
         switch choice {
         case .builtIn(let kind):
-            images = kind.images(size: size)
+            sprites = kind.sprites(size: size)
         case .emojis:
-            images = emojiCharacters(in: emojis).prefix(maxImages).compactMap { renderEmoji($0, size: size) }
+            sprites = plain(emojiCharacters(in: emojis).prefix(maxImages).compactMap { renderEmoji($0, size: size) })
         case .mix:
-            images = FlyingObjectsKind.allCases.flatMap { $0.images(size: size) }
-                + emojiCharacters(in: emojis).prefix(maxImages / 2).compactMap { renderEmoji($0, size: size) }
+            sprites = FlyingObjectsKind.allCases.flatMap { $0.sprites(size: size) }
+                + plain(emojiCharacters(in: emojis).prefix(maxImages / 2).compactMap { renderEmoji($0, size: size) })
         case .myImages:
-            images = userImageURLs.prefix(maxImages).compactMap { loadSquare($0, size: size) }
+            sprites = plain(userImageURLs.prefix(maxImages).compactMap { loadSquare($0, size: size) })
         }
-        if images.isEmpty { images = FlyingObjectsKind.stars.images(size: size) }
-        return Array(images.prefix(maxImages))
+        if sprites.isEmpty { sprites = FlyingObjectsKind.stars.sprites(size: size) }
+        return Array(sprites.prefix(maxImages))
     }
 
     /// Each distinct emoji in the text, in order (skin tones, flags and

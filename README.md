@@ -288,7 +288,9 @@ The **Object** pop-up picks what flies:
 
 - **Stars** — plain white points of light, the classic starfield. The default.
 - **Bubbles, Balloons, Leaves** — drawn in code with Core Graphics
-  (`FlyingObjectsArt`), each in a few colors.
+  (`FlyingObjectsArt`), each in a few colors. Bubbles flying toward you pop
+  just before they'd reach the camera, bursting into scraps of film and
+  droplets that fly apart and fade.
 - **Emojis** — whichever emojis you type or paste into the **Emojis** field
   (⌃⌘Space opens the emoji picker), drawn with the system's color emoji
   font. Flags, skin tones and joined emojis work; anything that isn't an

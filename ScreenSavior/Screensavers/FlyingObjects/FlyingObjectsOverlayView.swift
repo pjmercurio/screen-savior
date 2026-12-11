@@ -27,12 +27,12 @@ final class FlyingObjectsOverlayView: ScreensaverOverlayView {
         fatalError("init(coder:) is not supported")
     }
 
-    func configure(images: [CGImage], config: FlyingObjectsRenderer.Config) {
+    func configure(sprites: [FlyingObjectsSprite], config: FlyingObjectsRenderer.Config) {
         mtkView.clearColor = config.background
         let aspect = Float(bounds.width / max(bounds.height, 1))
         guard let device = MTLCreateSystemDefaultDevice(),
               let renderer = FlyingObjectsRenderer(device: device, colorPixelFormat: mtkView.colorPixelFormat,
-                                                   aspect: aspect, images: images, config: config) else {
+                                                   aspect: aspect, sprites: sprites, config: config) else {
             NSLog("Flying Objects: Metal is not available on this system")
             startShow()
             return

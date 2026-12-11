@@ -49,7 +49,7 @@ final class FlyingObjectsPreviewView: NSView {
         let current = generation
         Task { @MainActor [weak self] in
             let images = await Task.detached(priority: .userInitiated) {
-                FlyingObjectsImages.images(for: choice, emojis: emojis)
+                FlyingObjectsImages.sprites(for: choice, emojis: emojis)
             }.value
             self?.install(images, generation: current)
         }
@@ -63,11 +63,11 @@ final class FlyingObjectsPreviewView: NSView {
         show(choice, emojis: emojis, config: config)
     }
 
-    private func install(_ images: [CGImage], generation: Int) {
+    private func install(_ images: [FlyingObjectsSprite], generation: Int) {
         guard generation == self.generation, let config, let device = mtkView.device else { return }
         let aspect = Float(bounds.width / max(bounds.height, 1))
         renderer = FlyingObjectsRenderer(device: device, colorPixelFormat: mtkView.colorPixelFormat,
-                                         aspect: aspect, images: images, config: config)
+                                         aspect: aspect, sprites: images, config: config)
         mtkView.delegate = renderer
         mtkView.isPaused = window == nil || renderer == nil
     }

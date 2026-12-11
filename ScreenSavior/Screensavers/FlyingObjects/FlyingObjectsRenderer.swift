@@ -56,6 +56,10 @@ final class FlyingObjectsRenderer: NSObject, MTKViewDelegate {
         var spinBias: Float
         var scale: Float
         var cell: Int
+        /// For objects that pop (bubbles): the depth they pop at, flying
+        /// toward the camera, and how long ago they popped (nil until then).
+        var popDepth: Float
+        var popAge: Float?
     }
 
     // Depth range of the field; the screen edge is at |x| = z·aspect, |y| = z.
@@ -72,6 +76,11 @@ final class FlyingObjectsRenderer: NSObject, MTKViewDelegate {
     private static let maxShutter: Float = 0.14
     /// The most copies one object's motion-blur trail is drawn with.
     private static let maxBlurSamples = 40
+    /// Poppable objects pop somewhere in this depth range, just before they
+    /// would reach the camera (if they're on screen then).
+    private static let popDepths: ClosedRange<Float> = 0.08...0.16
+    /// How long a pop's burst takes to fly apart and fade, in seconds.
+    private static let popDuration: Float = 0.28
 
     private let device: MTLDevice
     private let commandQueue: MTLCommandQueue
@@ -79,6 +88,8 @@ final class FlyingObjectsRenderer: NSObject, MTKViewDelegate {
     private let sampler: MTLSamplerState
     private let atlas: MTLTexture
     private let cells: [(origin: SIMD2<Float>, size: SIMD2<Float>)]
+    /// For each sprite's cell, the cell of its burst picture (if it pops).
+    private let burstCells: [Int?]
 
     var config: Config {
         didSet { matchCount() }
@@ -87,11 +98,11 @@ final class FlyingObjectsRenderer: NSObject, MTKViewDelegate {
     private var objects: [Object] = []
     private var lastTime: CFTimeInterval?
 
-    init?(device: MTLDevice, colorPixelFormat: MTLPixelFormat, aspect: Float, images: [CGImage], config: Config) {
+    init?(device: MTLDevice, colorPixelFormat: MTLPixelFormat, aspect: Float, sprites: [FlyingObjectsSprite], config: Config) {
         self.device = device
         self.config = config
         self.aspect = aspect
-        guard !images.isEmpty,
+        guard !sprites.isEmpty,
               let queue = device.makeCommandQueue(),
               let library = device.makeDefaultLibrary(),
               let vertexFunction = library.makeFunction(name: "flyingObjectsVertex"),
@@ -123,9 +134,21 @@ final class FlyingObjectsRenderer: NSObject, MTKViewDelegate {
         guard let sampler = device.makeSamplerState(descriptor: samplerDescriptor) else { return nil }
         self.sampler = sampler
 
+        // The atlas holds every sprite, then every burst after them.
+        var images = sprites.map(\.image)
+        var burstCells: [Int?] = []
+        for sprite in sprites {
+            if let burst = sprite.burst {
+                burstCells.append(images.count)
+                images.append(burst)
+            } else {
+                burstCells.append(nil)
+            }
+        }
         guard let (atlas, cells) = Self.makeAtlas(images: images, device: device, queue: queue) else { return nil }
         self.atlas = atlas
         self.cells = cells
+        self.burstCells = burstCells
 
         super.init()
 
@@ -151,7 +174,9 @@ final class FlyingObjectsRenderer: NSObject, MTKViewDelegate {
                       rotation: Float.random(in: 0..<(2 * .pi)),
                       spinBias: Float.random(in: -1...1),
                       scale: Float.random(in: 0.7...1.3),
-                      cell: Int.random(in: 0..<cells.count))
+                      cell: Int.random(in: 0..<burstCells.count),
+                      popDepth: Float.random(in: Self.popDepths),
+                      popAge: nil)
     }
 
     private func step(dt: Float) {
@@ -160,8 +185,20 @@ final class FlyingObjectsRenderer: NSObject, MTKViewDelegate {
             objects[i].rotation += objects[i].spinBias * config.spin * .pi * dt
             switch config.direction {
             case .towardYou:
+                if let age = objects[i].popAge {
+                    // Popped: hold still while the burst flies apart, then start over far away.
+                    objects[i].popAge = age + dt
+                    if age + dt > Self.popDuration {
+                        objects[i] = makeObject(z: Self.far - Float.random(in: 0...0.02))
+                    }
+                    continue
+                }
                 objects[i].position.z -= dz
-                if objects[i].position.z < Self.near {
+                let o = objects[i]
+                if burstCells[o.cell] != nil, o.position.z < o.popDepth,
+                   abs(o.position.x / o.position.z / aspect) < 1, abs(o.position.y / o.position.z) < 1 {
+                    objects[i].popAge = 0
+                } else if o.position.z < Self.near {
                     objects[i] = makeObject(z: Self.far - Float.random(in: 0...0.02))
                 }
             case .awayFromYou:
@@ -185,6 +222,18 @@ final class FlyingObjectsRenderer: NSObject, MTKViewDelegate {
         var out: [FlyingObjectsInstance] = []
         out.reserveCapacity(objects.count * (blur > 0 ? 4 : 1))
         for o in objects.sorted(by: { $0.position.z > $1.position.z }) {
+            if let age = o.popAge, let burst = burstCells[o.cell] {
+                // The burst grows outward and fades.
+                let t = min(1, age / Self.popDuration)
+                let z = o.position.z
+                let grow = 1 + 0.6 * (1 - (1 - t) * (1 - t))
+                let alpha = depthAlpha(z) * pow(1 - t, 1.5)
+                let halfSize = Self.baseHalfSize * config.size * o.scale / z * grow
+                out.append(FlyingObjectsInstance(center: SIMD2(o.position.x / z / aspect, o.position.y / z),
+                                                 halfSize: halfSize, rotation: o.rotation, alpha: alpha,
+                                                 uvOrigin: cells[burst].origin, uvSize: cells[burst].size))
+                continue
+            }
             let cell = cells[o.cell]
             let halfSizeNow = Self.baseHalfSize * config.size * o.scale / o.position.z
             var samples = 1

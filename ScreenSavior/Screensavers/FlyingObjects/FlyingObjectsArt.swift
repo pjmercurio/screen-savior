@@ -21,6 +21,15 @@ enum FlyingObjectsKind: String, CaseIterable {
     func images(size: Int = FlyingObjectsArt.cellSize) -> [CGImage] {
         FlyingObjectsArt.variants(of: self).compactMap { FlyingObjectsArt.render(size: size, draw: $0) }
     }
+
+    /// Every variant, each with the picture it bursts into if it pops
+    /// (bubbles do, just before they'd reach the camera).
+    func sprites(size: Int = FlyingObjectsArt.cellSize) -> [FlyingObjectsSprite] {
+        let bursts = FlyingObjectsArt.bursts(of: self).map { FlyingObjectsArt.render(size: size, draw: $0) }
+        return images(size: size).enumerated().map { i, image in
+            FlyingObjectsSprite(image: image, burst: i < bursts.count ? bursts[i] : nil)
+        }
+    }
 }
 
 /// Core Graphics drawings of the built-in objects. Every drawing works in a
@@ -48,8 +57,7 @@ enum FlyingObjectsArt {
         case .stars:
             return [{ star($0) }]
         case .bubbles:
-            return [rgb(0.5, 0.85, 1.0), rgb(1.0, 0.6, 0.9), rgb(0.7, 0.65, 1.0), rgb(0.6, 1.0, 0.8)]
-                .map { color in { bubble($0, tint: color) } }
+            return bubbleTints.map { color in { bubble($0, tint: color) } }
         case .balloons:
             return [rgb(0.92, 0.15, 0.18), rgb(0.15, 0.5, 0.95), rgb(1.0, 0.8, 0.12), rgb(0.2, 0.75, 0.35),
                     rgb(0.65, 0.3, 0.9), rgb(1.0, 0.5, 0.15)]
@@ -60,6 +68,19 @@ enum FlyingObjectsArt {
                 .enumerated().map { i, color in { leaf($0, color: color, angle: [35, -20, 60, -50, 10][i]) } }
         }
     }
+
+    /// What each variant bursts into when it pops, in the same order as
+    /// `variants(of:)`; empty for objects that don't pop.
+    static func bursts(of kind: FlyingObjectsKind) -> [Drawing] {
+        switch kind {
+        case .bubbles:
+            return bubbleTints.map { tint in { bubbleBurst($0, tint: tint) } }
+        default:
+            return []
+        }
+    }
+
+    private static let bubbleTints = [rgb(0.5, 0.85, 1.0), rgb(1.0, 0.6, 0.9), rgb(0.7, 0.65, 1.0), rgb(0.6, 1.0, 0.8)]
 
     // MARK: Drawings
 
@@ -89,6 +110,31 @@ enum FlyingObjectsArt {
         ctx.strokePath()
         ellipse(ctx, center: CGPoint(x: 0.68, y: 0.3), size: CGSize(width: 0.06, height: 0.06), angle: 0,
                 color: CGColor(gray: 1, alpha: 0.4))
+    }
+
+    /// A popped bubble: the film torn into curling scraps of rim with a
+    /// spray of droplets just outside it. The renderer grows and fades it.
+    private static func bubbleBurst(_ ctx: CGContext, tint: CGColor) {
+        let center = CGPoint(x: 0.5, y: 0.5)
+        let scraps = 9
+        for i in 0..<scraps {
+            let start = CGFloat(i) / CGFloat(scraps) * 2 * .pi + 0.25 * sin(CGFloat(i) * 2.3)
+            let length = 0.22 + 0.12 * (0.5 + 0.5 * sin(CGFloat(i) * 1.7))
+            let radius = 0.37 + 0.03 * sin(CGFloat(i) * 3.1)
+            ctx.setStrokeColor(i % 3 == 0 ? CGColor(gray: 1, alpha: 0.8) : tint.withAlpha(0.8))
+            ctx.setLineWidth(0.018)
+            ctx.addArc(center: center, radius: radius, startAngle: start, endAngle: start + length, clockwise: false)
+            ctx.strokePath()
+        }
+        // Droplets, spread round by the golden angle.
+        for i in 0..<16 {
+            let angle = CGFloat(i) * 2.39996
+            let r = 0.42 + 0.06 * (0.5 + 0.5 * sin(CGFloat(i) * 5.3))
+            let d = 0.016 + 0.012 * (0.5 + 0.5 * cos(CGFloat(i) * 2.1))
+            ellipse(ctx, center: CGPoint(x: center.x + r * cos(angle), y: center.y + r * sin(angle)),
+                    size: CGSize(width: d, height: d), angle: 0,
+                    color: i % 2 == 0 ? CGColor(gray: 1, alpha: 0.85) : mix(tint, white: 0.4).withAlpha(0.85))
+        }
     }
 
     private static func balloon(_ ctx: CGContext, color: CGColor) {

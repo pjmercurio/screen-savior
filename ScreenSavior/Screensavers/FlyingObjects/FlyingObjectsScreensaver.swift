@@ -25,10 +25,10 @@ final class FlyingObjectsScreensaver: Screensaver {
         let config = FlyingObjectsRenderer.Config(settings)
         // Drawing the pictures takes a moment; keep it off the main thread.
         let images = await Task.detached(priority: .userInitiated) {
-            FlyingObjectsImages.images(for: choice, emojis: emojis)
+            FlyingObjectsImages.sprites(for: choice, emojis: emojis)
         }.value
         await MainActor.run {
-            view.configure(images: images, config: config)
+            view.configure(sprites: images, config: config)
         }
     }
 }
