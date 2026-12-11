@@ -50,12 +50,22 @@ with a Debug build — see the script for details.)
 <!-- screenshots:start -->
 <table>
   <tr>
-    <td align="center" width="33%"><img src="docs/screenshots/hills.jpg" alt="Hills"><br><sub><b>Hills</b></sub></td>
-    <td align="center" width="33%"><img src="docs/screenshots/lattice.jpg" alt="Lattice"><br><sub><b>Lattice</b></sub></td>
-    <td align="center" width="33%"><img src="docs/screenshots/lotsa-glass.jpg" alt="Lotsa Glass"><br><sub><b>Lotsa Glass</b></sub></td>
+    <td align="center" width="33%"><img src="docs/screenshots/3d-photos.jpg" alt="3D Photos"><br><sub><b>3D Photos</b></sub></td>
+    <td align="center" width="33%"><img src="docs/screenshots/bulge.jpg" alt="Bulge"><br><sub><b>Bulge</b></sub></td>
+    <td align="center" width="33%"><img src="docs/screenshots/christmas-lights.jpg" alt="Christmas Lights"><br><sub><b>Christmas Lights</b></sub></td>
   </tr>
   <tr>
+    <td align="center" width="33%"><img src="docs/screenshots/fenetres-volantes.jpg" alt="Fenêtres Volantes"><br><sub><b>Fenêtres Volantes</b></sub></td>
+    <td align="center" width="33%"><img src="docs/screenshots/hills.jpg" alt="Hills"><br><sub><b>Hills</b></sub></td>
+    <td align="center" width="33%"><img src="docs/screenshots/lattice.jpg" alt="Lattice"><br><sub><b>Lattice</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="docs/screenshots/lotsa-glass.jpg" alt="Lotsa Glass"><br><sub><b>Lotsa Glass</b></sub></td>
     <td align="center" width="33%"><img src="docs/screenshots/lotsa-snow.jpg" alt="Lotsa Snow"><br><sub><b>Lotsa Snow</b></sub></td>
+    <td align="center" width="33%"><img src="docs/screenshots/lotsa-water.jpg" alt="Lotsa Water"><br><sub><b>Lotsa Water</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="docs/screenshots/photo-mosaic.jpg" alt="Photo Mosaic"><br><sub><b>Photo Mosaic</b></sub></td>
     <td align="center" width="33%"><img src="docs/screenshots/pipes.jpg" alt="Pipes"><br><sub><b>Pipes</b></sub></td>
     <td align="center" width="33%"><img src="docs/screenshots/plasma-tunnel.jpg" alt="Plasma Tunnel"><br><sub><b>Plasma Tunnel</b></sub></td>
   </tr>
