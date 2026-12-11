@@ -5,9 +5,6 @@ after your Mac sits idle (or you trigger it manually), it takes over the
 screen with whichever screensaver you've selected, then eases back to your
 real desktop on any input.
 
-(It used to be called Flying Windows, as did its first screensaver, now
-Bouncing Windows.)
-
 Screensavers included (listed alphabetically in the menu):
 
 - **3D Photos** — your photos fly through 3D space into spheres, cubes,
@@ -94,7 +91,7 @@ with a Debug build — see the script for details.)
 
 ## Project layout
 
-```
+<pre>
 ScreenSavior/
   App/                        — shared infrastructure, used by every screensaver
     main.swift
@@ -110,34 +107,8 @@ ScreenSavior/
     DesktopBackgroundCapture.swift
     Info.plist
   Screensavers/
-    BouncingWindows/             — the Bouncing Windows module
-      BouncingWindowsScreensaver.swift
-      BouncingWindowsOverlayView.swift
-      WindowCard.swift
-      WindowCaptureService.swift
-      CapturedWindow.swift
-    PhotoTower/                  — the Photo Tower module
-      PhotoTowerScreensaver.swift
-      PhotoTowerOverlayView.swift
-      PhotoTile.swift
-      PhotoShapeGenerator.swift
-      PhotoLibraryProvider.swift
-      PhotoTowerSettings.swift
-      PhotoTowerConfigureSheetController.swift
-    Bulge/                       — the Bulge module
-      BulgeScreensaver.swift
-      BulgeOverlayView.swift
-      BulgeSettings.swift
-      BulgeConfigureSheetController.swift
-    LotsaWater/                  — the Lotsa Water module
-      LotsaWaterScreensaver.swift
-      LotsaWaterOverlayView.swift
-      WaterSimulation.swift              — the ported wave-equation solver
-      WaterFieldMapBuilder.swift         — per-frame refraction/shading data
-      WaterRefractionKernel.swift        — the Core Image kernel that warps the screenshot
-      LotsaWaterSettings.swift
-      LotsaWaterConfigureSheetController.swift
-```
+    <i>Screensaver-Specific Code</i>
+</pre>
 
 ### Adding another screensaver
 
