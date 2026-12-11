@@ -42,6 +42,23 @@ Screensavers included (listed alphabetically in the menu):
 (**Photo Tower**, which stacks your photos into rotating shapes, is still in
 the project but hidden from the menu for now.)
 
+## Download
+
+Get `Screen-Savior-<version>.zip` from the
+[latest release](https://github.com/pjmercurio/screen-savior/releases/latest),
+unzip it and drag **Screen Savior** into Applications. It needs macOS 14 or
+later and runs on Apple silicon and Intel Macs.
+
+The app isn't notarized by Apple yet, so the first time you open it macOS says
+it can't verify it. Click **Done**, then go to **System Settings → Privacy &
+Security**, scroll down, and click **Open Anyway** next to the message about
+Screen Savior. After that it opens normally. It lives in the menu bar, with no
+Dock icon.
+
+Screensavers that use your screen (Bouncing Windows, Bulge, Christmas Lights,
+Fenêtres Volantes, Lotsa Water, Water Tank, and Lotsa Snow over your desktop)
+ask for **Screen Recording** permission, and the photo ones ask for access to **Photos**.
+
 ## Screenshots
 
 (To add or refresh screenshots, run `python3 scripts/screenshots.py <screensaver>…`
