@@ -19,7 +19,8 @@ private struct FlyingObjectsInstance {
 /// and is drawn far-to-near as one instanced draw call.
 final class FlyingObjectsRenderer: NSObject, MTKViewDelegate {
 
-    /// A snapshot of the settings, taken when the screensaver starts.
+    /// The settings the renderer draws with. Changing them takes effect on
+    /// the next frame (the Options window's live preview relies on that).
     struct Config {
         var direction: FlyingObjectsSettings.Direction
         var speed: Float
@@ -27,6 +28,7 @@ final class FlyingObjectsRenderer: NSObject, MTKViewDelegate {
         var size: Float
         var falloff: Float
         var spin: Float
+        var motionBlur: Float
         var background: MTLClearColor
 
         init(_ settings: FlyingObjectsSettings) {
@@ -36,16 +38,22 @@ final class FlyingObjectsRenderer: NSObject, MTKViewDelegate {
             size = Float(settings.size)
             falloff = Float(settings.falloff)
             spin = Float(settings.spin)
-            let c = settings.background.usingColorSpace(.sRGB) ?? .black
-            background = MTLClearColor(red: Double(c.redComponent), green: Double(c.greenComponent),
-                                       blue: Double(c.blueComponent), alpha: 1)
+            motionBlur = Float(settings.motionBlur)
+            background = Self.clearColor(settings.background)
+        }
+
+        static func clearColor(_ color: NSColor) -> MTLClearColor {
+            let c = color.usingColorSpace(.sRGB) ?? .black
+            return MTLClearColor(red: Double(c.redComponent), green: Double(c.greenComponent),
+                                 blue: Double(c.blueComponent), alpha: 1)
         }
     }
 
     private struct Object {
         var position: SIMD3<Float>
         var rotation: Float
-        var spinRate: Float
+        /// -1…1, times the Spin setting = turns per second (×½).
+        var spinBias: Float
         var scale: Float
         var cell: Int
     }
@@ -60,6 +68,10 @@ final class FlyingObjectsRenderer: NSObject, MTKViewDelegate {
     private static let baseHalfSize: Float = 0.03
     /// Depth units per second at 1× speed (the field is crossed in ~3 s).
     private static let baseSpeed: Float = 0.3
+    /// At full motion blur, each object trails where it was this long ago.
+    private static let maxShutter: Float = 0.14
+    /// The most copies one object's motion-blur trail is drawn with.
+    private static let maxBlurSamples = 40
 
     private let device: MTLDevice
     private let commandQueue: MTLCommandQueue
@@ -68,7 +80,9 @@ final class FlyingObjectsRenderer: NSObject, MTKViewDelegate {
     private let atlas: MTLTexture
     private let cells: [(origin: SIMD2<Float>, size: SIMD2<Float>)]
 
-    private let config: Config
+    var config: Config {
+        didSet { matchCount() }
+    }
     private var aspect: Float
     private var objects: [Object] = []
     private var lastTime: CFTimeInterval?
@@ -115,8 +129,16 @@ final class FlyingObjectsRenderer: NSObject, MTKViewDelegate {
 
         super.init()
 
-        objects = (0..<max(1, config.count)).map { _ in
-            makeObject(z: Float.random(in: Self.near...Self.far))
+        matchCount()
+    }
+
+    /// Adds or removes objects to match the Density setting.
+    private func matchCount() {
+        let target = max(1, config.count)
+        if objects.count > target {
+            objects.removeLast(objects.count - target)
+        } else if objects.count < target {
+            objects += (objects.count..<target).map { _ in makeObject(z: Float.random(in: Self.near...Self.far)) }
         }
     }
 
@@ -127,7 +149,7 @@ final class FlyingObjectsRenderer: NSObject, MTKViewDelegate {
         let y = Float.random(in: -1...1) * Self.spread
         return Object(position: SIMD3(x, y, z),
                       rotation: Float.random(in: 0..<(2 * .pi)),
-                      spinRate: Float.random(in: -1...1) * config.spin * .pi,
+                      spinBias: Float.random(in: -1...1),
                       scale: Float.random(in: 0.7...1.3),
                       cell: Int.random(in: 0..<cells.count))
     }
@@ -135,7 +157,7 @@ final class FlyingObjectsRenderer: NSObject, MTKViewDelegate {
     private func step(dt: Float) {
         let dz = Self.baseSpeed * config.speed * dt
         for i in objects.indices {
-            objects[i].rotation += objects[i].spinRate * dt
+            objects[i].rotation += objects[i].spinBias * config.spin * .pi * dt
             switch config.direction {
             case .towardYou:
                 objects[i].position.z -= dz
@@ -152,27 +174,54 @@ final class FlyingObjectsRenderer: NSObject, MTKViewDelegate {
     }
 
     private func instances() -> [FlyingObjectsInstance] {
-        let range = Self.far - Self.near
-        let exponent = config.falloff * 4
+        // Motion blur: each object also leaves fading copies of itself where
+        // it was over the last `shutter` seconds, oldest drawn first. The
+        // number of copies follows how far it moved on screen, so a trail
+        // stays smooth however long it is.
+        let blur = max(0, min(1, config.motionBlur))
+        let shutter = Self.maxShutter * blur
+        let velocity = Self.baseSpeed * config.speed * (config.direction == .towardYou ? -1 : 1)
+
         var out: [FlyingObjectsInstance] = []
-        out.reserveCapacity(objects.count)
+        out.reserveCapacity(objects.count * (blur > 0 ? 4 : 1))
         for o in objects.sorted(by: { $0.position.z > $1.position.z }) {
-            let z = o.position.z
-            let t = (z - Self.near) / range
-            var alpha = exponent > 0 ? pow(max(0, 1 - t), exponent) : 1
-            alpha *= smoothstep(1.0, 0.88, t)                       // fade in at the far end, no popping
-            alpha *= smoothstep(Self.near, Self.near * 3.5, z)       // fade out just before passing the camera
-            guard alpha > 0.003 else { continue }
-
-            let halfSize = Self.baseHalfSize * config.size * o.scale / z
-            let center = SIMD2(o.position.x / z / aspect, o.position.y / z)
-            guard abs(center.x) - halfSize * 1.42 / aspect < 1, abs(center.y) - halfSize * 1.42 < 1 else { continue }
-
             let cell = cells[o.cell]
-            out.append(FlyingObjectsInstance(center: center, halfSize: halfSize, rotation: o.rotation, alpha: alpha,
-                                             uvOrigin: cell.origin, uvSize: cell.size))
+            let halfSizeNow = Self.baseHalfSize * config.size * o.scale / o.position.z
+            var samples = 1
+            if shutter > 0 {
+                let zThen = max(Self.near * 0.5, o.position.z - velocity * shutter)
+                let moved = simd_length(SIMD2(o.position.x, o.position.y) * (1 / zThen - 1 / o.position.z))
+                samples = 1 + min(Self.maxBlurSamples, Int((moved / max(halfSizeNow * 0.12, 0.0005)).rounded(.up)))
+            }
+            for j in stride(from: samples - 1, through: 0, by: -1) {
+                let ago = samples > 1 ? shutter * Float(j) / Float(samples - 1) : 0
+                let z = o.position.z - velocity * ago
+                guard z > Self.near * 0.5 else { continue }
+                var alpha = depthAlpha(z)
+                if j > 0 { alpha *= 0.22 * (1 - Float(j) / Float(samples)) }
+                guard alpha > 0.003 else { continue }
+
+                let halfSize = Self.baseHalfSize * config.size * o.scale / z
+                let center = SIMD2(o.position.x / z / aspect, o.position.y / z)
+                guard abs(center.x) - halfSize * 1.42 / aspect < 1, abs(center.y) - halfSize * 1.42 < 1 else { continue }
+                let rotation = o.rotation - o.spinBias * config.spin * .pi * ago
+                out.append(FlyingObjectsInstance(center: center, halfSize: halfSize, rotation: rotation, alpha: alpha,
+                                                 uvOrigin: cell.origin, uvSize: cell.size))
+            }
         }
         return out
+    }
+
+    /// How visible an object is at depth z: the falloff into the distance,
+    /// a fade-in at the far end (no popping) and a fade-out just before it
+    /// passes the camera.
+    private func depthAlpha(_ z: Float) -> Float {
+        let t = (z - Self.near) / (Self.far - Self.near)
+        let exponent = config.falloff * 4
+        var alpha = exponent > 0 ? pow(max(0, 1 - t), exponent) : 1
+        alpha *= smoothstep(1.0, 0.88, t)
+        alpha *= smoothstep(Self.near, Self.near * 3.5, z)
+        return alpha
     }
 
     // MARK: MTKViewDelegate

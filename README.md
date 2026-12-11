@@ -299,7 +299,10 @@ The **Object** pop-up picks what flies:
 
 Options: direction (toward you or away), speed, density (20 to 2,000
 objects in flight), size, falloff (how quickly distant objects fade into the
-background; 0 keeps them all fully bright), spin, and the background color.
+background; 0 keeps them all fully bright), spin, motion blur (each object
+streaks behind it, drawn as fading copies along its recent path) and the
+background color. A live preview at the top of the Options window runs the
+real renderer and follows every control as you change it, before you Save.
 
 ## Design notes worth knowing
 

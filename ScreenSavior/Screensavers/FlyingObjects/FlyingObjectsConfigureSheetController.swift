@@ -2,11 +2,12 @@ import Cocoa
 import UniformTypeIdentifiers
 
 /// Builds and owns Flying Objects' "Options…" window, entirely in code:
-/// which object flies (with a preview), the user's own images, direction,
-/// and sliders for speed, density, size, falloff and spin. Settings are
-/// only written when Save is clicked; images added with "Add Images…" are
+/// a live preview at the top that follows every control as it changes,
+/// which object flies, the user's own images, direction, and sliders for
+/// speed, density, size, falloff, spin and motion blur. Settings are only
+/// written when Save is clicked; images added with "Add Images…" are
 /// copied into the folder right away.
-final class FlyingObjectsConfigureSheetController: NSObject {
+final class FlyingObjectsConfigureSheetController: NSObject, NSWindowDelegate {
 
     static let shared = FlyingObjectsConfigureSheetController()
 
@@ -14,13 +15,14 @@ final class FlyingObjectsConfigureSheetController: NSObject {
 
     private var window: NSWindow?
     private var objectPopup: NSPopUpButton!
-    private var previewView: NSImageView!
+    private var previewView: FlyingObjectsPreviewView!
     private var directionPopup: NSPopUpButton!
     private var speedSlider: NSSlider!
     private var densitySlider: NSSlider!
     private var sizeSlider: NSSlider!
     private var falloffSlider: NSSlider!
     private var spinSlider: NSSlider!
+    private var motionBlurSlider: NSSlider!
     private var valueLabels: [NSSlider: (NSTextField, (Double) -> String)] = [:]
     private var backgroundWell: NSColorWell!
 
@@ -36,12 +38,13 @@ final class FlyingObjectsConfigureSheetController: NSObject {
         if let existing = window { return existing }
 
         let width: CGFloat = 440
-        let height: CGFloat = 450
+        let height: CGFloat = 674
 
         let newWindow = NSWindow(contentRect: NSRect(x: 0, y: 0, width: width, height: height),
                                  styleMask: [.titled, .closable], backing: .buffered, defer: false)
         newWindow.title = "Flying Objects Options"
         newWindow.isReleasedWhenClosed = false
+        newWindow.delegate = self
         newWindow.center()
 
         let content = NSView(frame: NSRect(x: 0, y: 0, width: width, height: height))
@@ -52,10 +55,12 @@ final class FlyingObjectsConfigureSheetController: NSObject {
         titleLabel.frame = NSRect(x: 20, y: height - 42, width: width - 40, height: 22)
         content.addSubview(titleLabel)
 
-        let controlX: CGFloat = 130
-        var y = height - 84
+        previewView = FlyingObjectsPreviewView(frame: NSRect(x: 20, y: height - 236, width: width - 40, height: 180))
+        content.addSubview(previewView)
 
-        // Object, with a preview on the right.
+        let controlX: CGFloat = 130
+        var y = height - 272
+
         addCaption("Object:", to: content, y: y)
         objectPopup = NSPopUpButton(frame: NSRect(x: controlX - 3, y: y - 3, width: 190, height: 26), pullsDown: false)
         for choice in choices {
@@ -70,13 +75,6 @@ final class FlyingObjectsConfigureSheetController: NSObject {
         objectPopup.action = #selector(objectChanged)
         objectPopup.toolTip = "What flies. \"My Images\" uses the pictures in your Flying Objects folder."
         content.addSubview(objectPopup)
-
-        previewView = NSImageView(frame: NSRect(x: width - 104, y: y - 54, width: 84, height: 84))
-        previewView.imageScaling = .scaleProportionallyUpOrDown
-        previewView.wantsLayer = true
-        previewView.layer?.cornerRadius = 8
-        previewView.layer?.backgroundColor = NSColor.black.cgColor
-        content.addSubview(previewView)
 
         y -= 36
         let addButton = NSButton(title: "Add Images…", target: self, action: #selector(addImagesClicked))
@@ -99,6 +97,8 @@ final class FlyingObjectsConfigureSheetController: NSObject {
             directionPopup.addItem(withTitle: direction.title)
             directionPopup.lastItem?.representedObject = direction.rawValue
         }
+        directionPopup.target = self
+        directionPopup.action = #selector(controlChanged)
         content.addSubview(directionPopup)
 
         y -= 40
@@ -113,10 +113,15 @@ final class FlyingObjectsConfigureSheetController: NSObject {
                                     + "At 0 every object is fully bright.") { "\(Int(($0 * 100).rounded()))%" }
         spinSlider = addSlider("Spin:", to: content, y: &y, range: Settings.spinRange,
                                toolTip: "How much the objects tumble as they fly.") { "\(Int(($0 * 100).rounded()))%" }
+        motionBlurSlider = addSlider("Motion Blur:", to: content, y: &y, range: Settings.motionBlurRange,
+                                     toolTip: "How far each object streaks behind it as it moves. "
+                                        + "At 0 they're sharp.") { "\(Int(($0 * 100).rounded()))%" }
 
         addCaption("Background:", to: content, y: y)
         backgroundWell = NSColorWell(frame: NSRect(x: controlX, y: y - 2, width: 44, height: 24))
         backgroundWell.toolTip = "The color behind the objects."
+        backgroundWell.target = self
+        backgroundWell.action = #selector(controlChanged)
         content.addSubview(backgroundWell)
 
         let defaultsButton = NSButton(title: "Restore Defaults", target: self, action: #selector(defaultsClicked))
@@ -137,7 +142,8 @@ final class FlyingObjectsConfigureSheetController: NSObject {
         content.addSubview(saveButton)
 
         load(choice: settings.choice, direction: settings.direction, speed: settings.speed, density: settings.density,
-             size: settings.size, falloff: settings.falloff, spin: settings.spin, background: settings.background)
+             size: settings.size, falloff: settings.falloff, spin: settings.spin, motionBlur: settings.motionBlur,
+             background: settings.background)
 
         window = newWindow
         return newWindow
@@ -180,7 +186,7 @@ final class FlyingObjectsConfigureSheetController: NSObject {
     // MARK: Values
 
     private func load(choice: Settings.Choice, direction: Settings.Direction, speed: Double, density: Double,
-                      size: Double, falloff: Double, spin: Double, background: NSColor) {
+                      size: Double, falloff: Double, spin: Double, motionBlur: Double, background: NSColor) {
         if let index = objectPopup.itemArray.firstIndex(where: { $0.representedObject as? String == choice.rawValue }) {
             objectPopup.selectItem(at: index)
         }
@@ -192,6 +198,7 @@ final class FlyingObjectsConfigureSheetController: NSObject {
         sizeSlider.doubleValue = size
         falloffSlider.doubleValue = falloff
         spinSlider.doubleValue = spin
+        motionBlurSlider.doubleValue = motionBlur
         backgroundWell.color = background
         valueLabels.keys.forEach { sliderChanged($0) }
         updatePreview()
@@ -202,8 +209,27 @@ final class FlyingObjectsConfigureSheetController: NSObject {
             ?? Settings.defaultChoice
     }
 
+    private var selectedDirection: Settings.Direction {
+        (directionPopup.selectedItem?.representedObject as? String).flatMap(Settings.Direction.init(rawValue:))
+            ?? Settings.defaultDirection
+    }
+
+    /// The renderer settings as the controls stand now (saved or not).
+    private var currentConfig: FlyingObjectsRenderer.Config {
+        var config = FlyingObjectsRenderer.Config(settings)
+        config.direction = selectedDirection
+        config.speed = Float(speedSlider.doubleValue)
+        config.count = Int(densitySlider.doubleValue.rounded())
+        config.size = Float(sizeSlider.doubleValue)
+        config.falloff = Float(falloffSlider.doubleValue)
+        config.spin = Float(spinSlider.doubleValue)
+        config.motionBlur = Float(motionBlurSlider.doubleValue)
+        config.background = FlyingObjectsRenderer.Config.clearColor(backgroundWell.color)
+        return config
+    }
+
     private func updatePreview() {
-        previewView.image = FlyingObjectsImages.previewImage(for: selectedChoice)
+        previewView.show(selectedChoice, config: currentConfig)
     }
 
     // MARK: Actions
@@ -211,9 +237,14 @@ final class FlyingObjectsConfigureSheetController: NSObject {
     @objc private func sliderChanged(_ slider: NSSlider) {
         guard let (label, format) = valueLabels[slider] else { return }
         label.stringValue = format(slider.doubleValue)
+        updatePreview()
     }
 
     @objc private func objectChanged() {
+        updatePreview()
+    }
+
+    @objc private func controlChanged() {
         updatePreview()
     }
 
@@ -234,6 +265,7 @@ final class FlyingObjectsConfigureSheetController: NSObject {
                     self.objectPopup.selectItem(at: index)
                 }
                 self.updatePreview()
+                self.previewView.reloadImages()
             } catch {
                 NSAlert(error: error).beginSheetModal(for: window)
             }
@@ -249,18 +281,18 @@ final class FlyingObjectsConfigureSheetController: NSObject {
     @objc private func defaultsClicked() {
         load(choice: Settings.defaultChoice, direction: Settings.defaultDirection, speed: Settings.defaultSpeed,
              density: Settings.defaultDensity, size: Settings.defaultSize, falloff: Settings.defaultFalloff,
-             spin: Settings.defaultSpin, background: Settings.defaultBackground)
+             spin: Settings.defaultSpin, motionBlur: Settings.defaultMotionBlur, background: Settings.defaultBackground)
     }
 
     @objc private func saveClicked() {
         settings.choice = selectedChoice
-        settings.direction = (directionPopup.selectedItem?.representedObject as? String)
-            .flatMap(Settings.Direction.init(rawValue:)) ?? Settings.defaultDirection
+        settings.direction = selectedDirection
         settings.speed = speedSlider.doubleValue
         settings.density = densitySlider.doubleValue
         settings.size = sizeSlider.doubleValue
         settings.falloff = falloffSlider.doubleValue
         settings.spin = spinSlider.doubleValue
+        settings.motionBlur = motionBlurSlider.doubleValue
         settings.background = backgroundWell.color
         onSave?()
         dismiss()
@@ -272,7 +304,17 @@ final class FlyingObjectsConfigureSheetController: NSObject {
 
     private func dismiss() {
         backgroundWell.deactivate()
+        previewView.stop()
         window?.orderOut(nil)
+        window = nil
+    }
+
+    /// Closing with the title bar's close button is a Cancel; also stops
+    /// the preview, which would otherwise keep animating offscreen.
+    func windowWillClose(_ notification: Notification) {
+        guard (notification.object as? NSWindow) === window else { return }
+        backgroundWell.deactivate()
+        previewView.stop()
         window = nil
     }
 }

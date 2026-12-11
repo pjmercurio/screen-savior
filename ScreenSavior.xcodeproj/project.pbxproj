@@ -164,6 +164,7 @@
 		3A70D1AF9B24484AAB5F747B /* FlyingObjectsConfigureSheetController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01030C6245CB467FAB580BB2 /* FlyingObjectsConfigureSheetController.swift */; };
 		585A3F60BF984AF59ADAA2EB /* FlyingObjectsImages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E560C97EEAB46EA8C5EAAD0 /* FlyingObjectsImages.swift */; };
 		81619DD853874286A9042BE9 /* FlyingObjectsOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC3CC849BBD0400AA8407490 /* FlyingObjectsOverlayView.swift */; };
+		9F03522056904CE99DD25182 /* FlyingObjectsPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 981F7DFC3F5C4854A1800707 /* FlyingObjectsPreviewView.swift */; };
 		6405E8D78297499185119B38 /* FlyingObjectsRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C089E916A6EF4B7BB580B93C /* FlyingObjectsRenderer.swift */; };
 		556D7C93AA1B47D6B6099DB8 /* FlyingObjectsScreensaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1FB262A19674B77B28B0941 /* FlyingObjectsScreensaver.swift */; };
 		44B6B23C02C14CAFB9D90FE3 /* FlyingObjectsSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A07838B882740E795FA7B71 /* FlyingObjectsSettings.swift */; };
@@ -330,6 +331,7 @@
 		01030C6245CB467FAB580BB2 /* FlyingObjectsConfigureSheetController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlyingObjectsConfigureSheetController.swift; sourceTree = "<group>"; };
 		6E560C97EEAB46EA8C5EAAD0 /* FlyingObjectsImages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlyingObjectsImages.swift; sourceTree = "<group>"; };
 		BC3CC849BBD0400AA8407490 /* FlyingObjectsOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlyingObjectsOverlayView.swift; sourceTree = "<group>"; };
+		981F7DFC3F5C4854A1800707 /* FlyingObjectsPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlyingObjectsPreviewView.swift; sourceTree = "<group>"; };
 		C089E916A6EF4B7BB580B93C /* FlyingObjectsRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlyingObjectsRenderer.swift; sourceTree = "<group>"; };
 		B1FB262A19674B77B28B0941 /* FlyingObjectsScreensaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlyingObjectsScreensaver.swift; sourceTree = "<group>"; };
 		4A07838B882740E795FA7B71 /* FlyingObjectsSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlyingObjectsSettings.swift; sourceTree = "<group>"; };
@@ -720,6 +722,7 @@
 				01030C6245CB467FAB580BB2 /* FlyingObjectsConfigureSheetController.swift */,
 				6E560C97EEAB46EA8C5EAAD0 /* FlyingObjectsImages.swift */,
 				BC3CC849BBD0400AA8407490 /* FlyingObjectsOverlayView.swift */,
+				981F7DFC3F5C4854A1800707 /* FlyingObjectsPreviewView.swift */,
 				C089E916A6EF4B7BB580B93C /* FlyingObjectsRenderer.swift */,
 				B1FB262A19674B77B28B0941 /* FlyingObjectsScreensaver.swift */,
 				4A07838B882740E795FA7B71 /* FlyingObjectsSettings.swift */,
@@ -857,6 +860,7 @@
 				3A70D1AF9B24484AAB5F747B /* FlyingObjectsConfigureSheetController.swift in Sources */,
 				585A3F60BF984AF59ADAA2EB /* FlyingObjectsImages.swift in Sources */,
 				81619DD853874286A9042BE9 /* FlyingObjectsOverlayView.swift in Sources */,
+				9F03522056904CE99DD25182 /* FlyingObjectsPreviewView.swift in Sources */,
 				6405E8D78297499185119B38 /* FlyingObjectsRenderer.swift in Sources */,
 				556D7C93AA1B47D6B6099DB8 /* FlyingObjectsScreensaver.swift in Sources */,
 				44B6B23C02C14CAFB9D90FE3 /* FlyingObjectsSettings.swift in Sources */,

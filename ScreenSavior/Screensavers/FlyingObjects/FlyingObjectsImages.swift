@@ -63,17 +63,6 @@ enum FlyingObjectsImages {
         return Array(images.prefix(maxImages))
     }
 
-    /// One picture for the Options window's preview.
-    static func previewImage(for choice: FlyingObjectsSettings.Choice) -> NSImage? {
-        let cg: CGImage?
-        switch choice {
-        case .builtIn(let kind): cg = kind.images(size: 128).first
-        case .mix: cg = FlyingObjectsKind.allCases.compactMap { $0.images(size: 128).first }.randomElement()
-        case .myImages: cg = userImageURLs.first.flatMap { loadSquare($0, size: 128) }
-        }
-        return cg.map { NSImage(cgImage: $0, size: NSSize(width: 64, height: 64)) }
-    }
-
     /// The image scaled to fit a square with a small transparent margin,
     /// keeping its proportions.
     static func loadSquare(_ url: URL, size: Int) -> CGImage? {

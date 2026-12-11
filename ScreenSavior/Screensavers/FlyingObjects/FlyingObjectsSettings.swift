@@ -62,6 +62,9 @@ final class FlyingObjectsSettings {
     /// 0 = no spin; 1 = up to about half a turn a second.
     static let defaultSpin: Double = 0.3
     static let spinRange: ClosedRange<Double> = 0...1
+    /// 0 = sharp; 1 = each object trails a long streak behind it.
+    static let defaultMotionBlur: Double = 0
+    static let motionBlurRange: ClosedRange<Double> = 0...1
     static let defaultBackground = NSColor.black
 
     private let defaults = UserDefaults.standard
@@ -74,6 +77,7 @@ final class FlyingObjectsSettings {
         static let size = "flyingObjects.size"
         static let falloff = "flyingObjects.falloff"
         static let spin = "flyingObjects.spin"
+        static let motionBlur = "flyingObjects.motionBlur"
         static let background = "flyingObjects.background"
     }
 
@@ -85,7 +89,8 @@ final class FlyingObjectsSettings {
             Key.density: Self.defaultDensity,
             Key.size: Self.defaultSize,
             Key.falloff: Self.defaultFalloff,
-            Key.spin: Self.defaultSpin
+            Key.spin: Self.defaultSpin,
+            Key.motionBlur: Self.defaultMotionBlur
         ])
     }
 
@@ -122,6 +127,11 @@ final class FlyingObjectsSettings {
     var spin: Double {
         get { defaults.double(forKey: Key.spin).clamped(to: Self.spinRange) }
         set { defaults.set(newValue.clamped(to: Self.spinRange), forKey: Key.spin) }
+    }
+
+    var motionBlur: Double {
+        get { defaults.double(forKey: Key.motionBlur).clamped(to: Self.motionBlurRange) }
+        set { defaults.set(newValue.clamped(to: Self.motionBlurRange), forKey: Key.motionBlur) }
     }
 
     var background: NSColor {
