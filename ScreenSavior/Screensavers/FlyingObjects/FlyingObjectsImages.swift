@@ -60,6 +60,7 @@ enum FlyingObjectsImages {
             images = emojiCharacters(in: emojis).prefix(maxImages).compactMap { renderEmoji($0, size: size) }
         case .mix:
             images = FlyingObjectsKind.allCases.flatMap { $0.images(size: size) }
+                + emojiCharacters(in: emojis).prefix(maxImages / 2).compactMap { renderEmoji($0, size: size) }
         case .myImages:
             images = userImageURLs.prefix(maxImages).compactMap { loadSquare($0, size: size) }
         }

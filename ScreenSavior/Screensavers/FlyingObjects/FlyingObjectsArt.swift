@@ -1,7 +1,7 @@
 import Cocoa
 
-/// The built-in objects. Each is drawn in code (no image files), in a few
-/// color variants so a field of them isn't all identical.
+/// The built-in objects. Each is drawn in code (no image files), most in a
+/// few color variants so a field of them isn't all identical.
 enum FlyingObjectsKind: String, CaseIterable {
     case stars
     case bubbles
@@ -46,8 +46,7 @@ enum FlyingObjectsArt {
     static func variants(of kind: FlyingObjectsKind) -> [Drawing] {
         switch kind {
         case .stars:
-            return [rgb(1.0, 0.86, 0.35), rgb(0.95, 0.95, 1.0), rgb(0.62, 0.8, 1.0), rgb(1.0, 0.7, 0.45)]
-                .map { color in { star($0, color: color) } }
+            return [{ star($0) }]
         case .bubbles:
             return [rgb(0.5, 0.85, 1.0), rgb(1.0, 0.6, 0.9), rgb(0.7, 0.65, 1.0), rgb(0.6, 1.0, 0.8)]
                 .map { color in { bubble($0, tint: color) } }
@@ -64,27 +63,12 @@ enum FlyingObjectsArt {
 
     // MARK: Drawings
 
-    private static func star(_ ctx: CGContext, color: CGColor) {
-        // Soft glow behind.
-        radialFill(ctx, center: CGPoint(x: 0.5, y: 0.5), radius: 0.48,
-                   colors: [color.withAlpha(0.55), color.withAlpha(0)], locations: [0, 1])
-        let path = CGMutablePath()
-        for i in 0..<10 {
-            let angle = CGFloat.pi / 2 + CGFloat(i) * .pi / 5
-            let r: CGFloat = i % 2 == 0 ? 0.4 : 0.17
-            let p = CGPoint(x: 0.5 + r * cos(angle), y: 0.5 + r * sin(angle))
-            i == 0 ? path.move(to: p) : path.addLine(to: p)
-        }
-        path.closeSubpath()
-        // A stroke in the same color rounds the points off.
-        ctx.addPath(path)
-        ctx.setStrokeColor(mix(color, black: 0.1))
-        ctx.setLineWidth(0.035)
-        ctx.strokePath()
-        fill(ctx, path: path) {
-            radialFill(ctx, center: CGPoint(x: 0.45, y: 0.58), radius: 0.4,
-                       colors: [mix(color, white: 0.85), color, mix(color, black: 0.1)], locations: [0, 0.55, 1])
-        }
+    /// A plain white point of light, like a classic starfield's. It's drawn
+    /// small in its cell, so even the nearest stars stay little dots.
+    private static func star(_ ctx: CGContext) {
+        radialFill(ctx, center: CGPoint(x: 0.5, y: 0.5), radius: 0.07,
+                   colors: [CGColor(gray: 1, alpha: 1), CGColor(gray: 1, alpha: 1), CGColor(gray: 1, alpha: 0)],
+                   locations: [0, 0.55, 1])
     }
 
     private static func bubble(_ ctx: CGContext, tint: CGColor) {

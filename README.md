@@ -21,8 +21,9 @@ Screensavers included (listed alphabetically in the menu):
 - **Fenêtres Volantes** — the desktop pulls back onto a reflective floor in
   a dark 3D space while your frontmost windows peel off and tumble around
   it; on wake everything flies back into place.
-- **Flying Objects** — a starfield of stars, bubbles, balloons, leaves,
-  emojis or your own pictures, flying toward you (or away) through the dark.
+- **Flying Objects** — a starfield: white stars, or bubbles, balloons,
+  leaves, emojis or your own pictures, flying toward you (or away) through
+  the dark.
 - **Hills** — a flight over rolling, fogged, grass-textured hills.
 - **Lattice** — a flight through an endless grid of shiny torus clusters.
 - **Lotsa Glass** — a tumbling, morphing blob of refractive glass.
@@ -285,13 +286,14 @@ single texture atlas.
 
 The **Object** pop-up picks what flies:
 
-- **Stars, Bubbles, Balloons, Leaves** — drawn in code with Core Graphics
+- **Stars** — plain white points of light, the classic starfield. The default.
+- **Bubbles, Balloons, Leaves** — drawn in code with Core Graphics
   (`FlyingObjectsArt`), each in a few colors.
 - **Emojis** — whichever emojis you type or paste into the **Emojis** field
   (⌃⌘Space opens the emoji picker), drawn with the system's color emoji
   font. Flags, skin tones and joined emojis work; anything that isn't an
   emoji is ignored.
-- **Mix of Everything** — the four drawn objects at once.
+- **Mix of Everything** — all of the above at once, emojis included.
 - **My Images** — your own pictures. Click **Add Images…** to copy some in,
   or **Show Folder** to open
   `~/Library/Application Support/Screen Savior/Flying Objects/` and manage

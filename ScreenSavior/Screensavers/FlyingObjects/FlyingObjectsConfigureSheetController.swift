@@ -34,7 +34,7 @@ final class FlyingObjectsConfigureSheetController: NSObject, NSWindowDelegate, N
 
     /// Pop-up entries, in order; nil marks a separator.
     private let choices: [Settings.Choice?] = FlyingObjectsKind.allCases.map { Settings.Choice.builtIn($0) }
-        + [nil, .emojis, .mix, .myImages]
+        + [.emojis, nil, .mix, .myImages]
 
     func makeWindow(onSave: @escaping () -> Void) -> NSWindow {
         self.onSave = onSave
