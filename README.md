@@ -130,14 +130,6 @@ Everything else — the menu bar entry, the idle timer, the overlay window,
 mouse/keyboard wake detection, the fade-out — is handled by the shared
 `App/` code automatically.
 
-## Building it
-
-1. Open `ScreenSavior.xcodeproj` in Xcode.
-2. Select the **ScreenSavior** target → **Signing & Capabilities** → set
-   your own Team. Leave **App Sandbox off**.
-3. Build and run (⌘R). No Dock icon or app menu (`LSUIElement`) — look for
-   the icon in the menu bar.
-
 ## Using it
 
 Everything is in the menu bar icon:
