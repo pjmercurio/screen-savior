@@ -1,0 +1,1026 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		038B4BBFA77CC18C8E07FCEE /* WaterRefractionKernel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56976125925E646E0B6A64F4 /* WaterRefractionKernel.swift */; };
+		04E4C74A0F7AFFD9C65B1478 /* LotsaWaterScreensaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BFCF54F3D1DD19F4489F21D /* LotsaWaterScreensaver.swift */; };
+		060BE61858A4B1E25FF19BC3 /* IdleMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A506704F4BF72B3BFBBF94D /* IdleMonitor.swift */; };
+		07CCC9872020F0FEC3F03059 /* PhotoTowerConfigureSheetController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0BE4A9143C37B43610E798F /* PhotoTowerConfigureSheetController.swift */; };
+		0B01149F4946BE9C30A2AA7C /* BulgeSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 444A3DF1FB939645F6143BAA /* BulgeSettings.swift */; };
+		0B0CCCD52E58CC97E67B1985 /* PhotoTowerSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = F69E73891335360869E6AF92 /* PhotoTowerSettings.swift */; };
+		1C0DCF14CCFAA179654C8685 /* PhotoTowerScreensaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF121896E8E81350F7EC451A /* PhotoTowerScreensaver.swift */; };
+		232DB86C411244459BA6B5E3 /* HillsMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0758E3ABCE1B15E12CF9132B /* HillsMath.swift */; };
+		2505291D9E5DEAA87E36BD7D /* LatticeGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC86F2F155E338A8AB986FD5 /* LatticeGeometry.swift */; };
+		261E9F9159D81B2B34C358A4 /* doughtex.png in Resources */ = {isa = PBXBuildFile; fileRef = A6893C8785C4840C92BAC41B /* doughtex.png */; };
+		2789D29FE5D1567E7259F44F /* LatticeRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 883ABC4D939D5E00AD5B1FAA /* LatticeRenderer.swift */; };
+		2880B413A13CBD3FECFC52B8 /* LotsaWaterOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9B630C12DF05915A2F14D45 /* LotsaWaterOverlayView.swift */; };
+		2BF45A56DC4E569FA1938CE3 /* HillsOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DAC5A98E3AD6B7D755F33DF /* HillsOverlayView.swift */; };
+		2D06116837117EBE45220703 /* LatticeOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF56FA22D4452E7D603E3E50 /* LatticeOverlayView.swift */; };
+		353BECBB75029F0BD12259DA /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EFFE1029F4ED52DD71A2985C /* Cocoa.framework */; };
+		3600445B86D6221E9EC16C3C /* FlyingWindowsOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 037B6E34ED2CA0E94108237C /* FlyingWindowsOverlayView.swift */; };
+		366E111133BFE0EFD6BD4D18 /* PhotoLibraryProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0601553BB3AF5A500A4C8DA8 /* PhotoLibraryProvider.swift */; };
+		3BF76EFF348E1A0499A69FA5 /* HillsRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D3A3C2F8702263611AED35 /* HillsRenderer.swift */; };
+		3C2D8894884D1CC35894E1D5 /* LatticeShaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = AD9142F77F3B28BF01C32EC4 /* LatticeShaders.metal */; };
+		429BE5675E2659D07169A378 /* Metal.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 97B723E3712799C8B28B8F71 /* Metal.framework */; };
+		445E7BA708FB605EE7F5CFED /* DesktopBackgroundCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E640C09E204197433224F6D /* DesktopBackgroundCapture.swift */; };
+		4552C9E2142ACDAD3552C6DE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D013AADFBADC8A77B972EF0B /* AppDelegate.swift */; };
+		494EF674CEFDA6733C075FD1 /* chrometex.png in Resources */ = {isa = PBXBuildFile; fileRef = 5D3EE07A244DA24A0BC1CA26 /* chrometex.png */; };
+		4E70AEC8C5033CDAB6C2AF4A /* MetalKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D386AC856B5EE1C772131336 /* MetalKit.framework */; };
+		525EE1353EC5B24FBE55EA6F /* PassthroughView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D994F611E927FAC58A218294 /* PassthroughView.swift */; };
+		5465BAE830A9D5F021014402 /* LatticeConfigureSheetController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02A99E6F2C3BB7E7AC3FE414 /* LatticeConfigureSheetController.swift */; };
+		56E1A163828F1D6687AF3914 /* OverlayWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5CFF3885996FA28D1C02283 /* OverlayWindow.swift */; };
+		613AA6F8F2CDF544CC84722D /* HillsShaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = 05CE37EDB3B88020B2C41244 /* HillsShaders.metal */; };
+		64098C2E62AA34139846B627 /* ghostlytex.png in Resources */ = {isa = PBXBuildFile; fileRef = 3586C3C00BAEAFBEE336D2EE /* ghostlytex.png */; };
+		64EB5712D81F542CB72F1B16 /* PhotoTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72316C56DE80F1368FBD6003 /* PhotoTile.swift */; };
+		652DF7D73B7B097E0B76341B /* heightmap.png in Resources */ = {isa = PBXBuildFile; fileRef = 5B5DA93A8E571B5557555631 /* heightmap.png */; };
+		67A8D2E320FB7F744758E0C8 /* Screensaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26A51BE3C478D241B1D58F37 /* Screensaver.swift */; };
+		67CEB476B68641E38BF12F7E /* WindowCaptureService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3FF7BD86368BFE963BC2E31 /* WindowCaptureService.swift */; };
+		6A45767238D42C09D2F0E2D0 /* HillsScreensaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F137E8805E9393D3CE95993 /* HillsScreensaver.swift */; };
+		6B9CF743607F2311DD2C51B1 /* WaterFieldMapBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4404F44D3B93A96EEB62D72 /* WaterFieldMapBuilder.swift */; };
+		6D0D36287B0A95C146FF6299 /* BulgeOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 808A620324E27C8E276A855C /* BulgeOverlayView.swift */; };
+		6DD150B787FC53ED96715CB6 /* PhotoShapeGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 233BCB1B89CB87A03A0AA6E3 /* PhotoShapeGenerator.swift */; };
+		6ECA78C4C8B8A0ED706C9231 /* indtex1.png in Resources */ = {isa = PBXBuildFile; fileRef = D19E61E0CAE00A90718084A9 /* indtex1.png */; };
+		721FF01A86A0AFF13F7C43D4 /* LotsaWaterConfigureSheetController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA78365F05F12445F41A08A0 /* LotsaWaterConfigureSheetController.swift */; };
+		768A14E76875C25AEE734038 /* LotsaWaterSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 843A9FEE69ED7CDDD2FEF329 /* LotsaWaterSettings.swift */; };
+		77B546B4DA44DED374FA68CC /* BulgeConfigureSheetController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CC5B8E9C429ECBC56B80707 /* BulgeConfigureSheetController.swift */; };
+		7C281C75B4463612C3BD72DF /* LatticeSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2897D2F27471C482D66D5E7 /* LatticeSettings.swift */; };
+		7D1317742C1C0D643FDF8C7A /* FlyingWindowsSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3549A21978DF82108659477 /* FlyingWindowsSettings.swift */; };
+		87C90E5645110F71D422DE1B /* BulgeScreensaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50A33312F81741F68777F1A1 /* BulgeScreensaver.swift */; };
+		98450772DBDA65A9AC085A12 /* indtex2.png in Resources */ = {isa = PBXBuildFile; fileRef = 1662DE3C85D4417239848CEF /* indtex2.png */; };
+		9CEF315A336F368DD0F242F5 /* HillsSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD6336DB546409D3B2A7BE8C /* HillsSettings.swift */; };
+		9DF137A5A438D4CBDBBCEC6F /* StatusItemController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B91D696EC5A31E40AFB0021 /* StatusItemController.swift */; };
+		A2682DECEA9CC515CAE5BE0B /* FlyingWindowsConfigureSheetController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F68BAF943436035A04243B62 /* FlyingWindowsConfigureSheetController.swift */; };
+		ACE802B720D948825761A858 /* grass.jpg in Resources */ = {isa = PBXBuildFile; fileRef = A440E789B33C0CF3C410A623 /* grass.jpg */; };
+		AEAB56C163CC9BE1DF08A22D /* FlyingWindowsScreensaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E9A50DF0C49F24CB7051312 /* FlyingWindowsScreensaver.swift */; };
+		B88DF5D8081F5EC67E19E896 /* WindowCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 666A9BFE11C2ED6041CE88BB /* WindowCard.swift */; };
+		B8B5CCE488FD4C7435869628 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D92E2333154CF1337918C02 /* main.swift */; };
+		C5BAF12072583DDBA2F8BDD8 /* ScreenCaptureKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F430A9280B3395C9A8470424 /* ScreenCaptureKit.framework */; };
+		C994816B8B0FA20A5FB42334 /* PhotoTowerOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02778F2FA47836DC03210499 /* PhotoTowerOverlayView.swift */; };
+		D61D9840C1C4DE5CC28DB897 /* crystex.png in Resources */ = {isa = PBXBuildFile; fileRef = 92D3D976A2190AE5741B8017 /* crystex.png */; };
+		D6D59305B31C60F8E8278B49 /* lightmap.png in Resources */ = {isa = PBXBuildFile; fileRef = 966B82FA5960F7542453DE74 /* lightmap.png */; };
+		D7FC0F2E6A8F6F3DCA871139 /* brasstex.png in Resources */ = {isa = PBXBuildFile; fileRef = 48F9EDB398E6EA91FE2497A0 /* brasstex.png */; };
+		D8949D8E4939602EA371A071 /* LatticeCamera.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EAA987DF0B436F2148E105C /* LatticeCamera.swift */; };
+		D8CDAF0326A5D6E95F241C81 /* shinytex.png in Resources */ = {isa = PBXBuildFile; fileRef = B7561FA9EB56AAD59ACAA73D /* shinytex.png */; };
+		DB9506B2EFD305A8C515E4AF /* CapturedWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAF4778FB5A6CB34CFA87813 /* CapturedWindow.swift */; };
+		E71640342757055E5571E80D /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1BA55121ACD0827600497C0 /* AppSettings.swift */; };
+		EB53D227CEDDDDBA148F3327 /* LatticeScreensaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D0566A8D339D020FB1B38A7 /* LatticeScreensaver.swift */; };
+		EB9B86016D40171AB81DC8EF /* HillsConfigureSheetController.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADA3227321E12A4F59464324 /* HillsConfigureSheetController.swift */; };
+		F17C442BFE46799DFD32EB74 /* circuittex.png in Resources */ = {isa = PBXBuildFile; fileRef = A58EAB12C534B1ACA92F4914 /* circuittex.png */; };
+		F4188588EEBFBACF0D8A2854 /* LatticeMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6244DE18D026CEB307A81CDF /* LatticeMath.swift */; };
+		F8A66BCFBC36E421F3340C75 /* ScreensaverOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 526A01D91017243189C17506 /* ScreensaverOverlayView.swift */; };
+		FDEC8B7E71B58092E53EAF64 /* WaterSimulation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C7D6FB95064EA8DAAE61F76 /* WaterSimulation.swift */; };
+		DC3CA8853441649AD25E8C54 /* PlasmaTunnelConfigureSheetController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47524260D439625FC1BEA102 /* PlasmaTunnelConfigureSheetController.swift */; };
+		54CB5F8D1E38BF1ABA93285D /* PlasmaTunnelOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AAEFF60CE1FE88F0716ABEA /* PlasmaTunnelOverlayView.swift */; };
+		33ADD82CE6089CE6A7F39ACB /* PlasmaTunnelRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6357F2501B9A7D0268B69514 /* PlasmaTunnelRenderer.swift */; };
+		7D307C533964082FBD4B9BEF /* PlasmaTunnelScreensaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B390FD37DC1F88CBD62C1EC /* PlasmaTunnelScreensaver.swift */; };
+		30708DB4C77B6368CCB9275B /* PlasmaTunnelSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76C3B2D0390C3ED4758F090E /* PlasmaTunnelSettings.swift */; };
+		CAEBA38B9B525A949BBC24BD /* PlasmaTunnelShaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = 8C2C7043FBE90519F6E02C41 /* PlasmaTunnelShaders.metal */; };
+		86DBEB735BDF4857D5F9BAF8 /* plasmatunnel_caustics.png in Resources */ = {isa = PBXBuildFile; fileRef = C2B60202D6CCCA4545C38612 /* plasmatunnel_caustics.png */; };
+		60AED67F3C5F5B4A3C7AAE18 /* plasmatunnel_walls.png in Resources */ = {isa = PBXBuildFile; fileRef = 4F8489468CC1F6BAA9DB7422 /* plasmatunnel_walls.png */; };
+		B9341F7E3DC6B6728DC46320 /* FenetresVolantesConfigureSheetController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72535AF2CF821C7500DE6EB3 /* FenetresVolantesConfigureSheetController.swift */; };
+		B528101DB30B3AD6CB8E4459 /* FenetresVolantesOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F63F342EDB7C630E7703F41B /* FenetresVolantesOverlayView.swift */; };
+		6E1744E3DC9FF8EA94380D2B /* FenetresVolantesRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA159D84F69704A3B4B909D9 /* FenetresVolantesRenderer.swift */; };
+		B068632BE605BAE5A06A8F28 /* FenetresVolantesScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07912BCCE290F7199FF873A5 /* FenetresVolantesScene.swift */; };
+		D0070AD4B4A15BE2FAD1C677 /* FenetresVolantesScreensaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12B576BA4C68254CC0684969 /* FenetresVolantesScreensaver.swift */; };
+		C397FA8177263BED69668A1D /* FenetresVolantesSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0618D46E6140CF599B05F6C9 /* FenetresVolantesSettings.swift */; };
+		F84CA7C7199CAEC02A733D1C /* FenetresVolantesShaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = 30D4D07E938C46B176BF8662 /* FenetresVolantesShaders.metal */; };
+		AC44414F44B80F712CF1BF5D /* fenetresvolantes_sheen.png in Resources */ = {isa = PBXBuildFile; fileRef = 128D68B0D54834D890D37311 /* fenetresvolantes_sheen.png */; };
+		BD07E9C73674F02F4C860DC7 /* LotsaGlassConfigureSheetController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F370CE55ABFA3AD24288A008 /* LotsaGlassConfigureSheetController.swift */; };
+		60B1B1BD00ED6CB679EA0863 /* LotsaGlassOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF64C30FCF7954300A499D23 /* LotsaGlassOverlayView.swift */; };
+		565DFA5E7490A73C73540933 /* LotsaGlassRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A641C1A00496CC265EF6E9F9 /* LotsaGlassRenderer.swift */; };
+		5E55018E0C6F154B993373B1 /* LotsaGlassScreensaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 742BC783302C8C34B8BE2512 /* LotsaGlassScreensaver.swift */; };
+		C8B394AE54CB4DE9D555D212 /* LotsaGlassSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD58020FC806781DF7394D4D /* LotsaGlassSettings.swift */; };
+		3E4FA5CF8BFFD32FBCDF2D79 /* LotsaGlassShaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = DC3FDE70257B419C4A0417AC /* LotsaGlassShaders.metal */; };
+		72F6B3FFD39A7868E2928797 /* lotsaglass_back.jpg in Resources */ = {isa = PBXBuildFile; fileRef = D62D2E671E2E8A65B9512F83 /* lotsaglass_back.jpg */; };
+		BB06BB1D69BA64FA236496A3 /* lotsaglass_bottom.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 30348E37CA01F60E64BBACAF /* lotsaglass_bottom.jpg */; };
+		4293E991AD3CEC84CA04FBD0 /* lotsaglass_front.jpg in Resources */ = {isa = PBXBuildFile; fileRef = F88938F56672D1F0F000C4B3 /* lotsaglass_front.jpg */; };
+		833B1830329932B4D0027001 /* lotsaglass_left.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 6A301F0F64BD301913F65784 /* lotsaglass_left.jpg */; };
+		7E6C4EA2508F2E19B89EB682 /* lotsaglass_right.jpg in Resources */ = {isa = PBXBuildFile; fileRef = E981C521298AADDEB34B9C30 /* lotsaglass_right.jpg */; };
+		8C3FDBBC277CD1459A5F36A5 /* lotsaglass_spheremap.png in Resources */ = {isa = PBXBuildFile; fileRef = 18E21701A02CB55E79AB7F76 /* lotsaglass_spheremap.png */; };
+		2ACA062FC305F67917465588 /* lotsaglass_top.jpg in Resources */ = {isa = PBXBuildFile; fileRef = EC33299325D6DFEDDFBD60FB /* lotsaglass_top.jpg */; };
+		2EEC639AA9626647D30647B3 /* LotsaSnowConfigureSheetController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEA3F23CA1D6417E1542EC3B /* LotsaSnowConfigureSheetController.swift */; };
+		74F13164734A0D62646A3831 /* LotsaSnowGrower.swift in Sources */ = {isa = PBXBuildFile; fileRef = 336B9701061B339F1D219955 /* LotsaSnowGrower.swift */; };
+		38E1950A1AB5103598783505 /* LotsaSnowOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09839AC94189D6674FBDD7EC /* LotsaSnowOverlayView.swift */; };
+		0A6D585285583A9D92814901 /* LotsaSnowRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9C81EB9F29027D97AE3DEC9 /* LotsaSnowRenderer.swift */; };
+		C9D2019B5E8916127A360370 /* LotsaSnowScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = C89679C0C12E6BCB5F0661C7 /* LotsaSnowScene.swift */; };
+		073598E3AC70C0EA22D4819F /* LotsaSnowScreensaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D12C2938FBD7438F80D5DFE /* LotsaSnowScreensaver.swift */; };
+		FD0006B86ADB27D819ADF300 /* LotsaSnowSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30C5A2CE5868E0794C3A3C70 /* LotsaSnowSettings.swift */; };
+		BA3AB46FC7452D24780E13D8 /* LotsaSnowShaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = AA22216CA76627ABF8E044CC /* LotsaSnowShaders.metal */; };
+		E81F6EDDB294350E3AFACAB0 /* LotsaClockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1345D0FDC88DA1FDFD7CAE49 /* LotsaClockView.swift */; };
+		F6792E59BD71E6E784C9C292 /* PhotoMosaicConfigureSheetController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68C4A5C35B735AAAEB7D641B /* PhotoMosaicConfigureSheetController.swift */; };
+		286CDFAAA51A876DFEDC0F86 /* PhotoMosaicLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AC852A46C219B92F82DDF7F /* PhotoMosaicLibrary.swift */; };
+		74CC59BCEA8ADDE1319A0E12 /* PhotoMosaicOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4169C9F04C89F1721D2847F2 /* PhotoMosaicOverlayView.swift */; };
+		8BAE8935C67E30AA3E6642FE /* PhotoMosaicPlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5A856B6AF83963B9E769B36 /* PhotoMosaicPlanner.swift */; };
+		BC0865602FBC3C3A092E55EB /* PhotoMosaicRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 525E74264CC6F371D7561D5A /* PhotoMosaicRenderer.swift */; };
+		60FD1022B4A089F5E8899B51 /* PhotoMosaicScreensaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = B76CE449651398CCC710403A /* PhotoMosaicScreensaver.swift */; };
+		E6422A5E913D39A9C3968042 /* PhotoMosaicSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E1E94CC673564287CAEE941 /* PhotoMosaicSettings.swift */; };
+		3946E5B932A3B739DEED33C2 /* PhotoMosaicShaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = 45817E13752A62064D6ACB17 /* PhotoMosaicShaders.metal */; };
+		2C74C9E46B8BBDFCD1829971 /* PhotoMosaicShow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98EC17B93BAB37A66DF1AF47 /* PhotoMosaicShow.swift */; };
+		BCC0B2B9583159B485D47F37 /* HoverInfoButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97EA61A91F886F3AEB96C7FA /* HoverInfoButton.swift */; };
+		7F625C752393B0EDB29DE292 /* PhotoMosaicInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EB3D2E54EA00A2D5B776B53 /* PhotoMosaicInfo.swift */; };
+		2E75BB52B0719722EE58006A /* MovingPhotos3DConfigureSheetController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 257837C4E9A97E935B8548FE /* MovingPhotos3DConfigureSheetController.swift */; };
+		5DCBEE2FD6475DCC9FFD6B1A /* MovingPhotos3DController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DECBF8BAC9D0E09B89420B3 /* MovingPhotos3DController.swift */; };
+		490CDACC0E52067B287888D2 /* MovingPhotos3DGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D98B40761576475DA031C70 /* MovingPhotos3DGeometry.swift */; };
+		0E655D3F99D97D40B054D235 /* MovingPhotos3DImageSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A35A6CAE051BD49D6540689 /* MovingPhotos3DImageSource.swift */; };
+		9683A413DB89E6A75209EE48 /* MovingPhotos3DOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4152896D45E80CF59F4C78C4 /* MovingPhotos3DOverlayView.swift */; };
+		1C99C25497116F85934E04E0 /* MovingPhotos3DScreensaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = B575283A643C992F1FD06F5B /* MovingPhotos3DScreensaver.swift */; };
+		0681616ADD458E5424EB4625 /* MovingPhotos3DSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AE7F18B0A5CF15D78A25AD3 /* MovingPhotos3DSettings.swift */; };
+		B528A702C75634BEDB429CF4 /* MovingPhotos3DShapes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A7B3F168E513FFD7DEC57F9 /* MovingPhotos3DShapes.swift */; };
+		644C03D9C2D89989A8F305C3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EF191177B1EAF120DD479B4F /* Assets.xcassets */; };
+		4423ABFE8F250A7713182CD1 /* PipesConfigureSheetController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A945C043FDEF227B4C97A699 /* PipesConfigureSheetController.swift */; };
+		17138B100F9FF2AFC9374740 /* PipesOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72121F71B90529081DB08596 /* PipesOverlayView.swift */; };
+		4382A55C33E0FF2F9FBBED92 /* PipesRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE06EE6C75B1AEE4C55A1699 /* PipesRenderer.swift */; };
+		2466D76CB76CCF6A6494606A /* PipesScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4D0088C900587010027BA3D /* PipesScene.swift */; };
+		8C43F87238700388A388C55D /* PipesScreensaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A0E0C6721834A336CB2E1AD /* PipesScreensaver.swift */; };
+		4A98354527E8D6BC269AF375 /* PipesSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 910200D074C697D255E8A943 /* PipesSettings.swift */; };
+		D4F154F00E559B8F44CFF794 /* PipesShaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = 64D702F2BEE52ECD759F45D3 /* PipesShaders.metal */; };
+		9977F2CC37DE542263AB1A9A /* ChristmasLightsConfigureSheetController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D74FDB0D5C7729B782F003F /* ChristmasLightsConfigureSheetController.swift */; };
+		B0AE0071607CFEDE3DB65F9D /* ChristmasLightsLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DF3DF8CDE49A30C4E9CB06D /* ChristmasLightsLayout.swift */; };
+		12F6CA4DFBF1380DC5EA1438 /* ChristmasLightsOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C278B4ECDA7547CDFE606B93 /* ChristmasLightsOverlayView.swift */; };
+		6A23D0EBEFD15E659DDD4072 /* ChristmasLightsRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6A2B58C8D798B58FCB18866 /* ChristmasLightsRenderer.swift */; };
+		D8CE73E321D78026355C1099 /* ChristmasLightsScreensaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = E52F6A5B011863C9A982CAA2 /* ChristmasLightsScreensaver.swift */; };
+		B5A85FDFF9FF0568FB275515 /* ChristmasLightsSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DCCE68E0F53F25B2C2B73ED /* ChristmasLightsSettings.swift */; };
+		90E6F01B9A8A9D7A8B8EE933 /* ChristmasLightsShaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = 02E3A399EF18F5C36933E3E4 /* ChristmasLightsShaders.metal */; };
+		DA5AEEDB5680F2A008453188 /* WaterTankConfigureSheetController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B15DCF1A0A0CA041905D5B13 /* WaterTankConfigureSheetController.swift */; };
+		E7C4E1F076179E1CB5C57D3D /* WaterTankFish.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99F1584072A07CA645B6DD33 /* WaterTankFish.swift */; };
+		E6B9450330CC58AB53E4E6F0 /* WaterTankOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F0B7714878F4C15CF320B5F /* WaterTankOverlayView.swift */; };
+		50A7EE3665E08EE6644D81E7 /* WaterTankRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2BCAD8B25FC042026217B2F /* WaterTankRenderer.swift */; };
+		D4446E0FFD6274758D54ECBB /* WaterTankScreensaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3ECCFEBC8D4AB8D7FCA11C3 /* WaterTankScreensaver.swift */; };
+		059BFF78041EFEFD1C34DA19 /* WaterTankSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F8F0B6B1B60631240677850 /* WaterTankSettings.swift */; };
+		BEDE3574736B497603824ECC /* WaterTankShaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = 10520BC4CB49ECDA9D3CA3FE /* WaterTankShaders.metal */; };
+		79109F8FFCDE9458531E97CA /* WaterTankFishKinds.swift in Sources */ = {isa = PBXBuildFile; fileRef = A741B1D6C0BD32F0E024DD39 /* WaterTankFishKinds.swift */; };
+		C7444F0BEB6BE138B5DBA419 /* WaterTankMeshFish.swift in Sources */ = {isa = PBXBuildFile; fileRef = BED1CED2088E9AC7163E1C60 /* WaterTankMeshFish.swift */; };
+		A729A1723A7F41BDBCE5440A /* WaterTankBuiltInFish.swift in Sources */ = {isa = PBXBuildFile; fileRef = D64A9177DA044A3B7BEE9F50 /* WaterTankBuiltInFish.swift */; };
+		26C480D8AF5A16BB94E35DAA /* WaterTankFishLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 549DEB436DCECB8EC2136D07 /* WaterTankFishLoader.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		02778F2FA47836DC03210499 /* PhotoTowerOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoTowerOverlayView.swift; sourceTree = "<group>"; };
+		02A99E6F2C3BB7E7AC3FE414 /* LatticeConfigureSheetController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LatticeConfigureSheetController.swift; sourceTree = "<group>"; };
+		037B6E34ED2CA0E94108237C /* FlyingWindowsOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlyingWindowsOverlayView.swift; sourceTree = "<group>"; };
+		05CE37EDB3B88020B2C41244 /* HillsShaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = HillsShaders.metal; sourceTree = "<group>"; };
+		0601553BB3AF5A500A4C8DA8 /* PhotoLibraryProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoLibraryProvider.swift; sourceTree = "<group>"; };
+		0758E3ABCE1B15E12CF9132B /* HillsMath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HillsMath.swift; sourceTree = "<group>"; };
+		1662DE3C85D4417239848CEF /* indtex2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = indtex2.png; sourceTree = "<group>"; };
+		1C7D6FB95064EA8DAAE61F76 /* WaterSimulation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaterSimulation.swift; sourceTree = "<group>"; };
+		1E640C09E204197433224F6D /* DesktopBackgroundCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesktopBackgroundCapture.swift; sourceTree = "<group>"; };
+		233BCB1B89CB87A03A0AA6E3 /* PhotoShapeGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoShapeGenerator.swift; sourceTree = "<group>"; };
+		24B758B8F9BB152CB5CE7891 /* FlyingWindows.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FlyingWindows.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		26A51BE3C478D241B1D58F37 /* Screensaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Screensaver.swift; sourceTree = "<group>"; };
+		2DAC5A98E3AD6B7D755F33DF /* HillsOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HillsOverlayView.swift; sourceTree = "<group>"; };
+		3586C3C00BAEAFBEE336D2EE /* ghostlytex.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ghostlytex.png; sourceTree = "<group>"; };
+		3CC5B8E9C429ECBC56B80707 /* BulgeConfigureSheetController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BulgeConfigureSheetController.swift; sourceTree = "<group>"; };
+		444A3DF1FB939645F6143BAA /* BulgeSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BulgeSettings.swift; sourceTree = "<group>"; };
+		48F9EDB398E6EA91FE2497A0 /* brasstex.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = brasstex.png; sourceTree = "<group>"; };
+		4B91D696EC5A31E40AFB0021 /* StatusItemController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusItemController.swift; sourceTree = "<group>"; };
+		4F137E8805E9393D3CE95993 /* HillsScreensaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HillsScreensaver.swift; sourceTree = "<group>"; };
+		50A33312F81741F68777F1A1 /* BulgeScreensaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BulgeScreensaver.swift; sourceTree = "<group>"; };
+		526A01D91017243189C17506 /* ScreensaverOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreensaverOverlayView.swift; sourceTree = "<group>"; };
+		55D2B351983B576A03132E1C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		56976125925E646E0B6A64F4 /* WaterRefractionKernel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaterRefractionKernel.swift; sourceTree = "<group>"; };
+		5B5DA93A8E571B5557555631 /* heightmap.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = heightmap.png; sourceTree = "<group>"; };
+		5D3EE07A244DA24A0BC1CA26 /* chrometex.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = chrometex.png; sourceTree = "<group>"; };
+		6244DE18D026CEB307A81CDF /* LatticeMath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LatticeMath.swift; sourceTree = "<group>"; };
+		65D3A3C2F8702263611AED35 /* HillsRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HillsRenderer.swift; sourceTree = "<group>"; };
+		666A9BFE11C2ED6041CE88BB /* WindowCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowCard.swift; sourceTree = "<group>"; };
+		6A506704F4BF72B3BFBBF94D /* IdleMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IdleMonitor.swift; sourceTree = "<group>"; };
+		6D92E2333154CF1337918C02 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		72316C56DE80F1368FBD6003 /* PhotoTile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoTile.swift; sourceTree = "<group>"; };
+		7D0566A8D339D020FB1B38A7 /* LatticeScreensaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LatticeScreensaver.swift; sourceTree = "<group>"; };
+		7E9A50DF0C49F24CB7051312 /* FlyingWindowsScreensaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlyingWindowsScreensaver.swift; sourceTree = "<group>"; };
+		7EAA987DF0B436F2148E105C /* LatticeCamera.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LatticeCamera.swift; sourceTree = "<group>"; };
+		808A620324E27C8E276A855C /* BulgeOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BulgeOverlayView.swift; sourceTree = "<group>"; };
+		843A9FEE69ED7CDDD2FEF329 /* LotsaWaterSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LotsaWaterSettings.swift; sourceTree = "<group>"; };
+		883ABC4D939D5E00AD5B1FAA /* LatticeRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LatticeRenderer.swift; sourceTree = "<group>"; };
+		8BFCF54F3D1DD19F4489F21D /* LotsaWaterScreensaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LotsaWaterScreensaver.swift; sourceTree = "<group>"; };
+		92D3D976A2190AE5741B8017 /* crystex.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = crystex.png; sourceTree = "<group>"; };
+		966B82FA5960F7542453DE74 /* lightmap.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = lightmap.png; sourceTree = "<group>"; };
+		97B723E3712799C8B28B8F71 /* Metal.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Metal.framework; path = System/Library/Frameworks/Metal.framework; sourceTree = SDKROOT; };
+		A0BE4A9143C37B43610E798F /* PhotoTowerConfigureSheetController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoTowerConfigureSheetController.swift; sourceTree = "<group>"; };
+		A3549A21978DF82108659477 /* FlyingWindowsSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlyingWindowsSettings.swift; sourceTree = "<group>"; };
+		A440E789B33C0CF3C410A623 /* grass.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = grass.jpg; sourceTree = "<group>"; };
+		A58EAB12C534B1ACA92F4914 /* circuittex.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = circuittex.png; sourceTree = "<group>"; };
+		A6893C8785C4840C92BAC41B /* doughtex.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = doughtex.png; sourceTree = "<group>"; };
+		AAF4778FB5A6CB34CFA87813 /* CapturedWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CapturedWindow.swift; sourceTree = "<group>"; };
+		AD9142F77F3B28BF01C32EC4 /* LatticeShaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = LatticeShaders.metal; sourceTree = "<group>"; };
+		ADA3227321E12A4F59464324 /* HillsConfigureSheetController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HillsConfigureSheetController.swift; sourceTree = "<group>"; };
+		AF56FA22D4452E7D603E3E50 /* LatticeOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LatticeOverlayView.swift; sourceTree = "<group>"; };
+		B1BA55121ACD0827600497C0 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		B7561FA9EB56AAD59ACAA73D /* shinytex.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = shinytex.png; sourceTree = "<group>"; };
+		BA78365F05F12445F41A08A0 /* LotsaWaterConfigureSheetController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LotsaWaterConfigureSheetController.swift; sourceTree = "<group>"; };
+		C4404F44D3B93A96EEB62D72 /* WaterFieldMapBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaterFieldMapBuilder.swift; sourceTree = "<group>"; };
+		C5CFF3885996FA28D1C02283 /* OverlayWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayWindow.swift; sourceTree = "<group>"; };
+		CD6336DB546409D3B2A7BE8C /* HillsSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HillsSettings.swift; sourceTree = "<group>"; };
+		D013AADFBADC8A77B972EF0B /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		D19E61E0CAE00A90718084A9 /* indtex1.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = indtex1.png; sourceTree = "<group>"; };
+		D386AC856B5EE1C772131336 /* MetalKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MetalKit.framework; path = System/Library/Frameworks/MetalKit.framework; sourceTree = SDKROOT; };
+		D3FF7BD86368BFE963BC2E31 /* WindowCaptureService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowCaptureService.swift; sourceTree = "<group>"; };
+		D994F611E927FAC58A218294 /* PassthroughView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PassthroughView.swift; sourceTree = "<group>"; };
+		DC86F2F155E338A8AB986FD5 /* LatticeGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LatticeGeometry.swift; sourceTree = "<group>"; };
+		DF121896E8E81350F7EC451A /* PhotoTowerScreensaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoTowerScreensaver.swift; sourceTree = "<group>"; };
+		E2897D2F27471C482D66D5E7 /* LatticeSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LatticeSettings.swift; sourceTree = "<group>"; };
+		EFFE1029F4ED52DD71A2985C /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
+		F430A9280B3395C9A8470424 /* ScreenCaptureKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ScreenCaptureKit.framework; path = System/Library/Frameworks/ScreenCaptureKit.framework; sourceTree = SDKROOT; };
+		F68BAF943436035A04243B62 /* FlyingWindowsConfigureSheetController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlyingWindowsConfigureSheetController.swift; sourceTree = "<group>"; };
+		F69E73891335360869E6AF92 /* PhotoTowerSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoTowerSettings.swift; sourceTree = "<group>"; };
+		F9B630C12DF05915A2F14D45 /* LotsaWaterOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LotsaWaterOverlayView.swift; sourceTree = "<group>"; };
+		47524260D439625FC1BEA102 /* PlasmaTunnelConfigureSheetController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlasmaTunnelConfigureSheetController.swift; sourceTree = "<group>"; };
+		4AAEFF60CE1FE88F0716ABEA /* PlasmaTunnelOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlasmaTunnelOverlayView.swift; sourceTree = "<group>"; };
+		6357F2501B9A7D0268B69514 /* PlasmaTunnelRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlasmaTunnelRenderer.swift; sourceTree = "<group>"; };
+		0B390FD37DC1F88CBD62C1EC /* PlasmaTunnelScreensaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlasmaTunnelScreensaver.swift; sourceTree = "<group>"; };
+		76C3B2D0390C3ED4758F090E /* PlasmaTunnelSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlasmaTunnelSettings.swift; sourceTree = "<group>"; };
+		8C2C7043FBE90519F6E02C41 /* PlasmaTunnelShaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = PlasmaTunnelShaders.metal; sourceTree = "<group>"; };
+		C2B60202D6CCCA4545C38612 /* plasmatunnel_caustics.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = plasmatunnel_caustics.png; sourceTree = "<group>"; };
+		4F8489468CC1F6BAA9DB7422 /* plasmatunnel_walls.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = plasmatunnel_walls.png; sourceTree = "<group>"; };
+		72535AF2CF821C7500DE6EB3 /* FenetresVolantesConfigureSheetController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FenetresVolantesConfigureSheetController.swift; sourceTree = "<group>"; };
+		F63F342EDB7C630E7703F41B /* FenetresVolantesOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FenetresVolantesOverlayView.swift; sourceTree = "<group>"; };
+		AA159D84F69704A3B4B909D9 /* FenetresVolantesRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FenetresVolantesRenderer.swift; sourceTree = "<group>"; };
+		07912BCCE290F7199FF873A5 /* FenetresVolantesScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FenetresVolantesScene.swift; sourceTree = "<group>"; };
+		12B576BA4C68254CC0684969 /* FenetresVolantesScreensaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FenetresVolantesScreensaver.swift; sourceTree = "<group>"; };
+		0618D46E6140CF599B05F6C9 /* FenetresVolantesSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FenetresVolantesSettings.swift; sourceTree = "<group>"; };
+		30D4D07E938C46B176BF8662 /* FenetresVolantesShaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = FenetresVolantesShaders.metal; sourceTree = "<group>"; };
+		128D68B0D54834D890D37311 /* fenetresvolantes_sheen.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = fenetresvolantes_sheen.png; sourceTree = "<group>"; };
+		F370CE55ABFA3AD24288A008 /* LotsaGlassConfigureSheetController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LotsaGlassConfigureSheetController.swift; sourceTree = "<group>"; };
+		FF64C30FCF7954300A499D23 /* LotsaGlassOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LotsaGlassOverlayView.swift; sourceTree = "<group>"; };
+		A641C1A00496CC265EF6E9F9 /* LotsaGlassRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LotsaGlassRenderer.swift; sourceTree = "<group>"; };
+		742BC783302C8C34B8BE2512 /* LotsaGlassScreensaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LotsaGlassScreensaver.swift; sourceTree = "<group>"; };
+		CD58020FC806781DF7394D4D /* LotsaGlassSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LotsaGlassSettings.swift; sourceTree = "<group>"; };
+		DC3FDE70257B419C4A0417AC /* LotsaGlassShaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = LotsaGlassShaders.metal; sourceTree = "<group>"; };
+		D62D2E671E2E8A65B9512F83 /* lotsaglass_back.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = lotsaglass_back.jpg; sourceTree = "<group>"; };
+		30348E37CA01F60E64BBACAF /* lotsaglass_bottom.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = lotsaglass_bottom.jpg; sourceTree = "<group>"; };
+		F88938F56672D1F0F000C4B3 /* lotsaglass_front.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = lotsaglass_front.jpg; sourceTree = "<group>"; };
+		6A301F0F64BD301913F65784 /* lotsaglass_left.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = lotsaglass_left.jpg; sourceTree = "<group>"; };
+		E981C521298AADDEB34B9C30 /* lotsaglass_right.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = lotsaglass_right.jpg; sourceTree = "<group>"; };
+		18E21701A02CB55E79AB7F76 /* lotsaglass_spheremap.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = lotsaglass_spheremap.png; sourceTree = "<group>"; };
+		EC33299325D6DFEDDFBD60FB /* lotsaglass_top.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = lotsaglass_top.jpg; sourceTree = "<group>"; };
+		BEA3F23CA1D6417E1542EC3B /* LotsaSnowConfigureSheetController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LotsaSnowConfigureSheetController.swift; sourceTree = "<group>"; };
+		336B9701061B339F1D219955 /* LotsaSnowGrower.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LotsaSnowGrower.swift; sourceTree = "<group>"; };
+		09839AC94189D6674FBDD7EC /* LotsaSnowOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LotsaSnowOverlayView.swift; sourceTree = "<group>"; };
+		D9C81EB9F29027D97AE3DEC9 /* LotsaSnowRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LotsaSnowRenderer.swift; sourceTree = "<group>"; };
+		C89679C0C12E6BCB5F0661C7 /* LotsaSnowScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LotsaSnowScene.swift; sourceTree = "<group>"; };
+		4D12C2938FBD7438F80D5DFE /* LotsaSnowScreensaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LotsaSnowScreensaver.swift; sourceTree = "<group>"; };
+		30C5A2CE5868E0794C3A3C70 /* LotsaSnowSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LotsaSnowSettings.swift; sourceTree = "<group>"; };
+		AA22216CA76627ABF8E044CC /* LotsaSnowShaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = LotsaSnowShaders.metal; sourceTree = "<group>"; };
+		1345D0FDC88DA1FDFD7CAE49 /* LotsaClockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LotsaClockView.swift; sourceTree = "<group>"; };
+		68C4A5C35B735AAAEB7D641B /* PhotoMosaicConfigureSheetController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoMosaicConfigureSheetController.swift; sourceTree = "<group>"; };
+		8AC852A46C219B92F82DDF7F /* PhotoMosaicLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoMosaicLibrary.swift; sourceTree = "<group>"; };
+		4169C9F04C89F1721D2847F2 /* PhotoMosaicOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoMosaicOverlayView.swift; sourceTree = "<group>"; };
+		E5A856B6AF83963B9E769B36 /* PhotoMosaicPlanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoMosaicPlanner.swift; sourceTree = "<group>"; };
+		525E74264CC6F371D7561D5A /* PhotoMosaicRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoMosaicRenderer.swift; sourceTree = "<group>"; };
+		B76CE449651398CCC710403A /* PhotoMosaicScreensaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoMosaicScreensaver.swift; sourceTree = "<group>"; };
+		5E1E94CC673564287CAEE941 /* PhotoMosaicSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoMosaicSettings.swift; sourceTree = "<group>"; };
+		45817E13752A62064D6ACB17 /* PhotoMosaicShaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = PhotoMosaicShaders.metal; sourceTree = "<group>"; };
+		98EC17B93BAB37A66DF1AF47 /* PhotoMosaicShow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoMosaicShow.swift; sourceTree = "<group>"; };
+		97EA61A91F886F3AEB96C7FA /* HoverInfoButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoverInfoButton.swift; sourceTree = "<group>"; };
+		6EB3D2E54EA00A2D5B776B53 /* PhotoMosaicInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoMosaicInfo.swift; sourceTree = "<group>"; };
+		257837C4E9A97E935B8548FE /* MovingPhotos3DConfigureSheetController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovingPhotos3DConfigureSheetController.swift; sourceTree = "<group>"; };
+		1DECBF8BAC9D0E09B89420B3 /* MovingPhotos3DController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovingPhotos3DController.swift; sourceTree = "<group>"; };
+		4D98B40761576475DA031C70 /* MovingPhotos3DGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovingPhotos3DGeometry.swift; sourceTree = "<group>"; };
+		7A35A6CAE051BD49D6540689 /* MovingPhotos3DImageSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovingPhotos3DImageSource.swift; sourceTree = "<group>"; };
+		4152896D45E80CF59F4C78C4 /* MovingPhotos3DOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovingPhotos3DOverlayView.swift; sourceTree = "<group>"; };
+		B575283A643C992F1FD06F5B /* MovingPhotos3DScreensaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovingPhotos3DScreensaver.swift; sourceTree = "<group>"; };
+		8AE7F18B0A5CF15D78A25AD3 /* MovingPhotos3DSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovingPhotos3DSettings.swift; sourceTree = "<group>"; };
+		0A7B3F168E513FFD7DEC57F9 /* MovingPhotos3DShapes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovingPhotos3DShapes.swift; sourceTree = "<group>"; };
+		EF191177B1EAF120DD479B4F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A945C043FDEF227B4C97A699 /* PipesConfigureSheetController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PipesConfigureSheetController.swift; sourceTree = "<group>"; };
+		72121F71B90529081DB08596 /* PipesOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PipesOverlayView.swift; sourceTree = "<group>"; };
+		CE06EE6C75B1AEE4C55A1699 /* PipesRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PipesRenderer.swift; sourceTree = "<group>"; };
+		D4D0088C900587010027BA3D /* PipesScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PipesScene.swift; sourceTree = "<group>"; };
+		7A0E0C6721834A336CB2E1AD /* PipesScreensaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PipesScreensaver.swift; sourceTree = "<group>"; };
+		910200D074C697D255E8A943 /* PipesSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PipesSettings.swift; sourceTree = "<group>"; };
+		64D702F2BEE52ECD759F45D3 /* PipesShaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = PipesShaders.metal; sourceTree = "<group>"; };
+		4D74FDB0D5C7729B782F003F /* ChristmasLightsConfigureSheetController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChristmasLightsConfigureSheetController.swift; sourceTree = "<group>"; };
+		0DF3DF8CDE49A30C4E9CB06D /* ChristmasLightsLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChristmasLightsLayout.swift; sourceTree = "<group>"; };
+		C278B4ECDA7547CDFE606B93 /* ChristmasLightsOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChristmasLightsOverlayView.swift; sourceTree = "<group>"; };
+		D6A2B58C8D798B58FCB18866 /* ChristmasLightsRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChristmasLightsRenderer.swift; sourceTree = "<group>"; };
+		E52F6A5B011863C9A982CAA2 /* ChristmasLightsScreensaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChristmasLightsScreensaver.swift; sourceTree = "<group>"; };
+		8DCCE68E0F53F25B2C2B73ED /* ChristmasLightsSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChristmasLightsSettings.swift; sourceTree = "<group>"; };
+		02E3A399EF18F5C36933E3E4 /* ChristmasLightsShaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = ChristmasLightsShaders.metal; sourceTree = "<group>"; };
+		B15DCF1A0A0CA041905D5B13 /* WaterTankConfigureSheetController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaterTankConfigureSheetController.swift; sourceTree = "<group>"; };
+		99F1584072A07CA645B6DD33 /* WaterTankFish.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaterTankFish.swift; sourceTree = "<group>"; };
+		2F0B7714878F4C15CF320B5F /* WaterTankOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaterTankOverlayView.swift; sourceTree = "<group>"; };
+		A2BCAD8B25FC042026217B2F /* WaterTankRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaterTankRenderer.swift; sourceTree = "<group>"; };
+		C3ECCFEBC8D4AB8D7FCA11C3 /* WaterTankScreensaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaterTankScreensaver.swift; sourceTree = "<group>"; };
+		7F8F0B6B1B60631240677850 /* WaterTankSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaterTankSettings.swift; sourceTree = "<group>"; };
+		10520BC4CB49ECDA9D3CA3FE /* WaterTankShaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = WaterTankShaders.metal; sourceTree = "<group>"; };
+		A741B1D6C0BD32F0E024DD39 /* WaterTankFishKinds.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaterTankFishKinds.swift; sourceTree = "<group>"; };
+		BED1CED2088E9AC7163E1C60 /* WaterTankMeshFish.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaterTankMeshFish.swift; sourceTree = "<group>"; };
+		D64A9177DA044A3B7BEE9F50 /* WaterTankBuiltInFish.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaterTankBuiltInFish.swift; sourceTree = "<group>"; };
+		549DEB436DCECB8EC2136D07 /* WaterTankFishLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaterTankFishLoader.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D3C742CD68C08DE0A2340981 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				353BECBB75029F0BD12259DA /* Cocoa.framework in Frameworks */,
+				C5BAF12072583DDBA2F8BDD8 /* ScreenCaptureKit.framework in Frameworks */,
+				429BE5675E2659D07169A378 /* Metal.framework in Frameworks */,
+				4E70AEC8C5033CDAB6C2AF4A /* MetalKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		01E1AE6D3DC5F94AA5FF19D0 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				24B758B8F9BB152CB5CE7891 /* FlyingWindows.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		178B355279C6A82DC8369011 /* FlyingWindows */ = {
+			isa = PBXGroup;
+			children = (
+				5DA9CD66F082DE2CD8BE28D9 /* App */,
+				57B3023D9A1B1D27C4BBB706 /* Screensavers */,
+			);
+			path = FlyingWindows;
+			sourceTree = "<group>";
+		};
+		2FCF9AB71AFF878DB70A3528 /* PhotoTower */ = {
+			isa = PBXGroup;
+			children = (
+				0601553BB3AF5A500A4C8DA8 /* PhotoLibraryProvider.swift */,
+				233BCB1B89CB87A03A0AA6E3 /* PhotoShapeGenerator.swift */,
+				72316C56DE80F1368FBD6003 /* PhotoTile.swift */,
+				A0BE4A9143C37B43610E798F /* PhotoTowerConfigureSheetController.swift */,
+				02778F2FA47836DC03210499 /* PhotoTowerOverlayView.swift */,
+				DF121896E8E81350F7EC451A /* PhotoTowerScreensaver.swift */,
+				F69E73891335360869E6AF92 /* PhotoTowerSettings.swift */,
+			);
+			path = PhotoTower;
+			sourceTree = "<group>";
+		};
+		30478AF9F498D6A457939276 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				EFFE1029F4ED52DD71A2985C /* Cocoa.framework */,
+				F430A9280B3395C9A8470424 /* ScreenCaptureKit.framework */,
+				97B723E3712799C8B28B8F71 /* Metal.framework */,
+				D386AC856B5EE1C772131336 /* MetalKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		31A0DBE2EE1626BCEE649DDC /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A440E789B33C0CF3C410A623 /* grass.jpg */,
+				5B5DA93A8E571B5557555631 /* heightmap.png */,
+				966B82FA5960F7542453DE74 /* lightmap.png */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		37CB724834C5E8FAF76BA030 = {
+			isa = PBXGroup;
+			children = (
+				178B355279C6A82DC8369011 /* FlyingWindows */,
+				30478AF9F498D6A457939276 /* Frameworks */,
+				01E1AE6D3DC5F94AA5FF19D0 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		3ECEFAE3C0C30A2A41A8CFE5 /* Hills */ = {
+			isa = PBXGroup;
+			children = (
+				ADA3227321E12A4F59464324 /* HillsConfigureSheetController.swift */,
+				0758E3ABCE1B15E12CF9132B /* HillsMath.swift */,
+				2DAC5A98E3AD6B7D755F33DF /* HillsOverlayView.swift */,
+				65D3A3C2F8702263611AED35 /* HillsRenderer.swift */,
+				4F137E8805E9393D3CE95993 /* HillsScreensaver.swift */,
+				CD6336DB546409D3B2A7BE8C /* HillsSettings.swift */,
+				05CE37EDB3B88020B2C41244 /* HillsShaders.metal */,
+				31A0DBE2EE1626BCEE649DDC /* Resources */,
+			);
+			path = Hills;
+			sourceTree = "<group>";
+		};
+		57B3023D9A1B1D27C4BBB706 /* Screensavers */ = {
+			isa = PBXGroup;
+			children = (
+				74A98F3358D128D93E6DFB76 /* Bulge */,
+				AACB3C8BDED1F58649FEDC2E /* FenetresVolantes */,
+				82AE8BEC6E2FBB81EA8449AA /* FlyingWindows */,
+				3ECEFAE3C0C30A2A41A8CFE5 /* Hills */,
+				5B257E5C22C00FC902E2DA9E /* Lattice */,
+				4C8455EB5BA52AC7EF410550 /* LotsaGlass */,
+				451DB345CE812FB448E3E5D6 /* LotsaSnow */,
+				7FC66D93AD4059E789E8B260 /* PhotoMosaic */,
+				D77B2BE2107AE8AEC996D31F /* MovingPhotos3D */,
+				EA24E45072836BEF7EB82650 /* LotsaWater */,
+				2FCF9AB71AFF878DB70A3528 /* PhotoTower */,
+				D2C3113DACC3460AF49E4E13 /* PlasmaTunnel */,
+				CE40FCACBF65368CBC211F82 /* Pipes */,
+				E9FAE86AAC823FEB241075A3 /* ChristmasLights */,
+				673469C02193F7229FABAF88 /* WaterTank */,
+			);
+			path = Screensavers;
+			sourceTree = "<group>";
+		};
+		5B257E5C22C00FC902E2DA9E /* Lattice */ = {
+			isa = PBXGroup;
+			children = (
+				7EAA987DF0B436F2148E105C /* LatticeCamera.swift */,
+				02A99E6F2C3BB7E7AC3FE414 /* LatticeConfigureSheetController.swift */,
+				DC86F2F155E338A8AB986FD5 /* LatticeGeometry.swift */,
+				6244DE18D026CEB307A81CDF /* LatticeMath.swift */,
+				AF56FA22D4452E7D603E3E50 /* LatticeOverlayView.swift */,
+				883ABC4D939D5E00AD5B1FAA /* LatticeRenderer.swift */,
+				7D0566A8D339D020FB1B38A7 /* LatticeScreensaver.swift */,
+				E2897D2F27471C482D66D5E7 /* LatticeSettings.swift */,
+				AD9142F77F3B28BF01C32EC4 /* LatticeShaders.metal */,
+				B049BEDFDFCF6D8A3A186F7E /* Resources */,
+			);
+			path = Lattice;
+			sourceTree = "<group>";
+		};
+		5DA9CD66F082DE2CD8BE28D9 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				D013AADFBADC8A77B972EF0B /* AppDelegate.swift */,
+				B1BA55121ACD0827600497C0 /* AppSettings.swift */,
+				1E640C09E204197433224F6D /* DesktopBackgroundCapture.swift */,
+				EF191177B1EAF120DD479B4F /* Assets.xcassets */,
+				97EA61A91F886F3AEB96C7FA /* HoverInfoButton.swift */,
+				1345D0FDC88DA1FDFD7CAE49 /* LotsaClockView.swift */,
+				6A506704F4BF72B3BFBBF94D /* IdleMonitor.swift */,
+				55D2B351983B576A03132E1C /* Info.plist */,
+				C5CFF3885996FA28D1C02283 /* OverlayWindow.swift */,
+				D994F611E927FAC58A218294 /* PassthroughView.swift */,
+				26A51BE3C478D241B1D58F37 /* Screensaver.swift */,
+				526A01D91017243189C17506 /* ScreensaverOverlayView.swift */,
+				4B91D696EC5A31E40AFB0021 /* StatusItemController.swift */,
+				6D92E2333154CF1337918C02 /* main.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		74A98F3358D128D93E6DFB76 /* Bulge */ = {
+			isa = PBXGroup;
+			children = (
+				3CC5B8E9C429ECBC56B80707 /* BulgeConfigureSheetController.swift */,
+				808A620324E27C8E276A855C /* BulgeOverlayView.swift */,
+				50A33312F81741F68777F1A1 /* BulgeScreensaver.swift */,
+				444A3DF1FB939645F6143BAA /* BulgeSettings.swift */,
+			);
+			path = Bulge;
+			sourceTree = "<group>";
+		};
+		82AE8BEC6E2FBB81EA8449AA /* FlyingWindows */ = {
+			isa = PBXGroup;
+			children = (
+				AAF4778FB5A6CB34CFA87813 /* CapturedWindow.swift */,
+				F68BAF943436035A04243B62 /* FlyingWindowsConfigureSheetController.swift */,
+				037B6E34ED2CA0E94108237C /* FlyingWindowsOverlayView.swift */,
+				7E9A50DF0C49F24CB7051312 /* FlyingWindowsScreensaver.swift */,
+				A3549A21978DF82108659477 /* FlyingWindowsSettings.swift */,
+				D3FF7BD86368BFE963BC2E31 /* WindowCaptureService.swift */,
+				666A9BFE11C2ED6041CE88BB /* WindowCard.swift */,
+			);
+			path = FlyingWindows;
+			sourceTree = "<group>";
+		};
+		B049BEDFDFCF6D8A3A186F7E /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				48F9EDB398E6EA91FE2497A0 /* brasstex.png */,
+				5D3EE07A244DA24A0BC1CA26 /* chrometex.png */,
+				A58EAB12C534B1ACA92F4914 /* circuittex.png */,
+				92D3D976A2190AE5741B8017 /* crystex.png */,
+				A6893C8785C4840C92BAC41B /* doughtex.png */,
+				3586C3C00BAEAFBEE336D2EE /* ghostlytex.png */,
+				D19E61E0CAE00A90718084A9 /* indtex1.png */,
+				1662DE3C85D4417239848CEF /* indtex2.png */,
+				B7561FA9EB56AAD59ACAA73D /* shinytex.png */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		EA24E45072836BEF7EB82650 /* LotsaWater */ = {
+			isa = PBXGroup;
+			children = (
+				BA78365F05F12445F41A08A0 /* LotsaWaterConfigureSheetController.swift */,
+				F9B630C12DF05915A2F14D45 /* LotsaWaterOverlayView.swift */,
+				8BFCF54F3D1DD19F4489F21D /* LotsaWaterScreensaver.swift */,
+				843A9FEE69ED7CDDD2FEF329 /* LotsaWaterSettings.swift */,
+				C4404F44D3B93A96EEB62D72 /* WaterFieldMapBuilder.swift */,
+				56976125925E646E0B6A64F4 /* WaterRefractionKernel.swift */,
+				1C7D6FB95064EA8DAAE61F76 /* WaterSimulation.swift */,
+			);
+			path = LotsaWater;
+			sourceTree = "<group>";
+		};
+		D2C3113DACC3460AF49E4E13 /* PlasmaTunnel */ = {
+			isa = PBXGroup;
+			children = (
+				47524260D439625FC1BEA102 /* PlasmaTunnelConfigureSheetController.swift */,
+				4AAEFF60CE1FE88F0716ABEA /* PlasmaTunnelOverlayView.swift */,
+				6357F2501B9A7D0268B69514 /* PlasmaTunnelRenderer.swift */,
+				0B390FD37DC1F88CBD62C1EC /* PlasmaTunnelScreensaver.swift */,
+				76C3B2D0390C3ED4758F090E /* PlasmaTunnelSettings.swift */,
+				8C2C7043FBE90519F6E02C41 /* PlasmaTunnelShaders.metal */,
+				0441D358A115959E4A775B96 /* Resources */,
+			);
+			path = PlasmaTunnel;
+			sourceTree = "<group>";
+		};
+		0441D358A115959E4A775B96 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				C2B60202D6CCCA4545C38612 /* plasmatunnel_caustics.png */,
+				4F8489468CC1F6BAA9DB7422 /* plasmatunnel_walls.png */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		AACB3C8BDED1F58649FEDC2E /* FenetresVolantes */ = {
+			isa = PBXGroup;
+			children = (
+				72535AF2CF821C7500DE6EB3 /* FenetresVolantesConfigureSheetController.swift */,
+				F63F342EDB7C630E7703F41B /* FenetresVolantesOverlayView.swift */,
+				AA159D84F69704A3B4B909D9 /* FenetresVolantesRenderer.swift */,
+				07912BCCE290F7199FF873A5 /* FenetresVolantesScene.swift */,
+				12B576BA4C68254CC0684969 /* FenetresVolantesScreensaver.swift */,
+				0618D46E6140CF599B05F6C9 /* FenetresVolantesSettings.swift */,
+				30D4D07E938C46B176BF8662 /* FenetresVolantesShaders.metal */,
+				52BFB156C203BB5665B0F98B /* Resources */,
+			);
+			path = FenetresVolantes;
+			sourceTree = "<group>";
+		};
+		52BFB156C203BB5665B0F98B /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				128D68B0D54834D890D37311 /* fenetresvolantes_sheen.png */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		4C8455EB5BA52AC7EF410550 /* LotsaGlass */ = {
+			isa = PBXGroup;
+			children = (
+				F370CE55ABFA3AD24288A008 /* LotsaGlassConfigureSheetController.swift */,
+				FF64C30FCF7954300A499D23 /* LotsaGlassOverlayView.swift */,
+				A641C1A00496CC265EF6E9F9 /* LotsaGlassRenderer.swift */,
+				742BC783302C8C34B8BE2512 /* LotsaGlassScreensaver.swift */,
+				CD58020FC806781DF7394D4D /* LotsaGlassSettings.swift */,
+				DC3FDE70257B419C4A0417AC /* LotsaGlassShaders.metal */,
+				8D3723538A5EE5B66DB81DBD /* Resources */,
+			);
+			path = LotsaGlass;
+			sourceTree = "<group>";
+		};
+		8D3723538A5EE5B66DB81DBD /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				D62D2E671E2E8A65B9512F83 /* lotsaglass_back.jpg */,
+				30348E37CA01F60E64BBACAF /* lotsaglass_bottom.jpg */,
+				F88938F56672D1F0F000C4B3 /* lotsaglass_front.jpg */,
+				6A301F0F64BD301913F65784 /* lotsaglass_left.jpg */,
+				E981C521298AADDEB34B9C30 /* lotsaglass_right.jpg */,
+				18E21701A02CB55E79AB7F76 /* lotsaglass_spheremap.png */,
+				EC33299325D6DFEDDFBD60FB /* lotsaglass_top.jpg */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		451DB345CE812FB448E3E5D6 /* LotsaSnow */ = {
+			isa = PBXGroup;
+			children = (
+				BEA3F23CA1D6417E1542EC3B /* LotsaSnowConfigureSheetController.swift */,
+				336B9701061B339F1D219955 /* LotsaSnowGrower.swift */,
+				09839AC94189D6674FBDD7EC /* LotsaSnowOverlayView.swift */,
+				D9C81EB9F29027D97AE3DEC9 /* LotsaSnowRenderer.swift */,
+				C89679C0C12E6BCB5F0661C7 /* LotsaSnowScene.swift */,
+				4D12C2938FBD7438F80D5DFE /* LotsaSnowScreensaver.swift */,
+				30C5A2CE5868E0794C3A3C70 /* LotsaSnowSettings.swift */,
+				AA22216CA76627ABF8E044CC /* LotsaSnowShaders.metal */,
+			);
+			path = LotsaSnow;
+			sourceTree = "<group>";
+		};
+		7FC66D93AD4059E789E8B260 /* PhotoMosaic */ = {
+			isa = PBXGroup;
+			children = (
+				68C4A5C35B735AAAEB7D641B /* PhotoMosaicConfigureSheetController.swift */,
+				8AC852A46C219B92F82DDF7F /* PhotoMosaicLibrary.swift */,
+				6EB3D2E54EA00A2D5B776B53 /* PhotoMosaicInfo.swift */,
+				4169C9F04C89F1721D2847F2 /* PhotoMosaicOverlayView.swift */,
+				E5A856B6AF83963B9E769B36 /* PhotoMosaicPlanner.swift */,
+				525E74264CC6F371D7561D5A /* PhotoMosaicRenderer.swift */,
+				B76CE449651398CCC710403A /* PhotoMosaicScreensaver.swift */,
+				5E1E94CC673564287CAEE941 /* PhotoMosaicSettings.swift */,
+				45817E13752A62064D6ACB17 /* PhotoMosaicShaders.metal */,
+				98EC17B93BAB37A66DF1AF47 /* PhotoMosaicShow.swift */,
+			);
+			path = PhotoMosaic;
+			sourceTree = "<group>";
+		};
+		D77B2BE2107AE8AEC996D31F /* MovingPhotos3D */ = {
+			isa = PBXGroup;
+			children = (
+				257837C4E9A97E935B8548FE /* MovingPhotos3DConfigureSheetController.swift */,
+				1DECBF8BAC9D0E09B89420B3 /* MovingPhotos3DController.swift */,
+				4D98B40761576475DA031C70 /* MovingPhotos3DGeometry.swift */,
+				7A35A6CAE051BD49D6540689 /* MovingPhotos3DImageSource.swift */,
+				4152896D45E80CF59F4C78C4 /* MovingPhotos3DOverlayView.swift */,
+				B575283A643C992F1FD06F5B /* MovingPhotos3DScreensaver.swift */,
+				8AE7F18B0A5CF15D78A25AD3 /* MovingPhotos3DSettings.swift */,
+				0A7B3F168E513FFD7DEC57F9 /* MovingPhotos3DShapes.swift */,
+			);
+			path = MovingPhotos3D;
+			sourceTree = "<group>";
+		};
+		CE40FCACBF65368CBC211F82 /* Pipes */ = {
+			isa = PBXGroup;
+			children = (
+				A945C043FDEF227B4C97A699 /* PipesConfigureSheetController.swift */,
+				72121F71B90529081DB08596 /* PipesOverlayView.swift */,
+				CE06EE6C75B1AEE4C55A1699 /* PipesRenderer.swift */,
+				D4D0088C900587010027BA3D /* PipesScene.swift */,
+				7A0E0C6721834A336CB2E1AD /* PipesScreensaver.swift */,
+				910200D074C697D255E8A943 /* PipesSettings.swift */,
+				64D702F2BEE52ECD759F45D3 /* PipesShaders.metal */,
+			);
+			path = Pipes;
+			sourceTree = "<group>";
+		};
+		E9FAE86AAC823FEB241075A3 /* ChristmasLights */ = {
+			isa = PBXGroup;
+			children = (
+				4D74FDB0D5C7729B782F003F /* ChristmasLightsConfigureSheetController.swift */,
+				0DF3DF8CDE49A30C4E9CB06D /* ChristmasLightsLayout.swift */,
+				C278B4ECDA7547CDFE606B93 /* ChristmasLightsOverlayView.swift */,
+				D6A2B58C8D798B58FCB18866 /* ChristmasLightsRenderer.swift */,
+				E52F6A5B011863C9A982CAA2 /* ChristmasLightsScreensaver.swift */,
+				8DCCE68E0F53F25B2C2B73ED /* ChristmasLightsSettings.swift */,
+				02E3A399EF18F5C36933E3E4 /* ChristmasLightsShaders.metal */,
+			);
+			path = ChristmasLights;
+			sourceTree = "<group>";
+		};
+		673469C02193F7229FABAF88 /* WaterTank */ = {
+			isa = PBXGroup;
+			children = (
+				B15DCF1A0A0CA041905D5B13 /* WaterTankConfigureSheetController.swift */,
+				99F1584072A07CA645B6DD33 /* WaterTankFish.swift */,
+				549DEB436DCECB8EC2136D07 /* WaterTankFishLoader.swift */,
+				D64A9177DA044A3B7BEE9F50 /* WaterTankBuiltInFish.swift */,
+				BED1CED2088E9AC7163E1C60 /* WaterTankMeshFish.swift */,
+				A741B1D6C0BD32F0E024DD39 /* WaterTankFishKinds.swift */,
+				2F0B7714878F4C15CF320B5F /* WaterTankOverlayView.swift */,
+				A2BCAD8B25FC042026217B2F /* WaterTankRenderer.swift */,
+				C3ECCFEBC8D4AB8D7FCA11C3 /* WaterTankScreensaver.swift */,
+				7F8F0B6B1B60631240677850 /* WaterTankSettings.swift */,
+				10520BC4CB49ECDA9D3CA3FE /* WaterTankShaders.metal */,
+			);
+			path = WaterTank;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A706AE95F438D033AB93868C /* FlyingWindows */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B11F595FF18C4F4DF29342E7 /* Build configuration list for PBXNativeTarget "FlyingWindows" */;
+			buildPhases = (
+				EB62583FE9E982B33DB52611 /* Sources */,
+				D3C742CD68C08DE0A2340981 /* Frameworks */,
+				6287FC13F0C82C43103F2EC1 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FlyingWindows;
+			productName = FlyingWindows;
+			productReference = 24B758B8F9BB152CB5CE7891 /* FlyingWindows.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		51C0FA4243C2292046AA1199 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1540;
+				TargetAttributes = {
+					A706AE95F438D033AB93868C = {
+						CreatedOnToolsVersion = 15.4;
+					};
+				};
+			};
+			buildConfigurationList = EA1A94694A320EAF1A9132A6 /* Build configuration list for PBXProject "FlyingWindowsApp" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 37CB724834C5E8FAF76BA030;
+			productRefGroup = 01E1AE6D3DC5F94AA5FF19D0 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A706AE95F438D033AB93868C /* FlyingWindows */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		6287FC13F0C82C43103F2EC1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				644C03D9C2D89989A8F305C3 /* Assets.xcassets in Resources */,
+				AC44414F44B80F712CF1BF5D /* fenetresvolantes_sheen.png in Resources */,
+				72F6B3FFD39A7868E2928797 /* lotsaglass_back.jpg in Resources */,
+				BB06BB1D69BA64FA236496A3 /* lotsaglass_bottom.jpg in Resources */,
+				4293E991AD3CEC84CA04FBD0 /* lotsaglass_front.jpg in Resources */,
+				833B1830329932B4D0027001 /* lotsaglass_left.jpg in Resources */,
+				7E6C4EA2508F2E19B89EB682 /* lotsaglass_right.jpg in Resources */,
+				8C3FDBBC277CD1459A5F36A5 /* lotsaglass_spheremap.png in Resources */,
+				2ACA062FC305F67917465588 /* lotsaglass_top.jpg in Resources */,
+				86DBEB735BDF4857D5F9BAF8 /* plasmatunnel_caustics.png in Resources */,
+				60AED67F3C5F5B4A3C7AAE18 /* plasmatunnel_walls.png in Resources */,
+				652DF7D73B7B097E0B76341B /* heightmap.png in Resources */,
+				ACE802B720D948825761A858 /* grass.jpg in Resources */,
+				D6D59305B31C60F8E8278B49 /* lightmap.png in Resources */,
+				6ECA78C4C8B8A0ED706C9231 /* indtex1.png in Resources */,
+				98450772DBDA65A9AC085A12 /* indtex2.png in Resources */,
+				D61D9840C1C4DE5CC28DB897 /* crystex.png in Resources */,
+				494EF674CEFDA6733C075FD1 /* chrometex.png in Resources */,
+				D7FC0F2E6A8F6F3DCA871139 /* brasstex.png in Resources */,
+				D8CDAF0326A5D6E95F241C81 /* shinytex.png in Resources */,
+				64098C2E62AA34139846B627 /* ghostlytex.png in Resources */,
+				F17C442BFE46799DFD32EB74 /* circuittex.png in Resources */,
+				261E9F9159D81B2B34C358A4 /* doughtex.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		EB62583FE9E982B33DB52611 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B9341F7E3DC6B6728DC46320 /* FenetresVolantesConfigureSheetController.swift in Sources */,
+				B528101DB30B3AD6CB8E4459 /* FenetresVolantesOverlayView.swift in Sources */,
+				6E1744E3DC9FF8EA94380D2B /* FenetresVolantesRenderer.swift in Sources */,
+				B068632BE605BAE5A06A8F28 /* FenetresVolantesScene.swift in Sources */,
+				D0070AD4B4A15BE2FAD1C677 /* FenetresVolantesScreensaver.swift in Sources */,
+				C397FA8177263BED69668A1D /* FenetresVolantesSettings.swift in Sources */,
+				F84CA7C7199CAEC02A733D1C /* FenetresVolantesShaders.metal in Sources */,
+				BD07E9C73674F02F4C860DC7 /* LotsaGlassConfigureSheetController.swift in Sources */,
+				60B1B1BD00ED6CB679EA0863 /* LotsaGlassOverlayView.swift in Sources */,
+				565DFA5E7490A73C73540933 /* LotsaGlassRenderer.swift in Sources */,
+				5E55018E0C6F154B993373B1 /* LotsaGlassScreensaver.swift in Sources */,
+				C8B394AE54CB4DE9D555D212 /* LotsaGlassSettings.swift in Sources */,
+				3E4FA5CF8BFFD32FBCDF2D79 /* LotsaGlassShaders.metal in Sources */,
+				DC3CA8853441649AD25E8C54 /* PlasmaTunnelConfigureSheetController.swift in Sources */,
+				54CB5F8D1E38BF1ABA93285D /* PlasmaTunnelOverlayView.swift in Sources */,
+				33ADD82CE6089CE6A7F39ACB /* PlasmaTunnelRenderer.swift in Sources */,
+				7D307C533964082FBD4B9BEF /* PlasmaTunnelScreensaver.swift in Sources */,
+				30708DB4C77B6368CCB9275B /* PlasmaTunnelSettings.swift in Sources */,
+				CAEBA38B9B525A949BBC24BD /* PlasmaTunnelShaders.metal in Sources */,
+				4423ABFE8F250A7713182CD1 /* PipesConfigureSheetController.swift in Sources */,
+				17138B100F9FF2AFC9374740 /* PipesOverlayView.swift in Sources */,
+				4382A55C33E0FF2F9FBBED92 /* PipesRenderer.swift in Sources */,
+				2466D76CB76CCF6A6494606A /* PipesScene.swift in Sources */,
+				8C43F87238700388A388C55D /* PipesScreensaver.swift in Sources */,
+				4A98354527E8D6BC269AF375 /* PipesSettings.swift in Sources */,
+				D4F154F00E559B8F44CFF794 /* PipesShaders.metal in Sources */,
+				9977F2CC37DE542263AB1A9A /* ChristmasLightsConfigureSheetController.swift in Sources */,
+				B0AE0071607CFEDE3DB65F9D /* ChristmasLightsLayout.swift in Sources */,
+				12F6CA4DFBF1380DC5EA1438 /* ChristmasLightsOverlayView.swift in Sources */,
+				6A23D0EBEFD15E659DDD4072 /* ChristmasLightsRenderer.swift in Sources */,
+				D8CE73E321D78026355C1099 /* ChristmasLightsScreensaver.swift in Sources */,
+				B5A85FDFF9FF0568FB275515 /* ChristmasLightsSettings.swift in Sources */,
+				90E6F01B9A8A9D7A8B8EE933 /* ChristmasLightsShaders.metal in Sources */,
+				DA5AEEDB5680F2A008453188 /* WaterTankConfigureSheetController.swift in Sources */,
+				E7C4E1F076179E1CB5C57D3D /* WaterTankFish.swift in Sources */,
+				26C480D8AF5A16BB94E35DAA /* WaterTankFishLoader.swift in Sources */,
+				A729A1723A7F41BDBCE5440A /* WaterTankBuiltInFish.swift in Sources */,
+				C7444F0BEB6BE138B5DBA419 /* WaterTankMeshFish.swift in Sources */,
+				79109F8FFCDE9458531E97CA /* WaterTankFishKinds.swift in Sources */,
+				E6B9450330CC58AB53E4E6F0 /* WaterTankOverlayView.swift in Sources */,
+				50A7EE3665E08EE6644D81E7 /* WaterTankRenderer.swift in Sources */,
+				D4446E0FFD6274758D54ECBB /* WaterTankScreensaver.swift in Sources */,
+				059BFF78041EFEFD1C34DA19 /* WaterTankSettings.swift in Sources */,
+				BEDE3574736B497603824ECC /* WaterTankShaders.metal in Sources */,
+				B8B5CCE488FD4C7435869628 /* main.swift in Sources */,
+				4552C9E2142ACDAD3552C6DE /* AppDelegate.swift in Sources */,
+				E71640342757055E5571E80D /* AppSettings.swift in Sources */,
+				445E7BA708FB605EE7F5CFED /* DesktopBackgroundCapture.swift in Sources */,
+				2E75BB52B0719722EE58006A /* MovingPhotos3DConfigureSheetController.swift in Sources */,
+				5DCBEE2FD6475DCC9FFD6B1A /* MovingPhotos3DController.swift in Sources */,
+				490CDACC0E52067B287888D2 /* MovingPhotos3DGeometry.swift in Sources */,
+				0E655D3F99D97D40B054D235 /* MovingPhotos3DImageSource.swift in Sources */,
+				9683A413DB89E6A75209EE48 /* MovingPhotos3DOverlayView.swift in Sources */,
+				1C99C25497116F85934E04E0 /* MovingPhotos3DScreensaver.swift in Sources */,
+				0681616ADD458E5424EB4625 /* MovingPhotos3DSettings.swift in Sources */,
+				B528A702C75634BEDB429CF4 /* MovingPhotos3DShapes.swift in Sources */,
+				7F625C752393B0EDB29DE292 /* PhotoMosaicInfo.swift in Sources */,
+				BCC0B2B9583159B485D47F37 /* HoverInfoButton.swift in Sources */,
+				F6792E59BD71E6E784C9C292 /* PhotoMosaicConfigureSheetController.swift in Sources */,
+				286CDFAAA51A876DFEDC0F86 /* PhotoMosaicLibrary.swift in Sources */,
+				74CC59BCEA8ADDE1319A0E12 /* PhotoMosaicOverlayView.swift in Sources */,
+				8BAE8935C67E30AA3E6642FE /* PhotoMosaicPlanner.swift in Sources */,
+				BC0865602FBC3C3A092E55EB /* PhotoMosaicRenderer.swift in Sources */,
+				60FD1022B4A089F5E8899B51 /* PhotoMosaicScreensaver.swift in Sources */,
+				E6422A5E913D39A9C3968042 /* PhotoMosaicSettings.swift in Sources */,
+				3946E5B932A3B739DEED33C2 /* PhotoMosaicShaders.metal in Sources */,
+				2C74C9E46B8BBDFCD1829971 /* PhotoMosaicShow.swift in Sources */,
+				2EEC639AA9626647D30647B3 /* LotsaSnowConfigureSheetController.swift in Sources */,
+				74F13164734A0D62646A3831 /* LotsaSnowGrower.swift in Sources */,
+				38E1950A1AB5103598783505 /* LotsaSnowOverlayView.swift in Sources */,
+				0A6D585285583A9D92814901 /* LotsaSnowRenderer.swift in Sources */,
+				C9D2019B5E8916127A360370 /* LotsaSnowScene.swift in Sources */,
+				073598E3AC70C0EA22D4819F /* LotsaSnowScreensaver.swift in Sources */,
+				FD0006B86ADB27D819ADF300 /* LotsaSnowSettings.swift in Sources */,
+				BA3AB46FC7452D24780E13D8 /* LotsaSnowShaders.metal in Sources */,
+				E81F6EDDB294350E3AFACAB0 /* LotsaClockView.swift in Sources */,
+				060BE61858A4B1E25FF19BC3 /* IdleMonitor.swift in Sources */,
+				56E1A163828F1D6687AF3914 /* OverlayWindow.swift in Sources */,
+				525EE1353EC5B24FBE55EA6F /* PassthroughView.swift in Sources */,
+				67A8D2E320FB7F744758E0C8 /* Screensaver.swift in Sources */,
+				F8A66BCFBC36E421F3340C75 /* ScreensaverOverlayView.swift in Sources */,
+				9DF137A5A438D4CBDBBCEC6F /* StatusItemController.swift in Sources */,
+				77B546B4DA44DED374FA68CC /* BulgeConfigureSheetController.swift in Sources */,
+				6D0D36287B0A95C146FF6299 /* BulgeOverlayView.swift in Sources */,
+				87C90E5645110F71D422DE1B /* BulgeScreensaver.swift in Sources */,
+				0B01149F4946BE9C30A2AA7C /* BulgeSettings.swift in Sources */,
+				DB9506B2EFD305A8C515E4AF /* CapturedWindow.swift in Sources */,
+				A2682DECEA9CC515CAE5BE0B /* FlyingWindowsConfigureSheetController.swift in Sources */,
+				3600445B86D6221E9EC16C3C /* FlyingWindowsOverlayView.swift in Sources */,
+				AEAB56C163CC9BE1DF08A22D /* FlyingWindowsScreensaver.swift in Sources */,
+				7D1317742C1C0D643FDF8C7A /* FlyingWindowsSettings.swift in Sources */,
+				67CEB476B68641E38BF12F7E /* WindowCaptureService.swift in Sources */,
+				B88DF5D8081F5EC67E19E896 /* WindowCard.swift in Sources */,
+				721FF01A86A0AFF13F7C43D4 /* LotsaWaterConfigureSheetController.swift in Sources */,
+				2880B413A13CBD3FECFC52B8 /* LotsaWaterOverlayView.swift in Sources */,
+				04E4C74A0F7AFFD9C65B1478 /* LotsaWaterScreensaver.swift in Sources */,
+				768A14E76875C25AEE734038 /* LotsaWaterSettings.swift in Sources */,
+				6B9CF743607F2311DD2C51B1 /* WaterFieldMapBuilder.swift in Sources */,
+				038B4BBFA77CC18C8E07FCEE /* WaterRefractionKernel.swift in Sources */,
+				FDEC8B7E71B58092E53EAF64 /* WaterSimulation.swift in Sources */,
+				366E111133BFE0EFD6BD4D18 /* PhotoLibraryProvider.swift in Sources */,
+				6DD150B787FC53ED96715CB6 /* PhotoShapeGenerator.swift in Sources */,
+				64EB5712D81F542CB72F1B16 /* PhotoTile.swift in Sources */,
+				07CCC9872020F0FEC3F03059 /* PhotoTowerConfigureSheetController.swift in Sources */,
+				C994816B8B0FA20A5FB42334 /* PhotoTowerOverlayView.swift in Sources */,
+				1C0DCF14CCFAA179654C8685 /* PhotoTowerScreensaver.swift in Sources */,
+				0B0CCCD52E58CC97E67B1985 /* PhotoTowerSettings.swift in Sources */,
+				9CEF315A336F368DD0F242F5 /* HillsSettings.swift in Sources */,
+				232DB86C411244459BA6B5E3 /* HillsMath.swift in Sources */,
+				613AA6F8F2CDF544CC84722D /* HillsShaders.metal in Sources */,
+				3BF76EFF348E1A0499A69FA5 /* HillsRenderer.swift in Sources */,
+				2BF45A56DC4E569FA1938CE3 /* HillsOverlayView.swift in Sources */,
+				6A45767238D42C09D2F0E2D0 /* HillsScreensaver.swift in Sources */,
+				EB9B86016D40171AB81DC8EF /* HillsConfigureSheetController.swift in Sources */,
+				7C281C75B4463612C3BD72DF /* LatticeSettings.swift in Sources */,
+				F4188588EEBFBACF0D8A2854 /* LatticeMath.swift in Sources */,
+				2505291D9E5DEAA87E36BD7D /* LatticeGeometry.swift in Sources */,
+				D8949D8E4939602EA371A071 /* LatticeCamera.swift in Sources */,
+				3C2D8894884D1CC35894E1D5 /* LatticeShaders.metal in Sources */,
+				2789D29FE5D1567E7259F44F /* LatticeRenderer.swift in Sources */,
+				2D06116837117EBE45220703 /* LatticeOverlayView.swift in Sources */,
+				EB53D227CEDDDDBA148F3327 /* LatticeScreensaver.swift in Sources */,
+				5465BAE830A9D5F021014402 /* LatticeConfigureSheetController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		07183EEF8A61DE52A87D9E6F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		25A86AD1971F917D97C99036 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_ASSET_SYMBOLS = NO;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = ZN2U85NAF7;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_FILE = FlyingWindows/App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.FlyingWindows;
+				PRODUCT_NAME = "Screen Savior";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		82B31ACAD721AACC8773F0E0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_ASSET_SYMBOLS = NO;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = ZN2U85NAF7;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_FILE = FlyingWindows/App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.FlyingWindows;
+				PRODUCT_NAME = "Screen Savior";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		B404377D685F88AD0093DB89 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B11F595FF18C4F4DF29342E7 /* Build configuration list for PBXNativeTarget "FlyingWindows" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				25A86AD1971F917D97C99036 /* Debug */,
+				82B31ACAD721AACC8773F0E0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		EA1A94694A320EAF1A9132A6 /* Build configuration list for PBXProject "FlyingWindowsApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B404377D685F88AD0093DB89 /* Debug */,
+				07183EEF8A61DE52A87D9E6F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 51C0FA4243C2292046AA1199 /* Project object */;
+}

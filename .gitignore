@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+
+# Xcode per-user state
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+
+# Build output
+build/
+DerivedData/
+*.xcarchive
+
+# Swift Package Manager
+.swiftpm/
+.build/
+
+# Local Claude Code settings
+.claude/settings.local.json
+
+# Python
+__pycache__/
