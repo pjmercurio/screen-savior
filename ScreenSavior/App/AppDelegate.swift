@@ -30,6 +30,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var isDismissing = false
     /// Debug screenshot mode: wake input is ignored until the capture is saved.
     private var isCapturing = false
+    /// Holding Option keeps the screensaver up; held for `pinHoldSeconds`
+    /// it stays up after release ("pinned", e.g. for taking screenshots)
+    /// until Option is pressed again.
+    private var optionDownSince: CFTimeInterval?
+    private var isPinned = false
+    /// Key events at or before this time don't end the screensaver.
+    private var keyBaseline: CFTimeInterval = 0
+    private static let pinHoldSeconds: CFTimeInterval = 1.0
+
+    /// True while input should be ignored instead of ending the screensaver.
+    private var inputSuppressed: Bool {
+        isCapturing || isPinned || NSEvent.modifierFlags.contains(.option)
+    }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory) // no Dock icon, no app menu (belt-and-suspenders with LSUIElement)
@@ -195,18 +208,49 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func startKeyWatch() {
         stopKeyWatch()
         shownAt = CACurrentMediaTime()
+        keyBaseline = shownAt
+        optionDownSince = nil
+        isPinned = false
         keyMonitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown, .flagsChanged]) { [weak self] event in
             guard let self, !self.sessions.isEmpty else { return event }
-            self.killAll()
+            // Option itself is handled by the poll (hold to pin, tap to end).
+            let isOption = event.type == .flagsChanged && (event.keyCode == 58 || event.keyCode == 61)
+            if !isOption && !self.inputSuppressed { self.killAll() }
             return nil
         }
         keyPollTimer = Timer.scheduledTimer(withTimeInterval: 0.05, repeats: true) { [weak self] _ in
-            guard let self else { return }
-            let onScreen = CACurrentMediaTime() - self.shownAt
-            let sinceKey = min(CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: .keyDown),
-                               CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: .flagsChanged))
-            if sinceKey < onScreen - 0.05 { self.killAll() }
+            self?.pollKeys()
         }
+    }
+
+    /// Ends the screensaver on any key press since it appeared, except
+    /// while Option holds or pins it:
+    /// - Option held: everything is ignored.
+    /// - Released within `pinHoldSeconds`: a plain key press, so it ends.
+    /// - Held longer: pinned, and everything is ignored until Option is
+    ///   pressed again, which ends it.
+    private func pollKeys() {
+        let now = CACurrentMediaTime()
+        if NSEvent.modifierFlags.contains(.option) {
+            if optionDownSince == nil {
+                if isPinned { killAll(); return }
+                optionDownSince = now
+            }
+            if let since = optionDownSince, now - since >= Self.pinHoldSeconds { isPinned = true }
+            keyBaseline = now
+            return
+        }
+        if let since = optionDownSince {
+            optionDownSince = nil
+            if !isPinned && now - since < Self.pinHoldSeconds { killAll(); return }
+        }
+        if isPinned || isCapturing {
+            keyBaseline = now
+            return
+        }
+        let sinceKey = min(CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: .keyDown),
+                           CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: .flagsChanged))
+        if now - sinceKey > keyBaseline + 0.05 { killAll() }
     }
 
     private func stopKeyWatch() {
@@ -219,6 +263,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// Ends the screensaver on every display right away, skipping any wrap-up animation.
     private func killAll() {
         if isCapturing { return }
+        isPinned = false
         stopKeyWatch()
         guard !sessions.isEmpty else { return }
         if !hasWoken {
@@ -231,7 +276,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     /// Waking on any display wakes them all.
     private func wakeAll() {
-        if isCapturing { return }
+        if inputSuppressed { return }
         guard !hasWoken else { return }
         hasWoken = true
         releaseControlImmediately()
