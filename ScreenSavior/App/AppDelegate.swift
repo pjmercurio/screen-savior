@@ -30,18 +30,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var isDismissing = false
     /// Debug screenshot mode: wake input is ignored until the capture is saved.
     private var isCapturing = false
-    /// Holding Option keeps the screensaver up; held for `pinHoldSeconds`
-    /// it stays up after release ("pinned", e.g. for taking screenshots)
-    /// until Option is pressed again.
-    private var optionDownSince: CFTimeInterval?
+    /// Command-key handling (see `pollKeys`): a lone tap ends the
+    /// screensaver, a combination such as ⌘⇧3 never does, and holding it
+    /// alone for `pinHoldSeconds` pins the screensaver up (for taking
+    /// screenshots) until the next lone tap.
+    private var commandDownSince: CFTimeInterval?
+    /// Another key or modifier was pressed while Command was down.
+    private var commandChord = false
+    /// After a chord, until its other modifiers are released too.
+    private var chordTail = false
     private var isPinned = false
     /// Key events at or before this time don't end the screensaver.
     private var keyBaseline: CFTimeInterval = 0
     private static let pinHoldSeconds: CFTimeInterval = 1.0
+    private static let chordModifiers: NSEvent.ModifierFlags = [.shift, .control, .option]
 
     /// True while input should be ignored instead of ending the screensaver.
     private var inputSuppressed: Bool {
-        isCapturing || isPinned || NSEvent.modifierFlags.contains(.option)
+        isCapturing || isPinned || chordTail || NSEvent.modifierFlags.contains(.command)
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -209,13 +215,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         stopKeyWatch()
         shownAt = CACurrentMediaTime()
         keyBaseline = shownAt
-        optionDownSince = nil
+        commandDownSince = nil
+        commandChord = false
+        chordTail = false
         isPinned = false
         keyMonitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown, .flagsChanged]) { [weak self] event in
             guard let self, !self.sessions.isEmpty else { return event }
-            // Option itself is handled by the poll (hold to pin, tap to end).
-            let isOption = event.type == .flagsChanged && (event.keyCode == 58 || event.keyCode == 61)
-            if !isOption && !self.inputSuppressed { self.killAll() }
+            // Modifier changes are left to the poll, which tells a lone
+            // tap from a ⌘ combination or hold.
+            if event.type == .keyDown && !self.inputSuppressed { self.killAll() }
             return nil
         }
         keyPollTimer = Timer.scheduledTimer(withTimeInterval: 0.05, repeats: true) { [weak self] _ in
@@ -223,34 +231,51 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
-    /// Ends the screensaver on any key press since it appeared, except
-    /// while Option holds or pins it:
-    /// - Option held: everything is ignored.
-    /// - Released within `pinHoldSeconds`: a plain key press, so it ends.
-    /// - Held longer: pinned, and everything is ignored until Option is
-    ///   pressed again, which ends it.
+    /// Ends the screensaver on any key press since it appeared, except for
+    /// Command:
+    /// - Held: everything is ignored.
+    /// - Tapped on its own (released within `pinHoldSeconds`): it ends.
+    /// - Used in a combination (⌘⇧3 and so on): never ends it, including
+    ///   the other modifiers' release afterwards.
+    /// - Held on its own for `pinHoldSeconds`: pinned, and everything is
+    ///   ignored until the next lone tap.
     private func pollKeys() {
         let now = CACurrentMediaTime()
-        if NSEvent.modifierFlags.contains(.option) {
-            if optionDownSince == nil {
-                if isPinned { killAll(); return }
-                optionDownSince = now
+        let flags = NSEvent.modifierFlags
+        let lastKeyDown = now - CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: .keyDown)
+
+        if flags.contains(.command) {
+            if commandDownSince == nil {
+                commandDownSince = now
+                commandChord = false
             }
-            if let since = optionDownSince, now - since >= Self.pinHoldSeconds { isPinned = true }
+            if let since = commandDownSince {
+                if !flags.isDisjoint(with: Self.chordModifiers) || lastKeyDown > since { commandChord = true }
+                if !commandChord && now - since >= Self.pinHoldSeconds { isPinned = true }
+            }
             keyBaseline = now
             return
         }
-        if let since = optionDownSince {
-            optionDownSince = nil
-            if !isPinned && now - since < Self.pinHoldSeconds { killAll(); return }
+        if let since = commandDownSince {
+            commandDownSince = nil
+            if !commandChord && now - since < Self.pinHoldSeconds {
+                killAll()
+                return
+            }
+            chordTail = commandChord
+        }
+        if chordTail {
+            if flags.isDisjoint(with: Self.chordModifiers) { chordTail = false }
+            keyBaseline = now
+            return
         }
         if isPinned || isCapturing {
             keyBaseline = now
             return
         }
-        let sinceKey = min(CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: .keyDown),
-                           CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: .flagsChanged))
-        if now - sinceKey > keyBaseline + 0.05 { killAll() }
+        let lastKey = max(lastKeyDown,
+                          now - CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: .flagsChanged))
+        if lastKey > keyBaseline + 0.05 { killAll() }
     }
 
     private func stopKeyWatch() {
@@ -264,6 +289,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func killAll() {
         if isCapturing { return }
         isPinned = false
+        chordTail = false
         stopKeyWatch()
         guard !sessions.isEmpty else { return }
         if !hasWoken {

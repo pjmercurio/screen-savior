@@ -306,10 +306,11 @@ overlay is key, plus a 20 Hz poll of `CGEventSource.secondsSinceLastEventType`
 for key events, so it works even if another app kept keyboard focus and without
 Input Monitoring permission. Mouse movement still wakes with the normal wrap-up.
 
-**Holding Option keeps it up**, for taking screenshots: while Option is held,
-no key, click or mouse movement ends the screensaver. Hold it for a second and
-it stays up after you let go, so ⌘⇧3, ⌘⇧4 or ⌘⇧5 can be used freely; press
-Option again to end it. A quick tap of Option ends it like any other key.
+**Command is for screenshots**: a combination with ⌘ (⌘⇧3, ⌘⇧4, ⌘⇧5)
+never ends the screensaver, and while ⌘ is held nothing does. Hold ⌘ on its own
+for a second and the screensaver is pinned: clicks, drags and keys are all
+ignored until ⌘ is tapped on its own again. A lone tap of ⌘ ends it like any
+other key.
 
 ## License
 
