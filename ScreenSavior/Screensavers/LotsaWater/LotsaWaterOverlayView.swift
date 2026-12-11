@@ -42,7 +42,7 @@ private final class WaterCanvasView: NSView {
 /// the wave solver, and redraws the refracted+shaded screenshot every
 /// frame via `WaterCanvasView` above.
 ///
-/// Unlike Flying Windows, there's no "real" position to return to (this is
+/// Unlike Bouncing Windows, there's no "real" position to return to (this is
 /// a static screenshot being distorted, not real captured windows) — on
 /// wake, new drips just stop and the wave solver's own physical damping
 /// (see `WaterSurface`) fades the existing ripples out naturally, capped

@@ -9,7 +9,7 @@ private final class HillsMTKView: MTKView {
     override func hitTest(_ point: NSPoint) -> NSView? { nil }
 }
 
-/// Hosts the Metal-rendered Hills scene. Unlike Flying Windows or Photo
+/// Hosts the Metal-rendered Hills scene. Unlike Bouncing Windows or Photo
 /// Tower, there's no screenshot or captured content at all — this is a
 /// fully procedural 3D flythrough, so there's nothing to fade in from
 /// and no "home" position to return to.

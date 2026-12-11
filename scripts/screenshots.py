@@ -10,6 +10,7 @@ for a few seconds: set up a screen that's fine to publish first, and don't
 touch the Mac until it's done. Screenshots are saved to docs/screenshots as
 900-pixel-wide JPEGs; the grid lists every one there, in menu order.
 """
+import glob
 import os
 import subprocess
 import sys
@@ -17,14 +18,14 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEST = os.path.join(ROOT, "docs", "screenshots")
-APP = os.path.expanduser(
-    "~/Library/Developer/Xcode/DerivedData/FlyingWindowsApp-cehalobcqmqamhewilxsshwihmma"
-    "/Build/Products/Debug/Screen Savior.app")
+APP = next(iter(sorted(glob.glob(os.path.expanduser(
+    "~/Library/Developer/Xcode/DerivedData/ScreenSavior-*/Build/Products/Debug/Screen Savior.app")),
+    key=os.path.getmtime, reverse=True)), "Screen Savior.app")
 
 # (kind, menu title, file name, seconds to wait, extra launch arguments) — in menu order.
 KINDS = [
     ("movingPhotos3D", "3D Photos", "3d-photos", 15, []),
-    ("flyingWindows", "Bouncing Windows", "bouncing-windows", 8, []),
+    ("bouncingWindows", "Bouncing Windows", "bouncing-windows", 8, []),
     ("bulge", "Bulge", "bulge", 6, []),
     ("christmasLights", "Christmas Lights", "christmas-lights", 8, []),
     ("fenetresVolantes", "Fenêtres Volantes", "fenetres-volantes", 10, []),

@@ -22,7 +22,7 @@
 		2BF45A56DC4E569FA1938CE3 /* HillsOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DAC5A98E3AD6B7D755F33DF /* HillsOverlayView.swift */; };
 		2D06116837117EBE45220703 /* LatticeOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF56FA22D4452E7D603E3E50 /* LatticeOverlayView.swift */; };
 		353BECBB75029F0BD12259DA /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EFFE1029F4ED52DD71A2985C /* Cocoa.framework */; };
-		3600445B86D6221E9EC16C3C /* FlyingWindowsOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 037B6E34ED2CA0E94108237C /* FlyingWindowsOverlayView.swift */; };
+		3600445B86D6221E9EC16C3C /* BouncingWindowsOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 037B6E34ED2CA0E94108237C /* BouncingWindowsOverlayView.swift */; };
 		366E111133BFE0EFD6BD4D18 /* PhotoLibraryProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0601553BB3AF5A500A4C8DA8 /* PhotoLibraryProvider.swift */; };
 		3BF76EFF348E1A0499A69FA5 /* HillsRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D3A3C2F8702263611AED35 /* HillsRenderer.swift */; };
 		3C2D8894884D1CC35894E1D5 /* LatticeShaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = AD9142F77F3B28BF01C32EC4 /* LatticeShaders.metal */; };
@@ -49,14 +49,14 @@
 		768A14E76875C25AEE734038 /* LotsaWaterSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 843A9FEE69ED7CDDD2FEF329 /* LotsaWaterSettings.swift */; };
 		77B546B4DA44DED374FA68CC /* BulgeConfigureSheetController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CC5B8E9C429ECBC56B80707 /* BulgeConfigureSheetController.swift */; };
 		7C281C75B4463612C3BD72DF /* LatticeSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2897D2F27471C482D66D5E7 /* LatticeSettings.swift */; };
-		7D1317742C1C0D643FDF8C7A /* FlyingWindowsSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3549A21978DF82108659477 /* FlyingWindowsSettings.swift */; };
+		7D1317742C1C0D643FDF8C7A /* BouncingWindowsSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3549A21978DF82108659477 /* BouncingWindowsSettings.swift */; };
 		87C90E5645110F71D422DE1B /* BulgeScreensaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50A33312F81741F68777F1A1 /* BulgeScreensaver.swift */; };
 		98450772DBDA65A9AC085A12 /* indtex2.png in Resources */ = {isa = PBXBuildFile; fileRef = 1662DE3C85D4417239848CEF /* indtex2.png */; };
 		9CEF315A336F368DD0F242F5 /* HillsSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD6336DB546409D3B2A7BE8C /* HillsSettings.swift */; };
 		9DF137A5A438D4CBDBBCEC6F /* StatusItemController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B91D696EC5A31E40AFB0021 /* StatusItemController.swift */; };
-		A2682DECEA9CC515CAE5BE0B /* FlyingWindowsConfigureSheetController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F68BAF943436035A04243B62 /* FlyingWindowsConfigureSheetController.swift */; };
+		A2682DECEA9CC515CAE5BE0B /* BouncingWindowsConfigureSheetController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F68BAF943436035A04243B62 /* BouncingWindowsConfigureSheetController.swift */; };
 		ACE802B720D948825761A858 /* grass.jpg in Resources */ = {isa = PBXBuildFile; fileRef = A440E789B33C0CF3C410A623 /* grass.jpg */; };
-		AEAB56C163CC9BE1DF08A22D /* FlyingWindowsScreensaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E9A50DF0C49F24CB7051312 /* FlyingWindowsScreensaver.swift */; };
+		AEAB56C163CC9BE1DF08A22D /* BouncingWindowsScreensaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E9A50DF0C49F24CB7051312 /* BouncingWindowsScreensaver.swift */; };
 		B88DF5D8081F5EC67E19E896 /* WindowCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 666A9BFE11C2ED6041CE88BB /* WindowCard.swift */; };
 		B8B5CCE488FD4C7435869628 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D92E2333154CF1337918C02 /* main.swift */; };
 		C5BAF12072583DDBA2F8BDD8 /* ScreenCaptureKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F430A9280B3395C9A8470424 /* ScreenCaptureKit.framework */; };
@@ -68,6 +68,7 @@
 		D8CDAF0326A5D6E95F241C81 /* shinytex.png in Resources */ = {isa = PBXBuildFile; fileRef = B7561FA9EB56AAD59ACAA73D /* shinytex.png */; };
 		DB9506B2EFD305A8C515E4AF /* CapturedWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAF4778FB5A6CB34CFA87813 /* CapturedWindow.swift */; };
 		E71640342757055E5571E80D /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1BA55121ACD0827600497C0 /* AppSettings.swift */; };
+		5C5A1E0F9D3B4A7E8C2B1F01 /* SettingsMigration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C5A1E0F9D3B4A7E8C2B1F02 /* SettingsMigration.swift */; };
 		EB53D227CEDDDDBA148F3327 /* LatticeScreensaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D0566A8D339D020FB1B38A7 /* LatticeScreensaver.swift */; };
 		EB9B86016D40171AB81DC8EF /* HillsConfigureSheetController.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADA3227321E12A4F59464324 /* HillsConfigureSheetController.swift */; };
 		F17C442BFE46799DFD32EB74 /* circuittex.png in Resources */ = {isa = PBXBuildFile; fileRef = A58EAB12C534B1ACA92F4914 /* circuittex.png */; };
@@ -162,7 +163,7 @@
 /* Begin PBXFileReference section */
 		02778F2FA47836DC03210499 /* PhotoTowerOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoTowerOverlayView.swift; sourceTree = "<group>"; };
 		02A99E6F2C3BB7E7AC3FE414 /* LatticeConfigureSheetController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LatticeConfigureSheetController.swift; sourceTree = "<group>"; };
-		037B6E34ED2CA0E94108237C /* FlyingWindowsOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlyingWindowsOverlayView.swift; sourceTree = "<group>"; };
+		037B6E34ED2CA0E94108237C /* BouncingWindowsOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BouncingWindowsOverlayView.swift; sourceTree = "<group>"; };
 		05CE37EDB3B88020B2C41244 /* HillsShaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = HillsShaders.metal; sourceTree = "<group>"; };
 		0601553BB3AF5A500A4C8DA8 /* PhotoLibraryProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoLibraryProvider.swift; sourceTree = "<group>"; };
 		0758E3ABCE1B15E12CF9132B /* HillsMath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HillsMath.swift; sourceTree = "<group>"; };
@@ -170,7 +171,7 @@
 		1C7D6FB95064EA8DAAE61F76 /* WaterSimulation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaterSimulation.swift; sourceTree = "<group>"; };
 		1E640C09E204197433224F6D /* DesktopBackgroundCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesktopBackgroundCapture.swift; sourceTree = "<group>"; };
 		233BCB1B89CB87A03A0AA6E3 /* PhotoShapeGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoShapeGenerator.swift; sourceTree = "<group>"; };
-		24B758B8F9BB152CB5CE7891 /* FlyingWindows.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FlyingWindows.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		24B758B8F9BB152CB5CE7891 /* ScreenSavior.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ScreenSavior.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		26A51BE3C478D241B1D58F37 /* Screensaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Screensaver.swift; sourceTree = "<group>"; };
 		2DAC5A98E3AD6B7D755F33DF /* HillsOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HillsOverlayView.swift; sourceTree = "<group>"; };
 		3586C3C00BAEAFBEE336D2EE /* ghostlytex.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ghostlytex.png; sourceTree = "<group>"; };
@@ -192,7 +193,7 @@
 		6D92E2333154CF1337918C02 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		72316C56DE80F1368FBD6003 /* PhotoTile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoTile.swift; sourceTree = "<group>"; };
 		7D0566A8D339D020FB1B38A7 /* LatticeScreensaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LatticeScreensaver.swift; sourceTree = "<group>"; };
-		7E9A50DF0C49F24CB7051312 /* FlyingWindowsScreensaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlyingWindowsScreensaver.swift; sourceTree = "<group>"; };
+		7E9A50DF0C49F24CB7051312 /* BouncingWindowsScreensaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BouncingWindowsScreensaver.swift; sourceTree = "<group>"; };
 		7EAA987DF0B436F2148E105C /* LatticeCamera.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LatticeCamera.swift; sourceTree = "<group>"; };
 		808A620324E27C8E276A855C /* BulgeOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BulgeOverlayView.swift; sourceTree = "<group>"; };
 		843A9FEE69ED7CDDD2FEF329 /* LotsaWaterSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LotsaWaterSettings.swift; sourceTree = "<group>"; };
@@ -202,7 +203,7 @@
 		966B82FA5960F7542453DE74 /* lightmap.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = lightmap.png; sourceTree = "<group>"; };
 		97B723E3712799C8B28B8F71 /* Metal.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Metal.framework; path = System/Library/Frameworks/Metal.framework; sourceTree = SDKROOT; };
 		A0BE4A9143C37B43610E798F /* PhotoTowerConfigureSheetController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoTowerConfigureSheetController.swift; sourceTree = "<group>"; };
-		A3549A21978DF82108659477 /* FlyingWindowsSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlyingWindowsSettings.swift; sourceTree = "<group>"; };
+		A3549A21978DF82108659477 /* BouncingWindowsSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BouncingWindowsSettings.swift; sourceTree = "<group>"; };
 		A440E789B33C0CF3C410A623 /* grass.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = grass.jpg; sourceTree = "<group>"; };
 		A58EAB12C534B1ACA92F4914 /* circuittex.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = circuittex.png; sourceTree = "<group>"; };
 		A6893C8785C4840C92BAC41B /* doughtex.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = doughtex.png; sourceTree = "<group>"; };
@@ -211,6 +212,7 @@
 		ADA3227321E12A4F59464324 /* HillsConfigureSheetController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HillsConfigureSheetController.swift; sourceTree = "<group>"; };
 		AF56FA22D4452E7D603E3E50 /* LatticeOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LatticeOverlayView.swift; sourceTree = "<group>"; };
 		B1BA55121ACD0827600497C0 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		5C5A1E0F9D3B4A7E8C2B1F02 /* SettingsMigration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsMigration.swift; sourceTree = "<group>"; };
 		B7561FA9EB56AAD59ACAA73D /* shinytex.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = shinytex.png; sourceTree = "<group>"; };
 		BA78365F05F12445F41A08A0 /* LotsaWaterConfigureSheetController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LotsaWaterConfigureSheetController.swift; sourceTree = "<group>"; };
 		C4404F44D3B93A96EEB62D72 /* WaterFieldMapBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaterFieldMapBuilder.swift; sourceTree = "<group>"; };
@@ -226,7 +228,7 @@
 		E2897D2F27471C482D66D5E7 /* LatticeSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LatticeSettings.swift; sourceTree = "<group>"; };
 		EFFE1029F4ED52DD71A2985C /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
 		F430A9280B3395C9A8470424 /* ScreenCaptureKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ScreenCaptureKit.framework; path = System/Library/Frameworks/ScreenCaptureKit.framework; sourceTree = SDKROOT; };
-		F68BAF943436035A04243B62 /* FlyingWindowsConfigureSheetController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlyingWindowsConfigureSheetController.swift; sourceTree = "<group>"; };
+		F68BAF943436035A04243B62 /* BouncingWindowsConfigureSheetController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BouncingWindowsConfigureSheetController.swift; sourceTree = "<group>"; };
 		F69E73891335360869E6AF92 /* PhotoTowerSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoTowerSettings.swift; sourceTree = "<group>"; };
 		F9B630C12DF05915A2F14D45 /* LotsaWaterOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LotsaWaterOverlayView.swift; sourceTree = "<group>"; };
 		47524260D439625FC1BEA102 /* PlasmaTunnelConfigureSheetController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlasmaTunnelConfigureSheetController.swift; sourceTree = "<group>"; };
@@ -332,18 +334,18 @@
 		01E1AE6D3DC5F94AA5FF19D0 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				24B758B8F9BB152CB5CE7891 /* FlyingWindows.app */,
+				24B758B8F9BB152CB5CE7891 /* ScreenSavior.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		178B355279C6A82DC8369011 /* FlyingWindows */ = {
+		178B355279C6A82DC8369011 /* ScreenSavior */ = {
 			isa = PBXGroup;
 			children = (
 				5DA9CD66F082DE2CD8BE28D9 /* App */,
 				57B3023D9A1B1D27C4BBB706 /* Screensavers */,
 			);
-			path = FlyingWindows;
+			path = ScreenSavior;
 			sourceTree = "<group>";
 		};
 		2FCF9AB71AFF878DB70A3528 /* PhotoTower */ = {
@@ -384,7 +386,7 @@
 		37CB724834C5E8FAF76BA030 = {
 			isa = PBXGroup;
 			children = (
-				178B355279C6A82DC8369011 /* FlyingWindows */,
+				178B355279C6A82DC8369011 /* ScreenSavior */,
 				30478AF9F498D6A457939276 /* Frameworks */,
 				01E1AE6D3DC5F94AA5FF19D0 /* Products */,
 			);
@@ -410,7 +412,7 @@
 			children = (
 				74A98F3358D128D93E6DFB76 /* Bulge */,
 				AACB3C8BDED1F58649FEDC2E /* FenetresVolantes */,
-				82AE8BEC6E2FBB81EA8449AA /* FlyingWindows */,
+				82AE8BEC6E2FBB81EA8449AA /* BouncingWindows */,
 				3ECEFAE3C0C30A2A41A8CFE5 /* Hills */,
 				5B257E5C22C00FC902E2DA9E /* Lattice */,
 				4C8455EB5BA52AC7EF410550 /* LotsaGlass */,
@@ -449,6 +451,7 @@
 			children = (
 				D013AADFBADC8A77B972EF0B /* AppDelegate.swift */,
 				B1BA55121ACD0827600497C0 /* AppSettings.swift */,
+				5C5A1E0F9D3B4A7E8C2B1F02 /* SettingsMigration.swift */,
 				1E640C09E204197433224F6D /* DesktopBackgroundCapture.swift */,
 				EF191177B1EAF120DD479B4F /* Assets.xcassets */,
 				97EA61A91F886F3AEB96C7FA /* HoverInfoButton.swift */,
@@ -476,18 +479,18 @@
 			path = Bulge;
 			sourceTree = "<group>";
 		};
-		82AE8BEC6E2FBB81EA8449AA /* FlyingWindows */ = {
+		82AE8BEC6E2FBB81EA8449AA /* BouncingWindows */ = {
 			isa = PBXGroup;
 			children = (
 				AAF4778FB5A6CB34CFA87813 /* CapturedWindow.swift */,
-				F68BAF943436035A04243B62 /* FlyingWindowsConfigureSheetController.swift */,
-				037B6E34ED2CA0E94108237C /* FlyingWindowsOverlayView.swift */,
-				7E9A50DF0C49F24CB7051312 /* FlyingWindowsScreensaver.swift */,
-				A3549A21978DF82108659477 /* FlyingWindowsSettings.swift */,
+				F68BAF943436035A04243B62 /* BouncingWindowsConfigureSheetController.swift */,
+				037B6E34ED2CA0E94108237C /* BouncingWindowsOverlayView.swift */,
+				7E9A50DF0C49F24CB7051312 /* BouncingWindowsScreensaver.swift */,
+				A3549A21978DF82108659477 /* BouncingWindowsSettings.swift */,
 				D3FF7BD86368BFE963BC2E31 /* WindowCaptureService.swift */,
 				666A9BFE11C2ED6041CE88BB /* WindowCard.swift */,
 			);
-			path = FlyingWindows;
+			path = BouncingWindows;
 			sourceTree = "<group>";
 		};
 		B049BEDFDFCF6D8A3A186F7E /* Resources */ = {
@@ -690,9 +693,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		A706AE95F438D033AB93868C /* FlyingWindows */ = {
+		A706AE95F438D033AB93868C /* ScreenSavior */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = B11F595FF18C4F4DF29342E7 /* Build configuration list for PBXNativeTarget "FlyingWindows" */;
+			buildConfigurationList = B11F595FF18C4F4DF29342E7 /* Build configuration list for PBXNativeTarget "ScreenSavior" */;
 			buildPhases = (
 				EB62583FE9E982B33DB52611 /* Sources */,
 				D3C742CD68C08DE0A2340981 /* Frameworks */,
@@ -702,9 +705,9 @@
 			);
 			dependencies = (
 			);
-			name = FlyingWindows;
-			productName = FlyingWindows;
-			productReference = 24B758B8F9BB152CB5CE7891 /* FlyingWindows.app */;
+			name = ScreenSavior;
+			productName = ScreenSavior;
+			productReference = 24B758B8F9BB152CB5CE7891 /* ScreenSavior.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -721,7 +724,7 @@
 					};
 				};
 			};
-			buildConfigurationList = EA1A94694A320EAF1A9132A6 /* Build configuration list for PBXProject "FlyingWindowsApp" */;
+			buildConfigurationList = EA1A94694A320EAF1A9132A6 /* Build configuration list for PBXProject "ScreenSavior" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -734,7 +737,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				A706AE95F438D033AB93868C /* FlyingWindows */,
+				A706AE95F438D033AB93868C /* ScreenSavior */,
 			);
 		};
 /* End PBXProject section */
@@ -824,6 +827,7 @@
 				B8B5CCE488FD4C7435869628 /* main.swift in Sources */,
 				4552C9E2142ACDAD3552C6DE /* AppDelegate.swift in Sources */,
 				E71640342757055E5571E80D /* AppSettings.swift in Sources */,
+				5C5A1E0F9D3B4A7E8C2B1F01 /* SettingsMigration.swift in Sources */,
 				445E7BA708FB605EE7F5CFED /* DesktopBackgroundCapture.swift in Sources */,
 				2E75BB52B0719722EE58006A /* MovingPhotos3DConfigureSheetController.swift in Sources */,
 				5DCBEE2FD6475DCC9FFD6B1A /* MovingPhotos3DController.swift in Sources */,
@@ -864,10 +868,10 @@
 				87C90E5645110F71D422DE1B /* BulgeScreensaver.swift in Sources */,
 				0B01149F4946BE9C30A2AA7C /* BulgeSettings.swift in Sources */,
 				DB9506B2EFD305A8C515E4AF /* CapturedWindow.swift in Sources */,
-				A2682DECEA9CC515CAE5BE0B /* FlyingWindowsConfigureSheetController.swift in Sources */,
-				3600445B86D6221E9EC16C3C /* FlyingWindowsOverlayView.swift in Sources */,
-				AEAB56C163CC9BE1DF08A22D /* FlyingWindowsScreensaver.swift in Sources */,
-				7D1317742C1C0D643FDF8C7A /* FlyingWindowsSettings.swift in Sources */,
+				A2682DECEA9CC515CAE5BE0B /* BouncingWindowsConfigureSheetController.swift in Sources */,
+				3600445B86D6221E9EC16C3C /* BouncingWindowsOverlayView.swift in Sources */,
+				AEAB56C163CC9BE1DF08A22D /* BouncingWindowsScreensaver.swift in Sources */,
+				7D1317742C1C0D643FDF8C7A /* BouncingWindowsSettings.swift in Sources */,
 				67CEB476B68641E38BF12F7E /* WindowCaptureService.swift in Sources */,
 				B88DF5D8081F5EC67E19E896 /* WindowCard.swift in Sources */,
 				721FF01A86A0AFF13F7C43D4 /* LotsaWaterConfigureSheetController.swift in Sources */,
@@ -937,13 +941,13 @@
 				ENABLE_HARDENED_RUNTIME = NO;
 				GENERATE_INFOPLIST_FILE = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				INFOPLIST_FILE = FlyingWindows/App/Info.plist;
+				INFOPLIST_FILE = ScreenSavior/App/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.FlyingWindows;
+				PRODUCT_BUNDLE_IDENTIFIER = com.paulmercurio.ScreenSavior;
 				PRODUCT_NAME = "Screen Savior";
 				SWIFT_VERSION = 5.0;
 			};
@@ -959,13 +963,13 @@
 				ENABLE_HARDENED_RUNTIME = NO;
 				GENERATE_INFOPLIST_FILE = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				INFOPLIST_FILE = FlyingWindows/App/Info.plist;
+				INFOPLIST_FILE = ScreenSavior/App/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.FlyingWindows;
+				PRODUCT_BUNDLE_IDENTIFIER = com.paulmercurio.ScreenSavior;
 				PRODUCT_NAME = "Screen Savior";
 				SWIFT_VERSION = 5.0;
 			};
@@ -1002,7 +1006,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		B11F595FF18C4F4DF29342E7 /* Build configuration list for PBXNativeTarget "FlyingWindows" */ = {
+		B11F595FF18C4F4DF29342E7 /* Build configuration list for PBXNativeTarget "ScreenSavior" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				25A86AD1971F917D97C99036 /* Debug */,
@@ -1011,7 +1015,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		EA1A94694A320EAF1A9132A6 /* Build configuration list for PBXProject "FlyingWindowsApp" */ = {
+		EA1A94694A320EAF1A9132A6 /* Build configuration list for PBXProject "ScreenSavior" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				B404377D685F88AD0093DB89 /* Debug */,

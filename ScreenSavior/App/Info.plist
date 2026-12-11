@@ -23,7 +23,7 @@
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Photo Tower and Photo Mosaic show photos from your Photos library. Nothing is changed or shared.</string>
+	<string>3D Photos, Photo Mosaic and Photo Tower show photos from your Photos library. Nothing is changed or shared.</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>Screen Savior</string>
 </dict>

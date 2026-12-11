@@ -32,7 +32,7 @@ final class IdleMonitor {
         thresholdSeconds = seconds
     }
 
-    /// Call once the flying-windows overlay has finished and been
+    /// Call once the screensaver overlay has finished and been
     /// dismissed, so the very next idle check doesn't immediately re-fire
     /// before the user has done anything new.
     func resetIdleTracking() {

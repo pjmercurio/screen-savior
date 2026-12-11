@@ -2,7 +2,7 @@ import Cocoa
 import QuartzCore
 
 /// Hosts and animates the bouncing window cards.
-final class FlyingWindowsOverlayView: ScreensaverOverlayView {
+final class BouncingWindowsOverlayView: ScreensaverOverlayView {
 
     private let cardsHost = PassthroughView()
     private var cards: [WindowCard] = []

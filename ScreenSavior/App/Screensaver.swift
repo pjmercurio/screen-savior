@@ -3,7 +3,7 @@ import Cocoa
 /// Identifies each available screensaver module. Add a case here (and
 /// register the module in `ScreensaverRegistry`) to add a new one.
 enum ScreensaverKind: String, CaseIterable {
-    case flyingWindows
+    case bouncingWindows
     case photoTower
     case bulge
     case lotsaWater
@@ -21,7 +21,7 @@ enum ScreensaverKind: String, CaseIterable {
 
     var displayName: String {
         switch self {
-        case .flyingWindows: return "Bouncing Windows"
+        case .bouncingWindows: return "Bouncing Windows"
         case .photoTower: return "Photo Tower"
         case .bulge: return "Bulge"
         case .lotsaWater: return "Lotsa Water"
@@ -43,7 +43,7 @@ enum ScreensaverKind: String, CaseIterable {
     /// Screensaver submenu.
     var menuIconSymbolName: String {
         switch self {
-        case .flyingWindows: return "macwindow.on.rectangle"
+        case .bouncingWindows: return "macwindow.on.rectangle"
         case .photoTower: return "square.stack.3d.up"
         case .bulge: return "dot.arrowtriangles.up.right.down.left.circle"
         case .lotsaWater: return "drop"
@@ -73,7 +73,7 @@ enum ScreensaverKind: String, CaseIterable {
     /// `menuIconSymbolName`.
     var menuIconImageName: String? {
         switch self {
-        case .flyingWindows: return "BouncingWindowsMenuIcon"
+        case .bouncingWindows: return "BouncingWindowsMenuIcon"
         case .pipes: return "PipesMenuIcon"
         case .christmasLights: return "ChristmasLightsMenuIcon"
         case .plasmaTunnel: return "PlasmaTunnelMenuIcon"
@@ -154,7 +154,7 @@ extension Screensaver {
 /// screensaver.
 enum ScreensaverRegistry {
     static let all: [ScreensaverKind: Screensaver] = [
-        .flyingWindows: FlyingWindowsScreensaver(),
+        .bouncingWindows: BouncingWindowsScreensaver(),
         .photoTower: PhotoTowerScreensaver(),
         .bulge: BulgeScreensaver(),
         .lotsaWater: LotsaWaterScreensaver(),

@@ -9,7 +9,7 @@ import QuartzCore
 /// assigned a slot in exactly one shape, so nothing is ever left floating
 /// on the sidelines while the structure(s) hold.
 ///
-/// Unlike Flying Windows, these tiles have no "real" position to return
+/// Unlike Bouncing Windows, these tiles have no "real" position to return
 /// to (they're synthetic photo content, not real captured windows), so
 /// waking this screensaver gives every tile a fast outward kick and lets
 /// it fly straight off-screen without bouncing back — see

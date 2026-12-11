@@ -6,9 +6,7 @@ screen with whichever screensaver you've selected, then eases back to your
 real desktop on any input.
 
 (It used to be called Flying Windows, as did its first screensaver, now
-Bouncing Windows. The project, target, source folders and bundle ID —
-`com.example.FlyingWindows` — keep the old name, so saved settings and
-granted permissions carry over; the built app is `Screen Savior.app`.)
+Bouncing Windows.)
 
 Screensavers included (listed alphabetically in the menu):
 
@@ -67,11 +65,12 @@ with a Debug build — see the script for details.)
 ## Project layout
 
 ```
-FlyingWindows/
+ScreenSavior/
   App/                        — shared infrastructure, used by every screensaver
     main.swift
     AppDelegate.swift
     AppSettings.swift
+    SettingsMigration.swift        — carries settings over from the old Flying Windows bundle ID
     StatusItemController.swift
     IdleMonitor.swift
     OverlayWindow.swift
@@ -81,9 +80,9 @@ FlyingWindows/
     DesktopBackgroundCapture.swift
     Info.plist
   Screensavers/
-    FlyingWindows/               — the Bouncing Windows module
-      FlyingWindowsScreensaver.swift
-      FlyingWindowsOverlayView.swift
+    BouncingWindows/             — the Bouncing Windows module
+      BouncingWindowsScreensaver.swift
+      BouncingWindowsOverlayView.swift
       WindowCard.swift
       WindowCaptureService.swift
       CapturedWindow.swift
@@ -132,8 +131,8 @@ mouse/keyboard wake detection, the fade-out — is handled by the shared
 
 ## Building it
 
-1. Open `FlyingWindowsApp.xcodeproj` in Xcode.
-2. Select the **FlyingWindows** target → **Signing & Capabilities** → set
+1. Open `ScreenSavior.xcodeproj` in Xcode.
+2. Select the **ScreenSavior** target → **Signing & Capabilities** → set
    your own Team. Leave **App Sandbox off**.
 3. Build and run (⌘R). No Dock icon or app menu (`LSUIElement`) — look for
    the icon in the menu bar.
@@ -283,7 +282,7 @@ conform to `WaterTankFish` and draw themselves.
   to ease back to. Waking any of them just stops new activity (Lotsa
   Water lets its existing ripples decay via the wave solver's own
   physical damping instead of just cutting them off) and lets the
-  overlay's own fade-out reveal the desktop — snappier than Flying
+  overlay's own fade-out reveal the desktop — snappier than Bouncing
   Windows' animated return, by design, not a bug.
 - **Only screensavers that capture the screen need Screen Recording** —
   Bouncing Windows, Bulge, and Lotsa Water do, Photo Tower doesn't. Each

@@ -257,7 +257,7 @@ final class PhotoMosaicLibrary {
 
     private var fileURL: URL {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        let bundle = Bundle.main.bundleIdentifier ?? "FlyingWindows"
+        let bundle = Bundle.main.bundleIdentifier ?? "ScreenSavior"
         return base.appendingPathComponent(bundle).appendingPathComponent("PhotoMosaic")
             .appendingPathComponent("tiles.db")
     }

@@ -1,26 +1,25 @@
 import Cocoa
 
-/// The "Bouncing Windows" screensaver module (`flyingWindows` in code and
-/// saved settings, its original name): bounces your real open
+/// The Bouncing Windows screensaver module: bounces your real open
 /// windows around the screen, DVD-logo style.
-final class FlyingWindowsScreensaver: Screensaver {
+final class BouncingWindowsScreensaver: Screensaver {
 
-    let kind: ScreensaverKind = .flyingWindows
+    let kind: ScreensaverKind = .bouncingWindows
     let hasConfigureSheet = true
     let needsScreenRecordingPermission = true
 
-    private let settings = FlyingWindowsSettings.shared
+    private let settings = BouncingWindowsSettings.shared
 
     func makeConfigureWindow(onSave: @escaping () -> Void) -> NSWindow? {
-        FlyingWindowsConfigureSheetController.shared.makeWindow(onSave: onSave)
+        BouncingWindowsConfigureSheetController.shared.makeWindow(onSave: onSave)
     }
 
     func makeOverlayView(frame: NSRect) -> ScreensaverOverlayView {
-        FlyingWindowsOverlayView(frame: frame)
+        BouncingWindowsOverlayView(frame: frame)
     }
 
     func configureAndStart(_ view: ScreensaverOverlayView, screen: NSScreen) async throws {
-        guard let view = view as? FlyingWindowsOverlayView else { return }
+        guard let view = view as? BouncingWindowsOverlayView else { return }
 
         let backgroundMode = settings.backgroundMode
         let result = try await WindowCaptureService.captureEverything(for: screen, captureBackground: backgroundMode == .desktop)

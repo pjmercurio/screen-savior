@@ -1,10 +1,10 @@
 import Cocoa
 
-/// Builds and owns Flying Windows' "Options…" window, entirely in code (no
+/// Builds and owns Bouncing Windows' "Options…" window, entirely in code (no
 /// .xib) — same approach as `PhotoTowerConfigureSheetController`.
-final class FlyingWindowsConfigureSheetController: NSObject {
+final class BouncingWindowsConfigureSheetController: NSObject {
 
-    static let shared = FlyingWindowsConfigureSheetController()
+    static let shared = BouncingWindowsConfigureSheetController()
 
     private var window: NSWindow?
     private var speedSlider: NSSlider!
@@ -14,7 +14,7 @@ final class FlyingWindowsConfigureSheetController: NSObject {
     private var colorWell: NSColorWell!
 
     private var onSave: (() -> Void)?
-    private let settings = FlyingWindowsSettings.shared
+    private let settings = BouncingWindowsSettings.shared
 
     /// Builds a brand new window every time it's requested, rather than
     /// caching/reusing one — cheap, and avoids any chance of a stale
@@ -92,7 +92,7 @@ final class FlyingWindowsConfigureSheetController: NSObject {
         colorWell.isEnabled = settings.backgroundMode == .color
 
         let note = NSTextField(wrappingLabelWithString:
-            "Desktop screenshot shows your real wallpaper behind the flying windows. Solid color uses a plain backdrop instead.")
+            "Desktop screenshot shows your real wallpaper behind the bouncing windows. Solid color uses a plain backdrop instead.")
         note.frame = NSRect(x: 20, y: 44, width: width - 40, height: 50)
         note.font = NSFont.systemFont(ofSize: 11)
         note.textColor = .secondaryLabelColor
@@ -120,7 +120,7 @@ final class FlyingWindowsConfigureSheetController: NSObject {
     }
 
     @objc private func backgroundModeChanged() {
-        let mode: FlyingWindowsSettings.BackgroundMode = colorRadio.state == .on ? .color : .desktop
+        let mode: BouncingWindowsSettings.BackgroundMode = colorRadio.state == .on ? .color : .desktop
         settings.backgroundMode = mode
         colorWell.isEnabled = mode == .color
     }

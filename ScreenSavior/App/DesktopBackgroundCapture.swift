@@ -3,7 +3,7 @@ import ScreenCaptureKit
 
 /// Screenshot capture helpers shared by every screensaver module that
 /// needs one via ScreenCaptureKit — either the desktop with every normal
-/// window excluded (Flying Windows' real-desktop backdrop), or the screen
+/// window excluded (Bouncing Windows' real-desktop backdrop), or the screen
 /// exactly as currently displayed, windows included (Bulge, Lotsa Water).
 ///
 /// Neither path looks up a wallpaper file path —
@@ -16,7 +16,7 @@ enum DesktopBackgroundCapture {
     /// `SCShareableContent` and window-exclusion list (this is the path
     /// `WindowCaptureService` uses, since it fetches both in one pass).
     static func capture(for screen: NSScreen, content: SCShareableContent, excluding windows: [SCWindow]) async -> CGImage? {
-        guard let displayID = screen.flyingWindowsDisplayID,
+        guard let displayID = screen.screenSaviorDisplayID,
               let display = content.displays.first(where: { $0.displayID == displayID }) else {
             return nil
         }
@@ -40,7 +40,7 @@ enum DesktopBackgroundCapture {
     /// need one for anything else.
     static func captureExactScreen(for screen: NSScreen) async -> CGImage? {
         guard let content = try? await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: true),
-              let displayID = screen.flyingWindowsDisplayID,
+              let displayID = screen.screenSaviorDisplayID,
               let display = content.displays.first(where: { $0.displayID == displayID }) else {
             return nil
         }
@@ -57,7 +57,7 @@ enum DesktopBackgroundCapture {
 }
 
 extension NSScreen {
-    var flyingWindowsDisplayID: CGDirectDisplayID? {
+    var screenSaviorDisplayID: CGDirectDisplayID? {
         guard let number = deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber else { return nil }
         return CGDirectDisplayID(number.uint32Value)
     }

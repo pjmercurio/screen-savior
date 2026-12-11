@@ -18,7 +18,7 @@ final class AppSettings {
     private init() {
         defaults.register(defaults: [
             Key.idleTimeoutSeconds: 300.0, // 5 minutes
-            Key.selectedScreensaver: ScreensaverKind.flyingWindows.rawValue,
+            Key.selectedScreensaver: ScreensaverKind.bouncingWindows.rawValue,
             Key.randomScreensaver: false
         ])
     }
@@ -30,8 +30,8 @@ final class AppSettings {
 
     var selectedScreensaver: ScreensaverKind {
         get {
-            let raw = defaults.string(forKey: Key.selectedScreensaver) ?? ScreensaverKind.flyingWindows.rawValue
-            guard let kind = ScreensaverKind(rawValue: raw), !kind.isHidden else { return .flyingWindows }
+            let raw = defaults.string(forKey: Key.selectedScreensaver) ?? ScreensaverKind.bouncingWindows.rawValue
+            guard let kind = ScreensaverKind(rawValue: raw), !kind.isHidden else { return .bouncingWindows }
             return kind
         }
         set { defaults.set(newValue.rawValue, forKey: Key.selectedScreensaver) }

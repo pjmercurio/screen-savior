@@ -1,24 +1,24 @@
 import Cocoa
 
-/// Flying Windows' own settings. Keys are namespaced with
-/// "flyingWindows." since UserDefaults.standard is shared across every
+/// Bouncing Windows' own settings. Keys are namespaced with
+/// "bouncingWindows." since UserDefaults.standard is shared across every
 /// screensaver module in this app — see `PhotoTowerSettings` for the same
 /// pattern.
-final class FlyingWindowsSettings {
+final class BouncingWindowsSettings {
 
     enum BackgroundMode: String {
         case desktop
         case color
     }
 
-    static let shared = FlyingWindowsSettings()
+    static let shared = BouncingWindowsSettings()
 
     private let defaults = UserDefaults.standard
 
     private enum Key {
-        static let speedMultiplier = "flyingWindows.speedMultiplier"
-        static let backgroundMode = "flyingWindows.backgroundMode"
-        static let backgroundColor = "flyingWindows.backgroundColor"
+        static let speedMultiplier = "bouncingWindows.speedMultiplier"
+        static let backgroundMode = "bouncingWindows.backgroundMode"
+        static let backgroundColor = "bouncingWindows.backgroundColor"
     }
 
     private init() {
