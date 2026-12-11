@@ -21,10 +21,11 @@ final class FlyingObjectsScreensaver: Screensaver {
         guard let view = view as? FlyingObjectsOverlayView else { return }
         let settings = FlyingObjectsSettings.shared
         let choice = settings.choice
+        let emojis = settings.emojis
         let config = FlyingObjectsRenderer.Config(settings)
         // Drawing the pictures takes a moment; keep it off the main thread.
         let images = await Task.detached(priority: .userInitiated) {
-            FlyingObjectsImages.images(for: choice)
+            FlyingObjectsImages.images(for: choice, emojis: emojis)
         }.value
         await MainActor.run {
             view.configure(images: images, config: config)

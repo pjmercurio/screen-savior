@@ -7,7 +7,7 @@ import UniformTypeIdentifiers
 /// speed, density, size, falloff, spin and motion blur. Settings are only
 /// written when Save is clicked; images added with "Add Images…" are
 /// copied into the folder right away.
-final class FlyingObjectsConfigureSheetController: NSObject, NSWindowDelegate {
+final class FlyingObjectsConfigureSheetController: NSObject, NSWindowDelegate, NSTextFieldDelegate {
 
     static let shared = FlyingObjectsConfigureSheetController()
 
@@ -25,13 +25,16 @@ final class FlyingObjectsConfigureSheetController: NSObject, NSWindowDelegate {
     private var motionBlurSlider: NSSlider!
     private var valueLabels: [NSSlider: (NSTextField, (Double) -> String)] = [:]
     private var backgroundWell: NSColorWell!
+    private var emojiField: NSTextField!
+    private var emojiCaption: NSTextField!
+    private var imageButtons: [NSButton] = []
 
     private var onSave: (() -> Void)?
     private let settings = FlyingObjectsSettings.shared
 
     /// Pop-up entries, in order; nil marks a separator.
     private let choices: [Settings.Choice?] = FlyingObjectsKind.allCases.map { Settings.Choice.builtIn($0) }
-        + [nil, .mix, .myImages]
+        + [nil, .emojis, .mix, .myImages]
 
     func makeWindow(onSave: @escaping () -> Void) -> NSWindow {
         self.onSave = onSave
@@ -76,19 +79,35 @@ final class FlyingObjectsConfigureSheetController: NSObject, NSWindowDelegate {
         objectPopup.toolTip = "What flies. \"My Images\" uses the pictures in your Flying Objects folder."
         content.addSubview(objectPopup)
 
+        // The row under Object: an emoji field when Emojis is picked,
+        // otherwise the buttons for the user's own images.
         y -= 36
         let addButton = NSButton(title: "Add Images…", target: self, action: #selector(addImagesClicked))
         addButton.bezelStyle = .rounded
-        addButton.frame = NSRect(x: controlX - 6, y: y - 6, width: 110, height: 28)
+        addButton.sizeToFit()
+        addButton.frame = NSRect(x: controlX - 6, y: y - 6, width: addButton.frame.width + 16, height: 28)
         addButton.toolTip = "Copies pictures (PNG, JPEG, HEIC, PDF, SVG…) into your Flying Objects folder "
             + "and switches to \"My Images\". Pictures with transparent backgrounds look best."
         content.addSubview(addButton)
 
         let folderButton = NSButton(title: "Show Folder", target: self, action: #selector(showFolderClicked))
         folderButton.bezelStyle = .rounded
-        folderButton.frame = NSRect(x: controlX + 100, y: y - 6, width: 100, height: 28)
+        folderButton.sizeToFit()
+        folderButton.frame = NSRect(x: addButton.frame.maxX + 4, y: y - 6, width: folderButton.frame.width + 16, height: 28)
         folderButton.toolTip = "Opens your Flying Objects folder, to add or remove pictures by hand."
         content.addSubview(folderButton)
+        imageButtons = [addButton, folderButton]
+
+        emojiCaption = NSTextField(labelWithString: "Emojis:")
+        emojiCaption.frame = NSRect(x: 20, y: y, width: 105, height: 20)
+        content.addSubview(emojiCaption)
+        emojiField = NSTextField(string: "")
+        emojiField.font = NSFont.systemFont(ofSize: 15)
+        emojiField.frame = NSRect(x: controlX, y: y - 3, width: width - controlX - 20, height: 26)
+        emojiField.placeholderString = "Type or paste emojis (⌃⌘Space)"
+        emojiField.toolTip = "Every emoji typed here flies, picked at random. Anything that isn't an emoji is ignored."
+        emojiField.delegate = self
+        content.addSubview(emojiField)
 
         y -= 44
         addCaption("Direction:", to: content, y: y)
@@ -143,7 +162,7 @@ final class FlyingObjectsConfigureSheetController: NSObject, NSWindowDelegate {
 
         load(choice: settings.choice, direction: settings.direction, speed: settings.speed, density: settings.density,
              size: settings.size, falloff: settings.falloff, spin: settings.spin, motionBlur: settings.motionBlur,
-             background: settings.background)
+             background: settings.background, emojis: settings.emojis)
 
         window = newWindow
         return newWindow
@@ -154,6 +173,7 @@ final class FlyingObjectsConfigureSheetController: NSObject, NSWindowDelegate {
     private func title(for choice: Settings.Choice) -> String {
         switch choice {
         case .builtIn(let kind): return kind.title
+        case .emojis: return "Emojis"
         case .mix: return "Mix of Everything"
         case .myImages: return "My Images"
         }
@@ -186,7 +206,8 @@ final class FlyingObjectsConfigureSheetController: NSObject, NSWindowDelegate {
     // MARK: Values
 
     private func load(choice: Settings.Choice, direction: Settings.Direction, speed: Double, density: Double,
-                      size: Double, falloff: Double, spin: Double, motionBlur: Double, background: NSColor) {
+                      size: Double, falloff: Double, spin: Double, motionBlur: Double, background: NSColor,
+                      emojis: String) {
         if let index = objectPopup.itemArray.firstIndex(where: { $0.representedObject as? String == choice.rawValue }) {
             objectPopup.selectItem(at: index)
         }
@@ -200,6 +221,7 @@ final class FlyingObjectsConfigureSheetController: NSObject, NSWindowDelegate {
         spinSlider.doubleValue = spin
         motionBlurSlider.doubleValue = motionBlur
         backgroundWell.color = background
+        emojiField.stringValue = emojis
         valueLabels.keys.forEach { sliderChanged($0) }
         updatePreview()
     }
@@ -229,7 +251,11 @@ final class FlyingObjectsConfigureSheetController: NSObject, NSWindowDelegate {
     }
 
     private func updatePreview() {
-        previewView.show(selectedChoice, config: currentConfig)
+        let emojiMode = selectedChoice == .emojis
+        emojiCaption.isHidden = !emojiMode
+        emojiField.isHidden = !emojiMode
+        imageButtons.forEach { $0.isHidden = emojiMode }
+        previewView.show(selectedChoice, emojis: emojiField.stringValue, config: currentConfig)
     }
 
     // MARK: Actions
@@ -245,6 +271,10 @@ final class FlyingObjectsConfigureSheetController: NSObject, NSWindowDelegate {
     }
 
     @objc private func controlChanged() {
+        updatePreview()
+    }
+
+    func controlTextDidChange(_ obj: Notification) {
         updatePreview()
     }
 
@@ -281,7 +311,8 @@ final class FlyingObjectsConfigureSheetController: NSObject, NSWindowDelegate {
     @objc private func defaultsClicked() {
         load(choice: Settings.defaultChoice, direction: Settings.defaultDirection, speed: Settings.defaultSpeed,
              density: Settings.defaultDensity, size: Settings.defaultSize, falloff: Settings.defaultFalloff,
-             spin: Settings.defaultSpin, motionBlur: Settings.defaultMotionBlur, background: Settings.defaultBackground)
+             spin: Settings.defaultSpin, motionBlur: Settings.defaultMotionBlur, background: Settings.defaultBackground,
+             emojis: Settings.defaultEmojis)
     }
 
     @objc private func saveClicked() {
@@ -293,6 +324,7 @@ final class FlyingObjectsConfigureSheetController: NSObject, NSWindowDelegate {
         settings.falloff = falloffSlider.doubleValue
         settings.spin = spinSlider.doubleValue
         settings.motionBlur = motionBlurSlider.doubleValue
+        settings.emojis = emojiField.stringValue
         settings.background = backgroundWell.color
         onSave?()
         dismiss()

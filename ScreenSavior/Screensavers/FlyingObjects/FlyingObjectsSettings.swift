@@ -7,16 +7,18 @@ final class FlyingObjectsSettings {
 
     static let shared = FlyingObjectsSettings()
 
-    /// What flies: one of the built-in kinds, every built-in kind mixed
-    /// together, or the images in the user's folder.
+    /// What flies: one of the built-in kinds, emojis, every built-in kind
+    /// mixed together, or the images in the user's folder.
     enum Choice: Equatable {
         case builtIn(FlyingObjectsKind)
+        case emojis
         case mix
         case myImages
 
         var rawValue: String {
             switch self {
             case .builtIn(let kind): return kind.rawValue
+            case .emojis: return "emojis"
             case .mix: return "mix"
             case .myImages: return "myImages"
             }
@@ -24,6 +26,7 @@ final class FlyingObjectsSettings {
 
         init?(rawValue: String) {
             switch rawValue {
+            case "emojis": self = .emojis
             case "mix": self = .mix
             case "myImages": self = .myImages
             default:
@@ -66,6 +69,8 @@ final class FlyingObjectsSettings {
     static let defaultMotionBlur: Double = 0
     static let motionBlurRange: ClosedRange<Double> = 0...1
     static let defaultBackground = NSColor.black
+    /// The emojis that fly when the object is Emojis.
+    static let defaultEmojis = "😀🥳😍🤩😎🦄🐶🐱🦊🐼🐸🐙🦋🌈🌸🌻🍕🍩🍓🍉🎈🎉🎁🚀🪐⭐️❤️💎⚡️🔥"
 
     private let defaults = UserDefaults.standard
 
@@ -79,6 +84,7 @@ final class FlyingObjectsSettings {
         static let spin = "flyingObjects.spin"
         static let motionBlur = "flyingObjects.motionBlur"
         static let background = "flyingObjects.background"
+        static let emojis = "flyingObjects.emojis"
     }
 
     private init() {
@@ -90,7 +96,8 @@ final class FlyingObjectsSettings {
             Key.size: Self.defaultSize,
             Key.falloff: Self.defaultFalloff,
             Key.spin: Self.defaultSpin,
-            Key.motionBlur: Self.defaultMotionBlur
+            Key.motionBlur: Self.defaultMotionBlur,
+            Key.emojis: Self.defaultEmojis
         ])
     }
 
@@ -132,6 +139,12 @@ final class FlyingObjectsSettings {
     var motionBlur: Double {
         get { defaults.double(forKey: Key.motionBlur).clamped(to: Self.motionBlurRange) }
         set { defaults.set(newValue.clamped(to: Self.motionBlurRange), forKey: Key.motionBlur) }
+    }
+
+    /// Any text: every emoji in it flies (anything else is ignored).
+    var emojis: String {
+        get { defaults.string(forKey: Key.emojis) ?? Self.defaultEmojis }
+        set { defaults.set(newValue, forKey: Key.emojis) }
     }
 
     var background: NSColor {

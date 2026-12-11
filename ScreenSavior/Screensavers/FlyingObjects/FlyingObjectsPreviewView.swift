@@ -9,6 +9,7 @@ final class FlyingObjectsPreviewView: NSView {
     private let mtkView = MTKView()
     private var renderer: FlyingObjectsRenderer?
     private var choice: FlyingObjectsSettings.Choice?
+    private var emojis = ""
     private var config: FlyingObjectsRenderer.Config?
     /// Bumped on every object change, so a slow picture load that finishes
     /// after a newer one doesn't replace it.
@@ -36,18 +37,19 @@ final class FlyingObjectsPreviewView: NSView {
 
     /// Shows `choice` flying with `config`. Changing only the config is
     /// instant; changing the object reloads the pictures in the background.
-    func show(_ choice: FlyingObjectsSettings.Choice, config: FlyingObjectsRenderer.Config) {
+    func show(_ choice: FlyingObjectsSettings.Choice, emojis: String, config: FlyingObjectsRenderer.Config) {
         self.config = config
         mtkView.clearColor = config.background
         renderer?.config = config
-        guard choice != self.choice else { return }
+        guard choice != self.choice || (choice == .emojis && emojis != self.emojis) else { return }
         self.choice = choice
+        self.emojis = emojis
 
         generation += 1
         let current = generation
         Task { @MainActor [weak self] in
             let images = await Task.detached(priority: .userInitiated) {
-                FlyingObjectsImages.images(for: choice)
+                FlyingObjectsImages.images(for: choice, emojis: emojis)
             }.value
             self?.install(images, generation: current)
         }
@@ -58,7 +60,7 @@ final class FlyingObjectsPreviewView: NSView {
     func reloadImages() {
         guard let choice, let config else { return }
         self.choice = nil
-        show(choice, config: config)
+        show(choice, emojis: emojis, config: config)
     }
 
     private func install(_ images: [CGImage], generation: Int) {

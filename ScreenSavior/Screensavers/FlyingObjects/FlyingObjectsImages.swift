@@ -48,12 +48,16 @@ enum FlyingObjectsImages {
     }
 
     /// The pictures to fly for a choice. "My Images" with an empty folder
-    /// falls back to stars, so there's always something on screen.
-    static func images(for choice: FlyingObjectsSettings.Choice, size: Int = FlyingObjectsArt.cellSize) -> [CGImage] {
+    /// (or "Emojis" with no emojis typed) falls back to stars, so there's
+    /// always something on screen.
+    static func images(for choice: FlyingObjectsSettings.Choice, emojis: String,
+                       size: Int = FlyingObjectsArt.cellSize) -> [CGImage] {
         var images: [CGImage]
         switch choice {
         case .builtIn(let kind):
             images = kind.images(size: size)
+        case .emojis:
+            images = emojiCharacters(in: emojis).prefix(maxImages).compactMap { renderEmoji($0, size: size) }
         case .mix:
             images = FlyingObjectsKind.allCases.flatMap { $0.images(size: size) }
         case .myImages:
@@ -61,6 +65,38 @@ enum FlyingObjectsImages {
         }
         if images.isEmpty { images = FlyingObjectsKind.stars.images(size: size) }
         return Array(images.prefix(maxImages))
+    }
+
+    /// Each distinct emoji in the text, in order (skin tones, flags and
+    /// joined sequences stay whole, as one Character each).
+    static func emojiCharacters(in text: String) -> [Character] {
+        var seen = Set<Character>()
+        return text.filter { character in
+            guard let first = character.unicodeScalars.first, first.properties.isEmoji else { return false }
+            // Digits, # and * are "emoji" too, but only with a variation selector or keycap.
+            guard first.properties.isEmojiPresentation || character.unicodeScalars.count > 1 else { return false }
+            return seen.insert(character).inserted
+        }.map { $0 }
+    }
+
+    /// One emoji drawn with the system's color emoji font, centred in a square.
+    static func renderEmoji(_ emoji: Character, size: Int) -> CGImage? {
+        guard let ctx = CGContext(data: nil, width: size, height: size, bitsPerComponent: 8, bytesPerRow: 0,
+                                  space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                                  bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
+        let font = NSFont(name: "Apple Color Emoji", size: CGFloat(size) * 0.78) ?? NSFont.systemFont(ofSize: CGFloat(size) * 0.78)
+        let text = NSAttributedString(string: String(emoji), attributes: [.font: font])
+        let line = CTLineCreateWithAttributedString(text)
+        let bounds = CTLineGetBoundsWithOptions(line, [.useGlyphPathBounds])
+        guard bounds.width > 0, bounds.height > 0 else { return nil }
+        // Fit the glyph's ink inside the square with a small margin.
+        let box = CGFloat(size) * 0.92
+        let scale = min(1, box / bounds.width, box / bounds.height)
+        ctx.translateBy(x: CGFloat(size) / 2, y: CGFloat(size) / 2)
+        ctx.scaleBy(x: scale, y: scale)
+        ctx.textPosition = CGPoint(x: -bounds.midX, y: -bounds.midY)
+        CTLineDraw(line, ctx)
+        return ctx.makeImage()
     }
 
     /// The image scaled to fit a square with a small transparent margin,
