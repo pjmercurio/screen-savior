@@ -77,8 +77,11 @@ final class FlyingObjectsRenderer: NSObject, MTKViewDelegate {
     /// The most copies one object's motion-blur trail is drawn with.
     private static let maxBlurSamples = 40
     /// Poppable objects pop somewhere in this depth range, just before they
-    /// would reach the camera (if they're on screen then).
+    /// would reach the camera, if they're near the middle of the screen then.
     private static let popDepths: ClosedRange<Float> = 0.08...0.16
+    /// How near the middle a poppable object must be to pop: its distance
+    /// from the centre of the screen, in units of half the screen height.
+    private static let popRadius: Float = 0.3
     /// How long a pop's burst takes to fly apart and fade, in seconds.
     private static let popDuration: Float = 0.28
 
@@ -196,7 +199,7 @@ final class FlyingObjectsRenderer: NSObject, MTKViewDelegate {
                 objects[i].position.z -= dz
                 let o = objects[i]
                 if burstCells[o.cell] != nil, o.position.z < o.popDepth,
-                   abs(o.position.x / o.position.z / aspect) < 1, abs(o.position.y / o.position.z) < 1 {
+                   simd_length(SIMD2(o.position.x, o.position.y) / o.position.z) < Self.popRadius {
                     objects[i].popAge = 0
                 } else if o.position.z < Self.near {
                     objects[i] = makeObject(z: Self.far - Float.random(in: 0...0.02))
