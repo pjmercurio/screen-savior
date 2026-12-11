@@ -169,13 +169,17 @@ mouse/keyboard wake detection, the fade-out — is handled by the shared
 
 ## Using it
 
+Everything is in the menu bar icon:
+
+<p align="center"><img src="docs/menu.png" alt="The Screen Savior menu, with the Screensaver submenu open" width="420"></p>
+
 - **Start Now** — trigger immediately, useful for testing.
+- **Start After** — how long your Mac sits idle before it kicks in.
 - **Screensaver** submenu — pick any screensaver (listed alphabetically,
   each with its icon), or Random. Photo Tower is hidden for now
   (`ScreensaverKind.isHidden`): it's left out of the menu and the random pick.
 - **Options…** — opens settings for whichever screensaver is currently
   selected. Grayed out if that screensaver has no settings.
-- **Idle Timeout** — how long before it kicks in automatically.
 - Move the mouse or press any key to send it home early.
 
 ### Screen Recording permission
