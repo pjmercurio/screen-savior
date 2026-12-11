@@ -21,6 +21,9 @@ Screensavers included (listed alphabetically in the menu):
 - **Fenêtres Volantes** — the desktop pulls back onto a reflective floor in
   a dark 3D space while your frontmost windows peel off and tumble around
   it; on wake everything flies back into place.
+- **Flying Objects** — a starfield of stars, apples, hearts, bubbles,
+  balloons, leaves, paper planes, donuts or your own pictures, flying toward
+  you (or away) through the dark.
 - **Hills** — a flight over rolling, fogged, grass-textured hills.
 - **Lattice** — a flight through an endless grid of shiny torus clusters.
 - **Lotsa Glass** — a tumbling, morphing blob of refractive glass.
@@ -272,6 +275,31 @@ drop in models:
 choice in the pop-up by appending a `WaterTankFishSource` to
 `WaterTankFishSources.extra` (see `WaterTankFishKinds.swift`); its fish
 conform to `WaterTankFish` and draw themselves.
+
+## Flying Objects
+
+A starfield of things: objects fly toward you out of the distance (or away
+from you into it), growing as they near, fading in far off and spinning as
+they go. Every object has a 3D position and is projected onto the screen;
+all of them are drawn in one instanced Metal draw call, far to near, from a
+single texture atlas.
+
+The **Object** pop-up picks what flies:
+
+- **Stars, Apples, Hearts, Bubbles, Balloons, Leaves, Paper Planes, Donuts**
+  — drawn in code with Core Graphics (`FlyingObjectsArt`), each in a few
+  colors.
+- **Mix of Everything** — all of them at once.
+- **My Images** — your own pictures. Click **Add Images…** to copy some in,
+  or **Show Folder** to open
+  `~/Library/Application Support/Screen Savior/Flying Objects/` and manage
+  them by hand. PNG, JPEG, HEIC, GIF, TIFF, WebP, BMP, PDF and SVG all work;
+  pictures with transparent backgrounds look best. Up to 64 are used. With
+  an empty folder, stars fly instead.
+
+Options: direction (toward you or away), speed, density (20 to 2,000
+objects in flight), size, falloff (how quickly distant objects fade into the
+background; 0 keeps them all fully bright), spin, and the background color.
 
 ## Design notes worth knowing
 
