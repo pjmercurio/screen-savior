@@ -180,6 +180,7 @@
 		7F9CC69417C04CECA0C948A4 /* MazeShaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = 56B2F9D807FE422EA8FC4B7E /* MazeShaders.metal */; };
 		DDB8070DED924A11938CFE40 /* WaterTankFishExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9701F8541DE4E2FAF09BBAA /* WaterTankFishExport.swift */; };
 		05BC2C25D7CB4ED8876D23D4 /* watertank_melvin.png in Resources */ = {isa = PBXBuildFile; fileRef = 97F016CEAC5A438699F2839A /* watertank_melvin.png */; };
+		CB6EA59C346A49C99C6FF5A3 /* watertank_clownfish.png in Resources */ = {isa = PBXBuildFile; fileRef = DE4EFB87E770497D8B1B185B /* watertank_clownfish.png */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -358,6 +359,7 @@
 		56B2F9D807FE422EA8FC4B7E /* MazeShaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = MazeShaders.metal; sourceTree = "<group>"; };
 		D9701F8541DE4E2FAF09BBAA /* WaterTankFishExport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaterTankFishExport.swift; sourceTree = "<group>"; };
 		97F016CEAC5A438699F2839A /* watertank_melvin.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = watertank_melvin.png; sourceTree = "<group>"; };
+		DE4EFB87E770497D8B1B185B /* watertank_clownfish.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = watertank_clownfish.png; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -730,6 +732,7 @@
 				BED1CED2088E9AC7163E1C60 /* WaterTankMeshFish.swift */,
 				A741B1D6C0BD32F0E024DD39 /* WaterTankFishKinds.swift */,
 				97F016CEAC5A438699F2839A /* watertank_melvin.png */,
+				DE4EFB87E770497D8B1B185B /* watertank_clownfish.png */,
 				D9701F8541DE4E2FAF09BBAA /* WaterTankFishExport.swift */,
 				2F0B7714878F4C15CF320B5F /* WaterTankOverlayView.swift */,
 				A2BCAD8B25FC042026217B2F /* WaterTankRenderer.swift */,
@@ -832,6 +835,7 @@
 				644C03D9C2D89989A8F305C3 /* Assets.xcassets in Resources */,
 				AC44414F44B80F712CF1BF5D /* fenetresvolantes_sheen.png in Resources */,
 				05BC2C25D7CB4ED8876D23D4 /* watertank_melvin.png in Resources */,
+				CB6EA59C346A49C99C6FF5A3 /* watertank_clownfish.png in Resources */,
 				B9413E9FA4388A39C70029B0 /* christmaslights_preview.png in Resources */,
 				72F6B3FFD39A7868E2928797 /* lotsaglass_back.jpg in Resources */,
 				BB06BB1D69BA64FA236496A3 /* lotsaglass_bottom.jpg in Resources */,

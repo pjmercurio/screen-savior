@@ -211,7 +211,52 @@ enum WaterTankBuiltInFish {
                  ctx.draw(skin, in: square)
                  body.fill(ctx, finColor: nil, finEdge: nil) { ctx in ctx.draw(skin, in: square) }
              },
-             eyeColor: rgb(0.32, 0.26, 0.18))
+             eyeColor: rgb(0.32, 0.26, 0.18)),
+        // A real clownfish, made the same way from a video of him. Plants
+        // in front of his tail hid most of its edge, so the tail is painted
+        // in behind the photo, in his own orange with a black band and a
+        // white rim.
+        Kind(name: "Clownfish",
+             shape: Shape(height: 0.15, peduncle: 0.05, deepest: 0.5, thickness: 0.5, scale: 0.012,
+                          tailStart: -0.33, nose: 0.47,
+                          traced: [SIMD3(-0.33, 0.05, -0.065), SIMD3(-0.28, 0.075, -0.09), SIMD3(-0.2, 0.12, -0.145),
+                                   SIMD3(-0.1, 0.16, -0.175), SIMD3(0, 0.175, -0.185), SIMD3(0.1, 0.18, -0.175),
+                                   SIMD3(0.2, 0.17, -0.155), SIMD3(0.3, 0.144, -0.125), SIMD3(0.4, 0.105, -0.085),
+                                   SIMD3(0.47, 0.055, -0.005)],
+                          eye: SIMD3(0.886, 0.5, 0.017), pelvic: false, finsFromSkin: true,
+                          paintedDetails: false),
+             motion: .init(length: 0.85, cruise: 0.6, turnRate: 1.6, beat: 3.2, sway: 0.07),
+             pairedFins: rgb(0.9, 0.48, 0.12).copy(alpha: 0.5)!,
+             paint: { ctx, body in
+                 let square = CGRect(x: -0.5, y: -0.5, width: 1, height: 1)
+                 // The tail: a rounded fan from the peduncle, drawn first so
+                 // the photo's own glimpse of it lies on top.
+                 func fan(_ inset: CGFloat) -> CGPath {
+                     let path = CGMutablePath()
+                     path.move(to: CGPoint(x: -0.31, y: 0.045 - inset * 0.3))
+                     path.addCurve(to: CGPoint(x: -0.485 + inset, y: 0.0),
+                                   control1: CGPoint(x: -0.39, y: 0.21 - inset), control2: CGPoint(x: -0.495 + inset, y: 0.16 - inset))
+                     path.addCurve(to: CGPoint(x: -0.31, y: -0.055 + inset * 0.3),
+                                   control1: CGPoint(x: -0.495 + inset, y: -0.17 + inset), control2: CGPoint(x: -0.39, y: -0.22 + inset))
+                     path.closeSubpath()
+                     return path
+                 }
+                 for (inset, color) in [(CGFloat(0), rgb(0.95, 0.95, 0.93)), (0.008, rgb(0.06, 0.04, 0.03)),
+                                        (0.026, rgb(0.82, 0.4, 0.1))] {
+                     ctx.addPath(fan(inset))
+                     ctx.setFillColor(color)
+                     ctx.fillPath()
+                 }
+                 if let skin = photo("watertank_clownfish") {
+                     ctx.draw(skin, in: square)
+                     body.fill(ctx, finColor: nil, finEdge: nil) { ctx in ctx.draw(skin, in: square) }
+                 } else {
+                     body.fill(ctx, finColor: rgb(0.82, 0.4, 0.1), finEdge: nil) { ctx in
+                         ctx.setFillColor(rgb(0.82, 0.4, 0.1)); ctx.fill(square)
+                     }
+                 }
+             },
+             eyeColor: rgb(0.3, 0.23, 0.22))
     ]
 
     // MARK: Building
