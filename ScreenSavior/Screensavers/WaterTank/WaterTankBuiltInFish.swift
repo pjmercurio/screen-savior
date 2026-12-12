@@ -217,7 +217,7 @@ enum WaterTankBuiltInFish {
         // in behind the photo, in his own orange with a black band and a
         // white rim.
         Kind(name: "Clownfish",
-             shape: Shape(height: 0.15, peduncle: 0.05, deepest: 0.5, thickness: 0.5, scale: 0.012,
+             shape: Shape(height: 0.15, peduncle: 0.05, deepest: 0.5, thickness: 0.78, scale: 0.012,
                           tailStart: -0.33, nose: 0.47,
                           traced: [SIMD3(-0.33, 0.05, -0.065), SIMD3(-0.28, 0.075, -0.09), SIMD3(-0.2, 0.12, -0.145),
                                    SIMD3(-0.1, 0.16, -0.175), SIMD3(0, 0.175, -0.185), SIMD3(0.1, 0.18, -0.175),
