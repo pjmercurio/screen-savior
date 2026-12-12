@@ -29,6 +29,7 @@ KINDS = [
     ("bulge", "Bulge", "bulge", 6, []),
     ("christmasLights", "Christmas Lights", "christmas-lights", 8, []),
     ("fenetresVolantes", "Fenêtres Volantes", "fenetres-volantes", 10, []),
+    ("flyingObjects", "Flying Objects", "flying-objects", 6, []),
     ("hills", "Hills", "hills", 8, []),
     ("lattice", "Lattice", "lattice", 6, []),
     ("lotsaGlass", "Lotsa Glass", "lotsa-glass", 8, []),
