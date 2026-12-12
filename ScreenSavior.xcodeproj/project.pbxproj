@@ -169,6 +169,15 @@
 		556D7C93AA1B47D6B6099DB8 /* FlyingObjectsScreensaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1FB262A19674B77B28B0941 /* FlyingObjectsScreensaver.swift */; };
 		44B6B23C02C14CAFB9D90FE3 /* FlyingObjectsSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A07838B882740E795FA7B71 /* FlyingObjectsSettings.swift */; };
 		260BFAEE7707485B97F40434 /* FlyingObjectsShaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = 3BAE05AB9D524DCB92FC57AC /* FlyingObjectsShaders.metal */; };
+		A108959E7CDB4784A80B0DEA /* MazeArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 036D6D145E774E4EB0CD8B1D /* MazeArt.swift */; };
+		F975DE7BDDA24D9682CFD8E0 /* MazeConfigureSheetController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42034773F8B54C8397795ED9 /* MazeConfigureSheetController.swift */; };
+		C36973E1DF414D63A59AB702 /* MazeGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B843AD39CE843A0B259C313 /* MazeGeometry.swift */; };
+		7BE40994E72E489B91B668E4 /* MazeLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 654F6D70048C488BA1707AF2 /* MazeLayout.swift */; };
+		EC7E7EFBC2E0423393FF2662 /* MazeOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1E60A572EB34677B18190BD /* MazeOverlayView.swift */; };
+		D275CD4487A0494083F91779 /* MazeRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8A76B2FFB646D2AA339DDC /* MazeRenderer.swift */; };
+		A9E5D91A295E4599AF218540 /* MazeScreensaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB192C64DDBF49E785DBA251 /* MazeScreensaver.swift */; };
+		DF5ABF7AC9224FACA4B1C419 /* MazeSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BEFCB55643A4847B1B48295 /* MazeSettings.swift */; };
+		7F9CC69417C04CECA0C948A4 /* MazeShaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = 56B2F9D807FE422EA8FC4B7E /* MazeShaders.metal */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -336,6 +345,15 @@
 		B1FB262A19674B77B28B0941 /* FlyingObjectsScreensaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlyingObjectsScreensaver.swift; sourceTree = "<group>"; };
 		4A07838B882740E795FA7B71 /* FlyingObjectsSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlyingObjectsSettings.swift; sourceTree = "<group>"; };
 		3BAE05AB9D524DCB92FC57AC /* FlyingObjectsShaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = FlyingObjectsShaders.metal; sourceTree = "<group>"; };
+		036D6D145E774E4EB0CD8B1D /* MazeArt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MazeArt.swift; sourceTree = "<group>"; };
+		42034773F8B54C8397795ED9 /* MazeConfigureSheetController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MazeConfigureSheetController.swift; sourceTree = "<group>"; };
+		6B843AD39CE843A0B259C313 /* MazeGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MazeGeometry.swift; sourceTree = "<group>"; };
+		654F6D70048C488BA1707AF2 /* MazeLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MazeLayout.swift; sourceTree = "<group>"; };
+		D1E60A572EB34677B18190BD /* MazeOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MazeOverlayView.swift; sourceTree = "<group>"; };
+		9F8A76B2FFB646D2AA339DDC /* MazeRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MazeRenderer.swift; sourceTree = "<group>"; };
+		DB192C64DDBF49E785DBA251 /* MazeScreensaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MazeScreensaver.swift; sourceTree = "<group>"; };
+		6BEFCB55643A4847B1B48295 /* MazeSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MazeSettings.swift; sourceTree = "<group>"; };
+		56B2F9D807FE422EA8FC4B7E /* MazeShaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = MazeShaders.metal; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -448,6 +466,7 @@
 				E9FAE86AAC823FEB241075A3 /* ChristmasLights */,
 				673469C02193F7229FABAF88 /* WaterTank */,
 				B94AAA2DD9264A17AF3A454C /* FlyingObjects */,
+				9A674F525C6342DA96F08570 /* Maze */,
 			);
 			path = Screensavers;
 			sourceTree = "<group>";
@@ -731,6 +750,22 @@
 			path = FlyingObjects;
 			sourceTree = "<group>";
 		};
+		9A674F525C6342DA96F08570 /* Maze */ = {
+			isa = PBXGroup;
+			children = (
+				036D6D145E774E4EB0CD8B1D /* MazeArt.swift */,
+				42034773F8B54C8397795ED9 /* MazeConfigureSheetController.swift */,
+				6B843AD39CE843A0B259C313 /* MazeGeometry.swift */,
+				654F6D70048C488BA1707AF2 /* MazeLayout.swift */,
+				D1E60A572EB34677B18190BD /* MazeOverlayView.swift */,
+				9F8A76B2FFB646D2AA339DDC /* MazeRenderer.swift */,
+				DB192C64DDBF49E785DBA251 /* MazeScreensaver.swift */,
+				6BEFCB55643A4847B1B48295 /* MazeSettings.swift */,
+				56B2F9D807FE422EA8FC4B7E /* MazeShaders.metal */,
+			);
+			path = Maze;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -857,6 +892,15 @@
 				90E6F01B9A8A9D7A8B8EE933 /* ChristmasLightsShaders.metal in Sources */,
 				DA5AEEDB5680F2A008453188 /* WaterTankConfigureSheetController.swift in Sources */,
 				ECC56D3E3A8F488E82C64507 /* FlyingObjectsArt.swift in Sources */,
+				A108959E7CDB4784A80B0DEA /* MazeArt.swift in Sources */,
+				F975DE7BDDA24D9682CFD8E0 /* MazeConfigureSheetController.swift in Sources */,
+				C36973E1DF414D63A59AB702 /* MazeGeometry.swift in Sources */,
+				7BE40994E72E489B91B668E4 /* MazeLayout.swift in Sources */,
+				EC7E7EFBC2E0423393FF2662 /* MazeOverlayView.swift in Sources */,
+				D275CD4487A0494083F91779 /* MazeRenderer.swift in Sources */,
+				A9E5D91A295E4599AF218540 /* MazeScreensaver.swift in Sources */,
+				DF5ABF7AC9224FACA4B1C419 /* MazeSettings.swift in Sources */,
+				7F9CC69417C04CECA0C948A4 /* MazeShaders.metal in Sources */,
 				3A70D1AF9B24484AAB5F747B /* FlyingObjectsConfigureSheetController.swift in Sources */,
 				585A3F60BF984AF59ADAA2EB /* FlyingObjectsImages.swift in Sources */,
 				81619DD853874286A9042BE9 /* FlyingObjectsOverlayView.swift in Sources */,

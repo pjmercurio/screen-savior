@@ -31,6 +31,9 @@ Screensavers included (listed alphabetically in the menu):
   before it falls, over a coloured sky or your desktop.
 - **Lotsa Water** — ripples a screenshot of your screen like the surface of
   a pool, with random drops landing over time.
+- **Maze** — a first-person walk through random brick (or stone, or hedge)
+  mazes, past spinning items that flip the world or speed you up, to a
+  smiley waiting at the exit.
 - **Photo Mosaic** — a photo fills the screen, then the camera pulls back to
   reveal it's one tile of a mosaic of another photo, and so on.
 - **Pipes** — 3D plastic pipes grow through space, turning at random.
@@ -311,6 +314,27 @@ background; 0 keeps them all fully bright), spin, motion blur (each object
 streaks behind it, drawn as fading copies along its recent path) and the
 background color. A live preview at the top of the Options window runs the
 real renderer and follows every control as you change it, before you Save.
+
+## Maze
+
+A first-person walk through a random maze, generated fresh each time (a
+randomized depth-first search, so there's exactly one way through). You
+keep your right hand on the wall, which in a maze like this always gets you
+out, but you wander on the way, as if exploring. The corridors are lit by
+a lamp you carry, so they fade into darkness down long passages. Waiting in
+the exit room is a big yellow smiley that turns to watch you come in; after
+a few seconds the view fades and a new maze begins.
+
+Along the way are spinning items. Walking through a purple icosahedron turns
+the world upside down (the next one turns it back), and a glowing blue orb
+speeds you up for a few seconds.
+
+All the textures (brick, stone and hedge walls, floor tiles, the plaster
+ceiling and the smiley's face) are drawn in code with Core Graphics
+(`MazeArt`); the maze is drawn with Metal.
+
+Options: walls (brick, stone or hedge), maze size (5×5 to 25×25 cells),
+walking speed, and whether items appear.
 
 ## Design notes worth knowing
 

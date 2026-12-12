@@ -19,6 +19,7 @@ enum ScreensaverKind: String, CaseIterable {
     case christmasLights
     case waterTank
     case flyingObjects
+    case maze
 
     var displayName: String {
         switch self {
@@ -38,6 +39,7 @@ enum ScreensaverKind: String, CaseIterable {
         case .christmasLights: return "Christmas Lights"
         case .waterTank: return "Water Tank"
         case .flyingObjects: return "Flying Objects"
+        case .maze: return "Maze"
         }
     }
 
@@ -61,6 +63,7 @@ enum ScreensaverKind: String, CaseIterable {
         case .christmasLights: return "lightbulb.led"
         case .waterTank: return "spigot"
         case .flyingObjects: return "sparkles"
+        case .maze: return "square.grid.3x3.middle.filled"
         }
     }
 
@@ -172,7 +175,8 @@ enum ScreensaverRegistry {
         .pipes: PipesScreensaver(),
         .christmasLights: ChristmasLightsScreensaver(),
         .waterTank: WaterTankScreensaver(),
-        .flyingObjects: FlyingObjectsScreensaver()
+        .flyingObjects: FlyingObjectsScreensaver(),
+        .maze: MazeScreensaver()
     ]
 
     static func module(for kind: ScreensaverKind) -> Screensaver {

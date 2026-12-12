@@ -35,6 +35,7 @@ KINDS = [
     ("lotsaGlass", "Lotsa Glass", "lotsa-glass", 8, []),
     ("lotsaSnow", "Lotsa Snow", "lotsa-snow", 20, ["-lotsaSnow.useDesktop", "NO"]),
     ("lotsaWater", "Lotsa Water", "lotsa-water", 10, []),
+    ("maze", "Maze", "maze", 12, []),
     ("photoMosaic", "Photo Mosaic", "photo-mosaic", 20, []),
     ("pipes", "Pipes", "pipes", 25, []),
     ("plasmaTunnel", "Plasma Tunnel", "plasma-tunnel", 8, []),
