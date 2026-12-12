@@ -226,7 +226,7 @@ fragment float4 waterTankBubbleFragment(BubbleOut in [[stage_in]])
 struct WaterTankFishFrame {
     float4x4 viewProjection;
     float4 lightDirection;   // xyz, toward the light
-    float4 eye;              // xyz
+    float4 eye;              // xyz, w: time in seconds (for the caustics)
 };
 
 /// Must match `WaterTankFishObject` in WaterTankMeshFish.swift.
@@ -234,7 +234,8 @@ struct WaterTankFishObject {
     float4x4 model;
     float4 swim;             // tail sway (model units), wave phase, waves per body length, turn curl
     float4 color;            // multiplies the skin texture
-    float4 fins;             // x: paired-fin flap (model units at the tip; only on parts that flap)
+    float4 fins;             // x: paired-fin flap (model units at the tip; only on parts that flap),
+                             // y: gloss, z: 1 where median fins ripple
 };
 
 struct WaterTankFishVertexIn {
@@ -247,6 +248,8 @@ struct WaterTankFishVertexOut {
     float4 position [[position]];
     float3 world;
     float3 normal;
+    float3 tangent;      // the model's +x and +y in world space, for the relief map
+    float3 bitangent;
     float2 uv;
 };
 
@@ -271,6 +274,11 @@ vertex WaterTankFishVertexOut waterTankFishVertex(WaterTankFishVertexIn in [[sta
         p.z += (p.z >= 0.0 ? 1.0 : -1.0) * object.fins.x * reach;
         p.x -= object.fins.x * 0.3 * reach;
     }
+    // Median fins ripple along their outer edges, a wave running tailward.
+    if (object.fins.z != 0.0) {
+        float edge = saturate((abs(p.y) - 0.1) / 0.25) + saturate((-0.32 - p.x) / 0.15);
+        p.z += 0.012 * saturate(edge) * sin(object.swim.y * 0.8 + p.x * 24.0 + abs(p.y) * 15.0);
+    }
     float sway = waterTankSway(p.x, object.swim);
     float slope = (waterTankSway(p.x + 0.01, object.swim) - waterTankSway(p.x - 0.01, object.swim)) / 0.02;
     p.z += sway;
@@ -282,6 +290,8 @@ vertex WaterTankFishVertexOut waterTankFishVertex(WaterTankFishVertexIn in [[sta
     out.position = frame.viewProjection * world;
     out.world = world.xyz;
     out.normal = (object.model * float4(n, 0.0)).xyz;
+    out.tangent = (object.model * float4(1.0, 0.0, slope, 0.0)).xyz;
+    out.bitangent = (object.model * float4(0.0, 1.0, 0.0, 0.0)).xyz;
     out.uv = in.uv;
     return out;
 }
@@ -290,6 +300,7 @@ fragment float4 waterTankFishFragment(WaterTankFishVertexOut in [[stage_in]],
                                       constant WaterTankFishFrame &frame [[buffer(1)]],
                                       constant WaterTankFishObject &object [[buffer(2)]],
                                       texture2d<float> skin [[texture(0)]],
+                                      texture2d<float> relief [[texture(1)]],
                                       sampler skinSampler [[sampler(0)]]) {
     // Skins are premultiplied; so is the result (the pipeline blends with "one").
     float4 base = skin.sample(skinSampler, in.uv) * object.color;
@@ -301,6 +312,11 @@ fragment float4 waterTankFishFragment(WaterTankFishVertexOut in [[stage_in]],
     float3 l = frame.lightDirection.xyz;
     float facingLight = dot(n, l);
     if (dot(n, toEye) < 0.0) { n = -n; facingLight = -facingLight; }
+    // Surface relief (scales, rays): tilt the normal along the skin's x and y.
+    float3 bump = relief.sample(skinSampler, in.uv).xyz * 2.0 - 1.0;
+    float3 t = normalize(in.tangent - n * dot(n, in.tangent));
+    float3 b = normalize(in.bitangent - n * dot(n, in.bitangent));
+    n = normalize(n * max(bump.z, 0.2) + t * bump.x + b * bump.y);
     // Light from above through water: a soft wrapped key light, a brighter
     // sky above than the depths below, and a wet glossy sheen.
     float diffuse = saturate(facingLight * 0.65 + 0.35);
@@ -310,11 +326,24 @@ fragment float4 waterTankFishFragment(WaterTankFishVertexOut in [[stage_in]],
     float facing = saturate(dot(n, toEye));
     float fresnel = pow(1.0 - facing, 4.0);
     bool fin = base.a < 0.97;
-    float gloss = fin ? 0.12 : 1.0;
+    float gloss = fin ? 0.12 : object.fins.y;
     float3 c = albedo * (0.4 * sky + 0.78 * diffuse);
     // Fins glow a little with light coming through them from behind.
     if (fin) c += albedo * 0.35 * saturate(-facingLight);
-    c += gloss * (pow(nh, 110.0) * 0.35 + pow(nh, 16.0) * 0.05) * float3(1.0, 1.0, 0.97);
-    c += gloss * fresnel * 0.22 * float3(0.75, 0.88, 1.0);
+    // Caustics: light focused by the rippling surface above, dancing over
+    // whatever faces up.
+    float time = frame.eye.w;
+    float2 q = in.world.xz * 2.3;
+    q += float2(sin(q.y * 1.3 + time * 0.7), cos(q.x * 1.1 - time * 0.6)) * 0.7;
+    float wave = sin(q.x + time * 0.9) * sin(q.y - time * 0.7) + 0.6 * sin(q.x * 1.9 - time * 1.1) * sin(q.y * 2.2 + time * 0.8);
+    float caustic = pow(saturate(wave * 0.5 + 0.35), 5.0) * 1.6;
+    c += albedo * caustic * saturate(n.y * 0.8 + 0.25) * 0.55;
+    // Wet highlights: a tight one, a soft broad one, scaled by gloss (the
+    // eyes' corneas get the sharpest).
+    float sharp = mix(110.0, 400.0, saturate(gloss - 1.0));
+    c += min(gloss, 1.6) * (pow(nh, sharp) * 0.45 + pow(nh, 16.0) * 0.05) * float3(1.0, 1.0, 0.97);
+    // A faint oil-on-water iridescence at grazing angles.
+    float3 sheen = 0.5 + 0.5 * cos(6.28318 * (facing * 1.3 + float3(0.0, 0.33, 0.67)));
+    c += min(gloss, 1.0) * fresnel * (0.16 * float3(0.75, 0.88, 1.0) + 0.1 * sheen);
     return float4(c * base.a, base.a);
 }

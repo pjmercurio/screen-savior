@@ -43,6 +43,8 @@ enum WaterTankBuiltInFish {
         /// The paired (pectoral and pelvic) fins' colour.
         let pairedFins: CGColor
         let paint: (CGContext, Profile) -> Void
+        /// The iris.
+        var eyeColor: CGColor = CGColor(red: 0.85, green: 0.65, blue: 0.2, alpha: 1)
     }
 
     static func species(renderer: WaterTankMeshFishRenderer) -> [WaterTankFishSpecies] {
@@ -59,7 +61,7 @@ enum WaterTankBuiltInFish {
         Kind(name: "Orange Banded",
              shape: Shape(height: 0.17, peduncle: 0.05, deepest: 0.5, thickness: 0.5,
                           dorsal: (0.3, 0.85, 0.085, 0.03), anal: (0.28, 0.55, 0.07, 0.03),
-                          tailHeight: 0.13, fork: -0.05),
+                          tailHeight: 0.13, fork: -0.05, snout: 0.9, scale: 0.014),
              motion: .init(length: 1.0, cruise: 0.9, turnRate: 1.1, beat: 3.0, sway: 0.07),
              pairedFins: rgb(0.98, 0.5, 0.12),
              paint: { ctx, body in
@@ -75,7 +77,7 @@ enum WaterTankBuiltInFish {
         Kind(name: "Blue Surgeon",
              shape: Shape(height: 0.21, peduncle: 0.04, deepest: 0.55, thickness: 0.38,
                           dorsal: (0.15, 0.85, 0.05, 0.02), anal: (0.15, 0.6, 0.05, 0.02),
-                          tailHeight: 0.16, fork: 0.07),
+                          tailHeight: 0.16, fork: 0.07, snout: 0.35, scale: 0.012),
              motion: .init(length: 1.5, cruise: 0.95, turnRate: 0.9, beat: 2.0, sway: 0.06),
              pairedFins: rgb(0.98, 0.82, 0.2),
              paint: { ctx, body in
@@ -94,9 +96,9 @@ enum WaterTankBuiltInFish {
                  body.eye(ctx)
              }),
         Kind(name: "Yellow Disc",
-             shape: Shape(height: 0.26, peduncle: 0.045, deepest: 0.55, thickness: 0.3,
-                          dorsal: (0.2, 0.8, 0.1, 0.03), anal: (0.2, 0.6, 0.1, 0.03),
-                          tailHeight: 0.15, fork: 0.025),
+             shape: Shape(height: 0.27, peduncle: 0.04, deepest: 0.55, thickness: 0.26,
+                          dorsal: (0.15, 0.8, 0.12, 0.04), anal: (0.15, 0.6, 0.11, 0.04),
+                          tailHeight: 0.15, fork: 0.03, snout: 0.25, scale: 0.012),
              motion: .init(length: 1.4, cruise: 0.85, turnRate: 0.85, beat: 2.0, sway: 0.06),
              pairedFins: rgb(1.0, 0.88, 0.25),
              paint: { ctx, body in
@@ -110,9 +112,9 @@ enum WaterTankBuiltInFish {
                  body.eye(ctx)
              }),
         Kind(name: "Striped Angel",
-             shape: Shape(height: 0.2, peduncle: 0.04, deepest: 0.55, thickness: 0.28,
-                          dorsal: (0.2, 0.72, 0.3, 0.3), anal: (0.2, 0.66, 0.27, 0.27),
-                          tailHeight: 0.15, fork: -0.03),
+             shape: Shape(height: 0.25, peduncle: 0.035, deepest: 0.6, thickness: 0.22,
+                          dorsal: (0.2, 0.7, 0.3, 0.32), anal: (0.2, 0.64, 0.28, 0.3),
+                          tailHeight: 0.15, fork: -0.03, snout: 0.4, scale: 0.013),
              motion: .init(length: 1.5, cruise: 0.6, turnRate: 0.75, beat: 1.5, sway: 0.045),
              pairedFins: rgb(0.85, 0.87, 0.85),
              paint: { ctx, body in
@@ -123,11 +125,12 @@ enum WaterTankBuiltInFish {
                      }
                  }
                  body.eye(ctx, color: rgb(0.7, 0.15, 0.1))
-             }),
+             },
+             eyeColor: rgb(0.75, 0.16, 0.1)),
         Kind(name: "Neon",
              shape: Shape(height: 0.1, peduncle: 0.035, deepest: 0.55, thickness: 0.55,
                           dorsal: (0.45, 0.6, 0.06, 0.03), anal: (0.2, 0.45, 0.04, 0.02),
-                          tailHeight: 0.1, fork: 0.09),
+                          tailHeight: 0.1, fork: 0.09, snout: 0.6, scale: 0.011),
              motion: .init(length: 0.7, cruise: 1.1, turnRate: 1.3, beat: 3.5, sway: 0.08),
              pairedFins: rgb(0.8, 0.85, 0.88),
              paint: { ctx, body in
@@ -142,7 +145,7 @@ enum WaterTankBuiltInFish {
         Kind(name: "Two-Tone Gramma",
              shape: Shape(height: 0.15, peduncle: 0.05, deepest: 0.5, thickness: 0.5,
                           dorsal: (0.2, 0.75, 0.07, 0.03), anal: (0.2, 0.5, 0.07, 0.03),
-                          tailHeight: 0.13, fork: 0.03),
+                          tailHeight: 0.13, fork: 0.03, snout: 0.75, scale: 0.013),
              motion: .init(length: 0.9, cruise: 0.9, turnRate: 1.1, beat: 2.8, sway: 0.07),
              pairedFins: rgb(0.66, 0.3, 0.88),
              paint: { ctx, body in
@@ -176,7 +179,13 @@ enum WaterTankBuiltInFish {
             let name: String
             let indices: [UInt32]
             let skin: CGImage
-            let flaps: Bool
+            /// Surface relief (scales, fin rays): x and y along the model's x and y.
+            var normalMap: CGImage? = nil
+            /// Paired fins flap; median fins ripple along their edges.
+            var flaps = false
+            var ripples = false
+            /// How shiny: 1 for skin, more for the eyes' corneas, less for fins.
+            var gloss: Float = 1
         }
         let name: String
         let motion: WaterTankMeshSpecies.Motion
@@ -190,13 +199,14 @@ enum WaterTankBuiltInFish {
     private static func makeModel(_ kind: Kind, renderer: WaterTankMeshFishRenderer) -> WaterTankMeshModel? {
         guard let built = build(kind) else { return nil }
         var parts: [(indices: [UInt32], texture: MTLTexture?, color: SIMD4<Float>)] = []
-        var flapping = Set<Int>()
+        var finishes: [Int: WaterTankMeshModel.Finish] = [:]
         for part in built.parts {
             guard let texture = renderer.texture(from: part.skin) else { return nil }
-            if part.flaps { flapping.insert(parts.count) }
+            finishes[parts.count] = .init(flaps: part.flaps, ripples: part.ripples, gloss: part.gloss,
+                                          normalMap: part.normalMap.flatMap(renderer.texture(from:)))
             parts.append((part.indices, texture, SIMD4(1, 1, 1, 1)))
         }
-        return WaterTankMeshModel(device: renderer.device, vertices: built.vertices, parts: parts, flapping: flapping)
+        return WaterTankMeshModel(device: renderer.device, vertices: built.vertices, parts: parts, finishes: finishes)
     }
 
     private static func build(_ kind: Kind) -> Built? {
@@ -240,12 +250,14 @@ enum WaterTankBuiltInFish {
             }
         }
         for (fin, up) in [(kind.shape.dorsal, Float(1)), (kind.shape.anal, Float(-1))] {
-            let steps = 24
+            let steps = 72
             strip((0...steps).map { k in
                 let s = Float(k) / Float(steps)
                 let t = fin.from + (fin.to - fin.from) * s
                 let edge = profile.center(t) + up * profile.halfHeight(t)
-                let rise = fin.height * pow(sin(.pi * s), 0.6)
+                // The membrane dips a little between the rays' tips.
+                let notch = 1 - 0.06 * pow(abs(sin(s * .pi * 11)), 0.5)
+                let rise = fin.height * pow(sin(.pi * s), 0.6) * notch
                 let swept = fin.sweep * pow(sin(.pi * s), 0.6) * (1 - s * 0.4)
                 return (SIMD3(profile.x(t), edge - up * profile.halfHeight(t) * 0.15, 0),
                         SIMD3(profile.x(t) - swept, edge + up * rise, 0))
@@ -253,13 +265,15 @@ enum WaterTankBuiltInFish {
         }
         // The tail: a fan from where the body narrows to the trailing edge,
         // cupped slightly so it isn't perfectly flat.
-        let tailRows = 16, tailCols = 12
+        let tailRows = 44, tailCols = 12
         let tailBase = UInt32(vertices.count)
         let baseX = tailStart + 0.03
         for r in 0...tailRows {
             let v = Float(r) / Float(tailRows) * 2 - 1
             let fork = kind.shape.fork
-            let trailing: Float = fork >= 0 ? -0.5 + fork * (1 - abs(v)) : -0.5 - fork * v * v
+            var trailing: Float = fork >= 0 ? -0.5 + fork * (1 - abs(v)) : -0.5 - fork * v * v
+            // Ray tips along the trailing edge, the membrane scalloped between them.
+            trailing += 0.012 * pow(abs(sin(v * .pi * 6.5)), 0.6)
             for c in 0...tailCols {
                 let u = Float(c) / Float(tailCols)
                 let half = kind.shape.peduncle + (kind.shape.tailHeight - kind.shape.peduncle) * pow(u, 0.7)
@@ -310,15 +324,54 @@ enum WaterTankBuiltInFish {
         }
         let h = kind.shape.height
         pairedFin(at: 0.7, height: 0.38, toward: SIMD3(-1, -0.25, 0.75), length: 0.06 + h * 0.35,
-                  rootWidth: 0.02 + h * 0.08, tipWidth: 0.03 + h * 0.3)
+                  rootWidth: 0.012 + h * 0.06, tipWidth: 0.025 + h * 0.22)
         pairedFin(at: 0.58, height: 0.06, toward: SIMD3(-1, -0.8, 0.3), length: 0.04 + h * 0.25,
                   rootWidth: 0.01 + h * 0.06, tipWidth: 0.02 + h * 0.15)
 
-        guard let skin = paint(kind, profile: profile), let finSkin = paintPairedFin(kind.pairedFins) else { return nil }
+        // The eyes: a shallow glossy dome on each side, standing slightly
+        // proud of the head, with the iris and pupil under the cornea.
+        var eyes: [UInt32] = []
+        let eye = profile.eyePlacement
+        for side: Float in [1, -1] {
+            let surface = profile.surface(eye.t, eye.y, side: side)
+            let n = simd_normalize(SIMD3<Float>(0.18, 0.06, side))
+            let u = simd_normalize(SIMD3<Float>(1, 0, 0) - n * n.x)
+            let w = simd_cross(n, u) * side   // model +y on both sides
+            let cap: Float = 1.05                         // half-angle of the dome, radians
+            let radius = eye.radius / sin(cap)
+            let center = surface - n * radius * cos(cap) * 0.55
+            let rings = 10, around = 28
+            let start = UInt32(vertices.count)
+            for i in 0...rings {
+                let a = cap * Float(i) / Float(rings)
+                for j in 0...around {
+                    let phi = Float(j) / Float(around) * 2 * .pi
+                    let dir = u * sin(a) * cos(phi) + w * sin(a) * sin(phi) + n * cos(a) * 0.55
+                    let p = center + dir * radius
+                    let normal = simd_normalize(u * sin(a) * cos(phi) + w * sin(a) * sin(phi) + n * cos(a))
+                    let reach = sin(a) / sin(cap)
+                    vertices.append(WaterTankMeshVertex(position: p, normal: normal,
+                                                        uv: SIMD2(0.5 + 0.5 * reach * cos(phi), 0.5 - 0.5 * reach * sin(phi))))
+                }
+            }
+            for i in 0..<UInt32(rings) {
+                for j in 0..<UInt32(around) {
+                    let a = start + i * UInt32(around + 1) + j
+                    let b = a + UInt32(around + 1)
+                    eyes += side > 0 ? [a, b, a + 1, a + 1, b, b + 1] : [a, a + 1, b, a + 1, b + 1, b]
+                }
+            }
+        }
+
+        guard let skin = paint(kind, profile: profile), let finSkin = paintPairedFin(kind.pairedFins),
+              let eyeSkin = paintEye(kind.eyeColor) else { return nil }
+        let relief = normalMap(size: 1024, strength: 9) { profile.relief($0) }
+        let finRelief = pairedFinRelief()
         return Built(name: kind.name, motion: kind.motion, vertices: vertices, parts: [
-            .init(name: "Body", indices: body, skin: skin, flaps: false),
-            .init(name: "Fins", indices: fins, skin: skin, flaps: false),
-            .init(name: "PairedFins", indices: paired, skin: finSkin, flaps: true)
+            .init(name: "Body", indices: body, skin: skin, normalMap: relief),
+            .init(name: "Fins", indices: fins, skin: skin, normalMap: relief, ripples: true, gloss: 0.5),
+            .init(name: "PairedFins", indices: paired, skin: finSkin, normalMap: finRelief, flaps: true, gloss: 0.5),
+            .init(name: "Eyes", indices: eyes, skin: eyeSkin, gloss: 3)
         ])
     }
 
@@ -367,7 +420,7 @@ enum WaterTankBuiltInFish {
         outline.closeSubpath()
         ctx.addPath(outline)
         ctx.clip()
-        let colors = [color.copy(alpha: 0.8)!, color.copy(alpha: 0.5)!, color.copy(alpha: 0.25)!] as CFArray
+        let colors = [color.copy(alpha: 0.7)!, color.copy(alpha: 0.4)!, color.copy(alpha: 0.18)!] as CFArray
         if let g = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: colors, locations: [0, 0.55, 1]) {
             ctx.drawLinearGradient(g, start: .zero, end: CGPoint(x: 1, y: 0), options: [])
         }
@@ -381,6 +434,114 @@ enum WaterTankBuiltInFish {
         }
         ctx.strokePath()
         return ctx.makeImage()
+    }
+
+    /// The eye under its cornea: a fibrous iris ringed in dark, a big
+    /// slightly oval pupil. u, v run across the dome, (0.5, 0.5) its centre.
+    private static func paintEye(_ iris: CGColor) -> CGImage? {
+        let size = 256
+        guard let ctx = CGContext(data: nil, width: size, height: size, bitsPerComponent: 8, bytesPerRow: 0,
+                                  space: CGColorSpaceCreateDeviceRGB(),
+                                  bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
+        ctx.scaleBy(x: CGFloat(size), y: CGFloat(size))
+        let c = CGPoint(x: 0.5, y: 0.5)
+        ctx.setFillColor(CGColor(gray: 0.05, alpha: 1))
+        ctx.fill(CGRect(x: 0, y: 0, width: 1, height: 1))
+        // Iris: its colour, darker toward the rim, with fine radial fibres.
+        let rgb = iris.components ?? [0.8, 0.6, 0.2, 1]
+        let dark = CGColor(red: rgb[0] * 0.35, green: rgb[1] * 0.35, blue: rgb[2] * 0.35, alpha: 1)
+        let light = CGColor(red: min(1, rgb[0] * 1.15 + 0.08), green: min(1, rgb[1] * 1.15 + 0.08),
+                            blue: min(1, rgb[2] * 1.15 + 0.05), alpha: 1)
+        if let g = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [light, iris, dark] as CFArray,
+                              locations: [0, 0.6, 1]) {
+            ctx.saveGState()
+            ctx.addEllipse(in: CGRect(x: 0.06, y: 0.06, width: 0.88, height: 0.88))
+            ctx.clip()
+            ctx.drawRadialGradient(g, startCenter: c, startRadius: 0.18, endCenter: c, endRadius: 0.44, options: [])
+            var random = Random(state: 7)
+            for k in 0..<140 {
+                let a = CGFloat(k) / 140 * 2 * .pi + random.next() * 0.03
+                let r0 = 0.2 + random.next() * 0.05, r1 = 0.32 + random.next() * 0.1
+                ctx.setStrokeColor(CGColor(gray: random.next() < 0.5 ? 0 : 1, alpha: 0.12 + random.next() * 0.12))
+                ctx.setLineWidth(0.004 + random.next() * 0.004)
+                ctx.move(to: CGPoint(x: c.x + r0 * cos(a), y: c.y + r0 * sin(a)))
+                ctx.addLine(to: CGPoint(x: c.x + r1 * cos(a), y: c.y + r1 * sin(a)))
+                ctx.strokePath()
+            }
+            ctx.restoreGState()
+        }
+        // A dark limbal ring, then the pupil with a faint blue-black depth.
+        ctx.setStrokeColor(CGColor(gray: 0, alpha: 0.6))
+        ctx.setLineWidth(0.04)
+        ctx.strokeEllipse(in: CGRect(x: 0.08, y: 0.08, width: 0.84, height: 0.84))
+        if let g = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(),
+                              colors: [CGColor(red: 0.04, green: 0.06, blue: 0.1, alpha: 1),
+                                       CGColor(red: 0, green: 0, blue: 0, alpha: 1)] as CFArray, locations: [0, 1]) {
+            ctx.saveGState()
+            ctx.addEllipse(in: CGRect(x: 0.5 - 0.21, y: 0.5 - 0.19, width: 0.42, height: 0.38))
+            ctx.clip()
+            ctx.drawRadialGradient(g, startCenter: c, startRadius: 0, endCenter: c, endRadius: 0.21, options: [])
+            ctx.restoreGState()
+        }
+        return ctx.makeImage()
+    }
+
+    /// Fine ridges along a paired fin's rays, as a normal map.
+    private static func pairedFinRelief() -> CGImage? {
+        normalMap(width: 256, height: 128, strength: 6) { ctx in
+            ctx.scaleBy(x: 256, y: 128)
+            ctx.setStrokeColor(CGColor(gray: 0.75, alpha: 1))
+            ctx.setLineWidth(0.02)
+            for k in 0...11 {
+                let v = 0.1 + 0.8 * CGFloat(k) / 11
+                ctx.move(to: CGPoint(x: 0, y: 0.5 + (v - 0.5) * 0.5))
+                ctx.addQuadCurve(to: CGPoint(x: 1, y: v), control: CGPoint(x: 0.5, y: 0.5 + (v - 0.5) * 0.85))
+            }
+            ctx.strokePath()
+        }
+    }
+
+    /// Paints a height map (grey, 0.5 = flat; `draw` gets a context in model
+    /// units for the square ones) and turns it into a normal map: x along the
+    /// image's width, y up it, z out of the surface.
+    private static func normalMap(size: Int, strength: Float, draw: (CGContext) -> Void) -> CGImage? {
+        normalMap(width: size, height: size, strength: strength) { ctx in
+            ctx.translateBy(x: CGFloat(size) / 2, y: CGFloat(size) / 2)
+            ctx.scaleBy(x: CGFloat(size), y: CGFloat(size))
+            draw(ctx)
+        }
+    }
+
+    private static func normalMap(width: Int, height: Int, strength: Float, draw: (CGContext) -> Void) -> CGImage? {
+        guard let gray = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width,
+                                   space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue),
+              let out = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4,
+                                  space: CGColorSpaceCreateDeviceRGB(),
+                                  bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else { return nil }
+        gray.setFillColor(CGColor(gray: 0.5, alpha: 1))
+        gray.fill(CGRect(x: 0, y: 0, width: width, height: height))
+        gray.saveGState()
+        draw(gray)
+        gray.restoreGState()
+        guard let h = gray.data?.assumingMemoryBound(to: UInt8.self),
+              let n = out.data?.assumingMemoryBound(to: UInt8.self) else { return nil }
+        // Memory rows run top to bottom, so "up" is toward the previous row.
+        func at(_ x: Int, _ y: Int) -> Float {
+            Float(h[min(height - 1, max(0, y)) * width + min(width - 1, max(0, x))]) / 255
+        }
+        for y in 0..<height {
+            for x in 0..<width {
+                let dx = (at(x + 1, y) - at(x - 1, y)) * 0.5
+                let dy = (at(x, y - 1) - at(x, y + 1)) * 0.5
+                let v = simd_normalize(SIMD3(-dx * strength, -dy * strength, 1))
+                let i = (y * width + x) * 4
+                n[i] = UInt8((v.x * 0.5 + 0.5) * 255)
+                n[i + 1] = UInt8((v.y * 0.5 + 0.5) * 255)
+                n[i + 2] = UInt8((v.z * 0.5 + 0.5) * 255)
+                n[i + 3] = 255
+            }
+        }
+        return out.makeImage()
     }
 
     private static func rgb(_ r: CGFloat, _ g: CGFloat, _ b: CGFloat) -> CGColor {
@@ -430,6 +591,132 @@ enum WaterTankBuiltInFish {
             let s = (1 - c * c).squareRoot()
             let z = w * s * pow(s, 0.35) * (1 + 0.15 * c)
             return SIMD3(x(t), center(t) + h * c, side * z)
+        }
+
+        /// The scales, tail first, so drawing them in order overlaps them as
+        /// on a fish: each covers the front of the one behind it, leaving
+        /// its rounded back edge showing. Rows follow the body's outline, so
+        /// the scales shrink toward the tail, back and belly; `strength`
+        /// fades them out over the head, which has none.
+        func scales() -> [(center: CGPoint, radius: CGFloat, strength: CGFloat)] {
+            let rows = max(6, Int((2 * shape.height / (shape.scale * 0.62)).rounded()))
+            let length = 0.5 - tailStart
+            var result: [(CGPoint, CGFloat, CGFloat)] = []
+            var columns: [[(CGPoint, CGFloat, CGFloat)]] = []
+            for row in 0..<rows {
+                let s = (Float(row) + 0.5) / Float(rows)
+                var column: [(CGPoint, CGFloat, CGFloat)] = []
+                var random = Random(state: UInt64(row * 7919 + 17))
+                var t: Float = row % 2 == 0 ? 0.005 : 0.005 + shape.scale * 0.5 / length
+                while t < 0.82 {
+                    let jitter = Float(random.next() - 0.5) * 0.25
+                    let local = 0.5 + 0.5 * halfHeight(t) / shape.height
+                    let step = shape.scale * local
+                    let across = 2 * halfHeight(t) / Float(rows)
+                    let radius = CGFloat(0.7 * max(step, across))
+                    let strength = CGFloat(max(0, min(1, (0.8 - t) / 0.08)))
+                    let sJitter = Float(random.next() - 0.5) * 0.15 / Float(rows)
+                    column.append((point(t + jitter * step / length, s + sJitter), radius, strength))
+                    t += step / length
+                }
+                columns.append(column)
+            }
+            // Tail to head across all the rows at once.
+            for column in columns { result += column }
+            return result.sorted { $0.0.x < $1.0.x }
+        }
+
+        /// Where the eye sits: along the body, its height (−1 belly … 1 back), and its radius.
+        var eyePlacement: (t: Float, y: Float, radius: Float) {
+            (0.89, 0.22, max(0.017, shape.height * 0.14))
+        }
+
+        /// The body's height map, for its normal map: overlapping scales,
+        /// the gill cover's edge, the lateral line's pores and the fins' rays.
+        func relief(_ ctx: CGContext) {
+            ctx.saveGState()
+            ctx.addPath(outline)
+            ctx.clip()
+            for scale in scales() where scale.strength > 0 {
+                // Like shingles: each scale rises gently toward its exposed
+                // back edge, which then steps down onto the next one.
+                let c = scale.center, r = scale.radius
+                let k = scale.strength
+                let colors = [CGColor(gray: 0.5 - 0.06 * k, alpha: 1), CGColor(gray: 0.5 + 0.08 * k, alpha: 1)] as CFArray
+                if let g = CGGradient(colorsSpace: CGColorSpaceCreateDeviceGray(), colors: colors, locations: [0, 1]) {
+                    ctx.saveGState()
+                    ctx.addEllipse(in: CGRect(x: c.x - r, y: c.y - r * 0.9, width: 2 * r, height: 1.8 * r))
+                    ctx.clip()
+                    ctx.drawLinearGradient(g, start: CGPoint(x: c.x + r, y: c.y), end: CGPoint(x: c.x - r * 0.9, y: c.y),
+                                           options: [.drawsAfterEndLocation])
+                    ctx.restoreGState()
+                }
+            }
+            // The head is smooth.
+            let smooth = [CGColor(gray: 0.5, alpha: 0), CGColor(gray: 0.5, alpha: 1)] as CFArray
+            if let g = CGGradient(colorsSpace: CGColorSpaceCreateDeviceGray(), colors: smooth, locations: [0, 1]) {
+                ctx.drawLinearGradient(g, start: CGPoint(x: CGFloat(x(0.74)), y: 0), end: CGPoint(x: CGFloat(x(0.8)), y: 0),
+                                       options: [.drawsAfterEndLocation])
+            }
+            // The gill cover: a raised edge with a groove behind it.
+            let gill = CGMutablePath()
+            gill.move(to: point(0.8, 1.02))
+            gill.addCurve(to: point(0.77, -0.02), control1: point(0.74, 0.72), control2: point(0.72, 0.3))
+            ctx.setLineCap(.round)
+            ctx.setStrokeColor(CGColor(gray: 0.3, alpha: 1))
+            ctx.setLineWidth(0.006)
+            ctx.addPath(gill)
+            ctx.strokePath()
+            ctx.translateBy(x: 0.005, y: 0)
+            ctx.setStrokeColor(CGColor(gray: 0.68, alpha: 1))
+            ctx.setLineWidth(0.004)
+            ctx.addPath(gill)
+            ctx.strokePath()
+            ctx.translateBy(x: -0.005, y: 0)
+            // The lateral line's pores.
+            ctx.setFillColor(CGColor(gray: 0.3, alpha: 1))
+            for k in 0..<40 {
+                let t = 0.05 + 0.68 * Float(k) / 40
+                let p = point(t, 0.68 + 0.08 * t)
+                ctx.fillEllipse(in: CGRect(x: p.x - 0.0028, y: p.y - 0.002, width: 0.0056, height: 0.004))
+            }
+            ctx.restoreGState()
+
+            // Fin rays stand out from the membrane between them.
+            ctx.saveGState()
+            ctx.addRect(CGRect(x: -0.5, y: -0.5, width: 1, height: 1))
+            ctx.addPath(outline)
+            ctx.clip(using: .evenOdd)
+            strokeRays(ctx, color: CGColor(gray: 0.72, alpha: 1), width: 0.004)
+            ctx.restoreGState()
+        }
+
+        /// The median fins' rays: the dorsal and anal fins' fanning out from
+        /// inside the body, the tail's from where it joins.
+        func strokeRays(_ ctx: CGContext, color: CGColor, width: CGFloat) {
+            ctx.setLineWidth(width)
+            ctx.setLineCap(.round)
+            ctx.setStrokeColor(color)
+            ctx.saveGState()
+            ctx.clip(to: CGRect(x: CGFloat(tailStart + 0.02), y: -0.5, width: 1, height: 1))
+            let hub = point(0.45, 0.5)
+            for k in 0..<90 {
+                let a = CGFloat(k) / 90 * 2 * .pi
+                ctx.move(to: hub)
+                ctx.addLine(to: CGPoint(x: hub.x + 0.7 * cos(a), y: hub.y + 0.7 * sin(a)))
+            }
+            ctx.strokePath()
+            ctx.restoreGState()
+            ctx.saveGState()
+            ctx.clip(to: CGRect(x: -0.5, y: -0.5, width: CGFloat(0.5 + tailStart + 0.04), height: 1))
+            let root = CGPoint(x: CGFloat(tailStart + 0.06), y: CGFloat(center(0)))
+            for k in 0...26 {
+                let a = CGFloat.pi + (CGFloat(k) / 26 - 0.5) * 1.6
+                ctx.move(to: root)
+                ctx.addLine(to: CGPoint(x: root.x + 0.4 * cos(a), y: root.y + 0.4 * sin(a)))
+            }
+            ctx.strokePath()
+            ctx.restoreGState()
         }
 
         /// A point on the body: `t` along it, `s` from its bottom edge (0) to its top (1).
@@ -494,32 +781,7 @@ enum WaterTankBuiltInFish {
             ctx.addPath(outline)
             ctx.clip(using: .evenOdd)
 
-            ctx.setLineWidth(0.0028)
-            ctx.setLineCap(.round)
-            // Dorsal and anal rays fan out from inside the body…
-            ctx.saveGState()
-            ctx.clip(to: CGRect(x: CGFloat(tailStart + 0.02), y: -0.5, width: 1, height: 1))
-            let hub = point(0.45, 0.5)
-            ctx.setStrokeColor(CGColor(gray: 0, alpha: 0.2))
-            for k in 0..<90 {
-                let a = CGFloat(k) / 90 * 2 * .pi
-                ctx.move(to: hub)
-                ctx.addLine(to: CGPoint(x: hub.x + 0.7 * cos(a), y: hub.y + 0.7 * sin(a)))
-            }
-            ctx.strokePath()
-            ctx.restoreGState()
-            // …and the tail's from where it joins the body.
-            ctx.saveGState()
-            ctx.clip(to: CGRect(x: -0.5, y: -0.5, width: CGFloat(0.5 + tailStart + 0.04), height: 1))
-            let root = CGPoint(x: CGFloat(tailStart + 0.06), y: CGFloat(center(0)))
-            ctx.setStrokeColor(CGColor(gray: 0, alpha: 0.22))
-            for k in 0...26 {
-                let a = CGFloat.pi + (CGFloat(k) / 26 - 0.5) * 1.6
-                ctx.move(to: root)
-                ctx.addLine(to: CGPoint(x: root.x + 0.4 * cos(a), y: root.y + 0.4 * sin(a)))
-            }
-            ctx.strokePath()
-            ctx.restoreGState()
+            strokeRays(ctx, color: CGColor(gray: 0, alpha: 0.2), width: 0.0028)
 
             // Clearer toward the edges: take away some alpha farther out.
             ctx.setBlendMode(.destinationOut)
@@ -547,28 +809,16 @@ enum WaterTankBuiltInFish {
                 }
             }
 
-            // Scales: staggered rows of arcs, open toward the tail, each with
-            // a darker rim and a lighter centre. They fade out on the head.
-            let size = CGFloat(shape.scale)
-            let head = CGFloat(x(0.8))
-            var row = 0
-            var y = CGFloat(-shape.height - 0.02)
-            while y < CGFloat(shape.height + 0.02) {
-                var x = CGFloat(tailStart) + (row % 2 == 0 ? 0 : size / 2)
-                while x < head {
-                    let fadeIn = min(1, max(0, (head - x) / 0.08))
-                    let r = size * 0.62
-                    ctx.setStrokeColor(CGColor(gray: 0, alpha: 0.13 * fadeIn))
-                    ctx.setLineWidth(size * 0.12)
-                    ctx.addArc(center: CGPoint(x: x, y: y), radius: r, startAngle: -.pi / 2 * 0.95,
-                               endAngle: .pi / 2 * 0.95, clockwise: false)
-                    ctx.strokePath()
-                    ctx.setFillColor(CGColor(gray: 1, alpha: 0.05 * fadeIn))
-                    ctx.fillEllipse(in: CGRect(x: x - r * 0.55, y: y - r * 0.35, width: r * 0.7, height: r * 0.7))
-                    x += size
-                }
-                y += size * 0.62
-                row += 1
+            // Scales: each one's exposed back edge a little darker, its
+            // middle a touch lighter (the relief map does the rest).
+            for scale in scales() {
+                let c = scale.center, r = scale.radius
+                ctx.setStrokeColor(CGColor(gray: 0, alpha: 0.1 * scale.strength))
+                ctx.setLineWidth(r * 0.16)
+                ctx.addArc(center: c, radius: r * 0.92, startAngle: .pi * 0.6, endAngle: .pi * 1.4, clockwise: false)
+                ctx.strokePath()
+                ctx.setFillColor(CGColor(gray: 1, alpha: 0.035 * scale.strength))
+                ctx.fillEllipse(in: CGRect(x: c.x - r * 0.6, y: c.y - r * 0.35, width: r * 0.8, height: r * 0.7))
             }
 
             // The lateral line: a row of faint pale dots along the upper flank.
@@ -677,9 +927,9 @@ enum WaterTankBuiltInFish {
 
         /// The eye: a dark rim, a ringed iris, a big pupil and a wet highlight.
         func eye(_ ctx: CGContext, color: CGColor = CGColor(red: 0.85, green: 0.65, blue: 0.2, alpha: 1)) {
-            let t: Float = 0.89
-            let c = CGPoint(x: CGFloat(x(t)), y: CGFloat(center(t) + halfHeight(t) * 0.22))
-            let r = CGFloat(max(0.017, shape.height * 0.14))
+            let place = eyePlacement
+            let c = CGPoint(x: CGFloat(x(place.t)), y: CGFloat(center(place.t) + halfHeight(place.t) * place.y))
+            let r = CGFloat(place.radius)
             func disc(_ radius: CGFloat, _ color: CGColor, dx: CGFloat = 0, dy: CGFloat = 0) {
                 ctx.setFillColor(color)
                 ctx.fillEllipse(in: CGRect(x: c.x + dx - radius, y: c.y + dy - radius, width: 2 * radius, height: 2 * radius))

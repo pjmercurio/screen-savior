@@ -24,7 +24,7 @@ enum WaterTankFishExport {
             try glb(fish).write(to: folder.appendingPathComponent("\(slug).glb"))
             let usd = folder.appendingPathComponent(slug)
             try FileManager.default.createDirectory(at: usd, withIntermediateDirectories: true)
-            for (name, image) in skins(fish) {
+            for (name, image) in images(fish) {
                 try png(image).write(to: usd.appendingPathComponent(name))
             }
             try usda(fish, slug: slug).write(to: usd.appendingPathComponent("\(slug).usda"), atomically: true, encoding: .utf8)
@@ -36,7 +36,7 @@ enum WaterTankFishExport {
     /// to match the triangles' winding, so give the fins normals that do.
     private static func windingNormals(_ fish: WaterTankBuiltInFish.Built) -> WaterTankBuiltInFish.Built {
         var vertices = fish.vertices
-        WaterTankBuiltInFish.smoothNormals(&vertices, indices: fish.parts.filter { $0.name != "Body" }.flatMap(\.indices))
+        WaterTankBuiltInFish.smoothNormals(&vertices, indices: fish.parts.filter { $0.name == "Fins" || $0.name == "PairedFins" }.flatMap(\.indices))
         return WaterTankBuiltInFish.Built(name: fish.name, motion: fish.motion, vertices: vertices, parts: fish.parts)
     }
 
@@ -44,17 +44,28 @@ enum WaterTankFishExport {
         name.lowercased().map { $0.isLetter || $0.isNumber ? String($0) : "-" }.joined()
     }
 
-    /// Each distinct skin image, with a file name; parts sharing a skin share the file.
-    private static func skins(_ fish: WaterTankBuiltInFish.Built) -> [(String, CGImage)] {
+    /// Every distinct image the parts use (skins and relief maps), each
+    /// with a file name from the first part using it; parts sharing an
+    /// image share the file.
+    private static func images(_ fish: WaterTankBuiltInFish.Built) -> [(String, CGImage)] {
         var result: [(String, CGImage)] = []
-        for part in fish.parts where !result.contains(where: { $0.1 === part.skin }) {
-            result.append((result.isEmpty ? "skin.png" : "fins.png", part.skin))
+        for part in fish.parts {
+            for (image, kind) in [(part.skin, "skin"), (part.normalMap, "relief")] as [(CGImage?, String)] {
+                guard let image, !result.contains(where: { $0.1 === image }) else { continue }
+                result.append(("\(part.name.lowercased())-\(kind).png", image))
+            }
         }
         return result
     }
 
-    private static func skinName(of part: WaterTankBuiltInFish.Built.Part, in fish: WaterTankBuiltInFish.Built) -> String {
-        skins(fish).first(where: { $0.1 === part.skin })?.0 ?? "skin.png"
+    private static func fileName(of image: CGImage?, in fish: WaterTankBuiltInFish.Built) -> String? {
+        guard let image else { return nil }
+        return images(fish).first(where: { $0.1 === image })?.0
+    }
+
+    /// Roughness for viewers that use it, from the part's gloss.
+    private static func roughness(_ part: WaterTankBuiltInFish.Built.Part) -> Double {
+        part.gloss >= 2 ? 0.05 : part.gloss >= 1 ? 0.35 : 0.6
     }
 
     private static func png(_ image: CGImage) throws -> Data {
@@ -102,8 +113,8 @@ enum WaterTankFishExport {
         var images: [[String: Any]] = []
         var materials: [[String: Any]] = []
         var primitives: [[String: Any]] = []
-        let skins = skins(fish)
-        for (_, image) in skins {
+        let files = self.images(fish)
+        for (_, image) in files {
             images.append(["bufferView": append(try png(image)), "mimeType": "image/png"])
         }
         for part in fish.parts {
@@ -123,16 +134,20 @@ enum WaterTankFishExport {
             let indices = renumbered.map(UInt32.init).withUnsafeBufferPointer { Data(buffer: $0) }
             accessors.append(["bufferView": append(indices, target: 34963), "componentType": 5125,
                               "count": renumbered.count, "type": "SCALAR"])
-            let texture = skins.firstIndex(where: { $0.1 === part.skin }) ?? 0
-            let isBody = part.name == "Body"
-            materials.append([
+            let texture = files.firstIndex(where: { $0.1 === part.skin }) ?? 0
+            let opaque = part.name == "Body" || part.name == "Eyes"
+            var material: [String: Any] = [
                 "name": part.name,
                 "pbrMetallicRoughness": ["baseColorTexture": ["index": texture], "metallicFactor": 0,
-                                         "roughnessFactor": isBody ? 0.35 : 0.6],
-                "alphaMode": isBody ? "MASK" : "BLEND",
+                                         "roughnessFactor": roughness(part)],
+                "alphaMode": opaque ? "MASK" : "BLEND",
                 "alphaCutoff": 0.5,
                 "doubleSided": true
-            ])
+            ]
+            if let relief = part.normalMap, let index = files.firstIndex(where: { $0.1 === relief }) {
+                material["normalTexture"] = ["index": index]
+            }
+            materials.append(material)
             primitives.append(["attributes": ["POSITION": first, "NORMAL": first + 1, "TEXCOORD_0": first + 2],
                                "indices": accessors.count - 1, "material": materials.count - 1,
                                "extras": ["flaps": part.flaps, "part": part.name]])
@@ -148,7 +163,7 @@ enum WaterTankFishExport {
                        "extras": ["length": m.length, "cruise": m.cruise, "beat": m.beat, "sway": m.sway]]],
             "meshes": [["name": fish.name, "primitives": primitives]],
             "materials": materials,
-            "textures": skins.indices.map { ["source": $0, "sampler": 0] },
+            "textures": files.indices.map { ["source": $0, "sampler": 0] },
             "samplers": [["magFilter": 9729, "minFilter": 9987, "wrapS": 33071, "wrapT": 33071]],
             "images": images,
             "accessors": accessors,
@@ -191,7 +206,7 @@ enum WaterTankFishExport {
         """
         for part in fish.parts {
             let (used, indices) = vertices(of: part, in: fish)
-            let material = part.flaps ? "Fins" : "Skin"
+            let material = part.name
             out += """
                 def Mesh "\(part.name)" (
                     prepend apiSchemas = ["MaterialBindingAPI"]
@@ -215,8 +230,25 @@ enum WaterTankFishExport {
             """
         }
         out += "    def Scope \"Materials\"\n    {\n"
-        for (name, file, roughness) in [("Skin", "skin.png", 0.35), ("Fins", "fins.png", 0.6)] {
+        for part in fish.parts {
+            let name = part.name, roughness = roughness(part)
+            let file = fileName(of: part.skin, in: fish) ?? "body-skin.png"
             let path = "/Fish/Materials/\(name)"
+            let normal = fileName(of: part.normalMap, in: fish).map { relief in """
+
+                            normal3f inputs:normal.connect = <\(path)/Relief.outputs:rgb>
+                        }
+
+                        def Shader "Relief"
+                        {
+                            uniform token info:id = "UsdUVTexture"
+                            asset inputs:file = @\(relief)@
+                            float2 inputs:st.connect = <\(path)/Reader.outputs:result>
+                            token inputs:sourceColorSpace = "raw"
+                            float4 inputs:scale = (2, 2, 2, 1)
+                            float4 inputs:bias = (-1, -1, -1, 0)
+                            float3 outputs:rgb
+            """ } ?? ""
             out += """
                     def Material "\(name)"
                     {
@@ -229,7 +261,7 @@ enum WaterTankFishExport {
                             float inputs:opacity.connect = <\(path)/Texture.outputs:a>
                             float inputs:roughness = \(roughness)
                             float inputs:metallic = 0
-                            token outputs:surface
+                            token outputs:surface\(normal)
                         }
 
                         def Shader "Texture"

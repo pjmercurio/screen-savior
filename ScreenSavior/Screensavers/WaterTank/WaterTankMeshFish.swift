@@ -15,7 +15,8 @@ struct WaterTankFishObject {
     var model: simd_float4x4
     var swim: SIMD4<Float>
     var color: SIMD4<Float>
-    /// x: how far the paired fins are flapped out (model units at their tips).
+    /// x: how far the paired fins are flapped out (model units at their tips),
+    /// y: gloss, z: how much the median fins' edges ripple. Set per part.
     var fins: SIMD4<Float> = .zero
 }
 
@@ -49,15 +50,26 @@ final class WaterTankMeshModel {
         let count: Int
         let texture: MTLTexture?
         let color: SIMD4<Float>
-        /// 1 for paired fins (pectoral, pelvic) that flap; their u runs root to tip.
-        let flaps: Float
+        let finish: Finish
+    }
+
+    /// How a part is drawn beyond its skin.
+    struct Finish {
+        /// Paired fins (pectoral, pelvic) flap; their u runs root to tip.
+        var flaps = false
+        /// Median fins (dorsal, anal, tail) ripple along their edges.
+        var ripples = false
+        /// Shininess: 1 for skin.
+        var gloss: Float = 1
+        /// Surface relief, x and y along the model's x and y (as the skin is projected).
+        var normalMap: MTLTexture? = nil
     }
 
     let vertexBuffer: MTLBuffer
     let parts: [Part]
 
     init?(device: MTLDevice, vertices: [WaterTankMeshVertex],
-          parts: [(indices: [UInt32], texture: MTLTexture?, color: SIMD4<Float>)], flapping: Set<Int> = []) {
+          parts: [(indices: [UInt32], texture: MTLTexture?, color: SIMD4<Float>)], finishes: [Int: Finish] = [:]) {
         guard !vertices.isEmpty,
               let vertexBuffer = device.makeBuffer(bytes: vertices,
                                                    length: vertices.count * MemoryLayout<WaterTankMeshVertex>.stride) else {
@@ -70,7 +82,7 @@ final class WaterTankMeshModel {
                 return nil
             }
             return Part(indexBuffer: buffer, count: part.indices.count, texture: part.texture, color: part.color,
-                        flaps: flapping.contains(index) ? 1 : 0)
+                        finish: finishes[index] ?? Finish())
         }
         if self.parts.isEmpty { return nil }
     }
@@ -95,6 +107,8 @@ final class WaterTankMeshFishRenderer {
     let pipeline: MTLRenderPipelineState
     let sampler: MTLSamplerState
     let whiteTexture: MTLTexture?
+    /// A normal map with no relief, for parts without one.
+    let flatTexture: MTLTexture?
 
     private static var cache: [ObjectIdentifier: WaterTankMeshFishRenderer] = [:]
 
@@ -146,6 +160,9 @@ final class WaterTankMeshFishRenderer {
         whiteTexture = device.makeTexture(descriptor: white)
         var pixel: UInt32 = 0xffff_ffff
         whiteTexture?.replace(region: MTLRegionMake2D(0, 0, 1, 1), mipmapLevel: 0, withBytes: &pixel, bytesPerRow: 4)
+        flatTexture = device.makeTexture(descriptor: white)
+        var flat: UInt32 = 0xffff_8080   // (0.5, 0.5, 1): straight out
+        flatTexture?.replace(region: MTLRegionMake2D(0, 0, 1, 1), mipmapLevel: 0, withBytes: &flat, bytesPerRow: 4)
     }
 
     /// A texture from an image, with mipmaps, or nil.
@@ -170,7 +187,8 @@ final class WaterTankMeshFishRenderer {
         let flap = object.fins.x
         for part in model.parts {
             object.color = base * part.color
-            object.fins.x = flap * part.flaps
+            object.fins = SIMD4(part.finish.flaps ? flap : 0, part.finish.gloss, part.finish.ripples ? 1 : 0, 0)
+            encoder.setFragmentTexture(part.finish.normalMap ?? flatTexture, index: 1)
             encoder.setVertexBytes(&object, length: MemoryLayout<WaterTankFishObject>.stride, index: 2)
             encoder.setFragmentBytes(&object, length: MemoryLayout<WaterTankFishObject>.stride, index: 2)
             encoder.setFragmentTexture(part.texture ?? whiteTexture, index: 0)
@@ -276,7 +294,7 @@ final class WaterTankMeshFish: WaterTankFish {
     func draw(_ context: WaterTankFishDrawContext) {
         let frame = WaterTankFishFrame(viewProjection: context.viewProjection,
                                        lightDirection: SIMD4(simd_normalize(SIMD3<Float>(0.15, 1, -0.35)), 0),
-                                       eye: SIMD4(context.eye, 1))
+                                       eye: SIMD4(context.eye, context.time))
         let object = WaterTankFishObject(model: modelMatrix(),
                                          swim: SIMD4(sway, phase, 0.85, curl),
                                          color: SIMD4(1, 1, 1, 1),
