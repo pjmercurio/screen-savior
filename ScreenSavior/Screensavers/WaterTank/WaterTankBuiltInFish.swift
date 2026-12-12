@@ -1,5 +1,6 @@
 import Foundation
 import CoreGraphics
+import ImageIO
 import Metal
 import simd
 
@@ -31,10 +32,28 @@ enum WaterTankBuiltInFish {
         var snout: Float = 0.7
         /// Scale size, in model units.
         var scale: Float = 0.016
+        /// Where the body ends and the tail fin begins, and where the nose is.
+        var tailStart: Float = -0.28
+        var nose: Float = 0.5
+        /// The body's side-view outline traced from a photo, if there is one:
+        /// (x, top, bottom) in model units, tail to nose. Replaces the
+        /// outline from `height`, `deepest` and so on.
+        var traced: [SIMD3<Float>]? = nil
+        /// The eye's place, if not the usual: along the body (0 tail … 1 nose),
+        /// its height (−1 belly … 1 back) and its radius.
+        var eye: SIMD3<Float>? = nil
+        /// Pelvic fins as separate flapping fins (off when the skin already shows them).
+        var pelvic = true
+        /// The median fins as one flat sheet behind the body, cut to shape by
+        /// the skin's transparency (for a skin cut out of a photo), instead of
+        /// separate dorsal, anal and tail fins.
+        var finsFromSkin = false
+        /// Painted details (mottling, gill line, lateral line, shading, mouth,
+        /// fin rays), left off a photo skin, which has its own.
+        var paintedDetails = true
+        /// How much the median fins' edges ripple.
+        var ripple: Float = 1
     }
-
-    /// Where the body ends and the tail fin begins.
-    static let tailStart: Float = -0.28
 
     private struct Kind {
         let name: String
@@ -166,7 +185,33 @@ enum WaterTankBuiltInFish {
                      ctx.move(to: body.point(1.0, 0.62)); ctx.addLine(to: body.point(0.82, 0.72)); ctx.strokePath()
                  }
                  body.eye(ctx)
-             })
+             }),
+        // Melvin, a real betta: traced from a video of him, and wearing his
+        // own photo (cut out of a side-on frame, fins and all) as his skin.
+        Kind(name: "Melvin",
+             shape: Shape(height: 0.085, peduncle: 0.035, deepest: 0.6, thickness: 0.55, scale: 0.011,
+                          tailStart: -0.07, nose: 0.474,
+                          traced: [SIMD3(-0.07, 0.135, 0.06), SIMD3(-0.05, 0.139, 0.04), SIMD3(0, 0.148, 0.022),
+                                   SIMD3(0.05, 0.153, 0.012), SIMD3(0.1, 0.16, 0.005), SIMD3(0.15, 0.166, 0),
+                                   SIMD3(0.2, 0.165, -0.008), SIMD3(0.25, 0.158, -0.012), SIMD3(0.3, 0.15, 0),
+                                   SIMD3(0.35, 0.141, 0.005), SIMD3(0.4, 0.126, 0.02), SIMD3(0.45, 0.107, 0.051),
+                                   SIMD3(0.474, 0.082, 0.072)],
+                          eye: SIMD3(0.88, 0.02, 0.022), pelvic: false, finsFromSkin: true,
+                          paintedDetails: false, ripple: 2.2),
+             motion: .init(length: 1.25, cruise: 0.5, turnRate: 1.0, beat: 1.6, sway: 0.05),
+             pairedFins: rgb(0.86, 0.74, 0.78).copy(alpha: 0.22)!,
+             paint: { ctx, body in
+                 let square = CGRect(x: -0.5, y: -0.5, width: 1, height: 1)
+                 guard let skin = photo("watertank_melvin") else {
+                     body.fill(ctx, finColor: rgb(0.85, 0.6, 0.3), finEdge: nil) { ctx in
+                         ctx.setFillColor(rgb(0.85, 0.75, 0.8)); ctx.fill(square)
+                     }
+                     return
+                 }
+                 ctx.draw(skin, in: square)
+                 body.fill(ctx, finColor: nil, finEdge: nil) { ctx in ctx.draw(skin, in: square) }
+             },
+             eyeColor: rgb(0.32, 0.26, 0.18))
     ]
 
     // MARK: Building
@@ -183,7 +228,7 @@ enum WaterTankBuiltInFish {
             var normalMap: CGImage? = nil
             /// Paired fins flap; median fins ripple along their edges.
             var flaps = false
-            var ripples = false
+            var ripples: Float = 0
             /// How shiny: 1 for skin, more for the eyes' corneas, less for fins.
             var gloss: Float = 1
         }
@@ -249,7 +294,25 @@ enum WaterTankBuiltInFish {
                 fins += [a, a + 1, a + 2, a + 2, a + 1, a + 3]
             }
         }
-        for (fin, up) in [(kind.shape.dorsal, Float(1)), (kind.shape.anal, Float(-1))] {
+        if kind.shape.finsFromSkin {
+            // One sheet over the whole square: the skin's transparency cuts it to the fins' shape.
+            let n = 64
+            let start = UInt32(vertices.count)
+            for r in 0...n {
+                for c in 0...n {
+                    let p = SIMD3<Float>(Float(c) / Float(n) - 0.5, 0.5 - Float(r) / Float(n), 0)
+                    vertices.append(vertex(p, normal: SIMD3(0, 0, 1)))
+                }
+            }
+            for r in 0..<UInt32(n) {
+                for c in 0..<UInt32(n) {
+                    let a = start + r * UInt32(n + 1) + c
+                    let b = a + UInt32(n + 1)
+                    fins += [a, b, a + 1, a + 1, b, b + 1]
+                }
+            }
+        }
+        for (fin, up) in kind.shape.finsFromSkin ? [] : [(kind.shape.dorsal, Float(1)), (kind.shape.anal, Float(-1))] {
             let steps = 72
             strip((0...steps).map { k in
                 let s = Float(k) / Float(steps)
@@ -265,10 +328,10 @@ enum WaterTankBuiltInFish {
         }
         // The tail: a fan from where the body narrows to the trailing edge,
         // cupped slightly so it isn't perfectly flat.
-        let tailRows = 44, tailCols = 12
+        let tailRows = kind.shape.finsFromSkin ? -1 : 44, tailCols = 12
         let tailBase = UInt32(vertices.count)
-        let baseX = tailStart + 0.03
-        for r in 0...tailRows {
+        let baseX = profile.tailStart + 0.03
+        for r in 0...max(0, tailRows) where tailRows > 0 {
             let v = Float(r) / Float(tailRows) * 2 - 1
             let fork = kind.shape.fork
             var trailing: Float = fork >= 0 ? -0.5 + fork * (1 - abs(v)) : -0.5 - fork * v * v
@@ -282,7 +345,7 @@ enum WaterTankBuiltInFish {
                                        normal: SIMD3(0, 0, 1)))
             }
         }
-        for r in 0..<UInt32(tailRows) {
+        for r in 0..<UInt32(max(0, tailRows)) {
             for c in 0..<UInt32(tailCols) {
                 let a = tailBase + r * UInt32(tailCols + 1) + c
                 let b = a + UInt32(tailCols + 1)
@@ -325,8 +388,10 @@ enum WaterTankBuiltInFish {
         let h = kind.shape.height
         pairedFin(at: 0.7, height: 0.38, toward: SIMD3(-1, -0.25, 0.75), length: 0.06 + h * 0.35,
                   rootWidth: 0.012 + h * 0.06, tipWidth: 0.025 + h * 0.22)
+        if kind.shape.pelvic {
         pairedFin(at: 0.58, height: 0.06, toward: SIMD3(-1, -0.8, 0.3), length: 0.04 + h * 0.25,
                   rootWidth: 0.01 + h * 0.06, tipWidth: 0.02 + h * 0.15)
+        }
 
         // The eyes: a shallow glossy dome on each side, standing slightly
         // proud of the head, with the iris and pupil under the cornea.
@@ -369,7 +434,7 @@ enum WaterTankBuiltInFish {
         let finRelief = pairedFinRelief()
         return Built(name: kind.name, motion: kind.motion, vertices: vertices, parts: [
             .init(name: "Body", indices: body, skin: skin, normalMap: relief),
-            .init(name: "Fins", indices: fins, skin: skin, normalMap: relief, ripples: true, gloss: 0.5),
+            .init(name: "Fins", indices: fins, skin: skin, normalMap: relief, ripples: kind.shape.ripple, gloss: 0.5),
             .init(name: "PairedFins", indices: paired, skin: finSkin, normalMap: finRelief, flaps: true, gloss: 0.5),
             .init(name: "Eyes", indices: eyes, skin: eyeSkin, gloss: 3)
         ])
@@ -420,7 +485,8 @@ enum WaterTankBuiltInFish {
         outline.closeSubpath()
         ctx.addPath(outline)
         ctx.clip()
-        let colors = [color.copy(alpha: 0.7)!, color.copy(alpha: 0.4)!, color.copy(alpha: 0.18)!] as CFArray
+        let a = color.alpha
+        let colors = [color.copy(alpha: 0.7 * a)!, color.copy(alpha: 0.4 * a)!, color.copy(alpha: 0.18 * a)!] as CFArray
         if let g = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: colors, locations: [0, 0.55, 1]) {
             ctx.drawLinearGradient(g, start: .zero, end: CGPoint(x: 1, y: 0), options: [])
         }
@@ -544,6 +610,14 @@ enum WaterTankBuiltInFish {
         return out.makeImage()
     }
 
+    /// A skin image from the app's resources, drawn to fill the model's
+    /// square (as the skin is projected: nose at the right edge).
+    private static func photo(_ name: String) -> CGImage? {
+        guard let url = Bundle.main.url(forResource: name, withExtension: "png"),
+              let source = CGImageSourceCreateWithURL(url as CFURL, nil) else { return nil }
+        return CGImageSourceCreateImageAtIndex(source, 0, nil)
+    }
+
     private static func rgb(_ r: CGFloat, _ g: CGFloat, _ b: CGFloat) -> CGColor {
         CGColor(red: r, green: g, blue: b, alpha: 1)
     }
@@ -564,9 +638,30 @@ enum WaterTankBuiltInFish {
     struct Profile {
         let shape: Shape
 
-        func x(_ t: Float) -> Float { tailStart + (0.5 - tailStart) * t }
+        var tailStart: Float { shape.tailStart }
+
+        func x(_ t: Float) -> Float { tailStart + (shape.nose - tailStart) * t }
+
+        /// The traced outline's top and bottom at `t`, if there is one.
+        private func traced(_ t: Float) -> (top: Float, bottom: Float)? {
+            guard let points = shape.traced, let first = points.first, let last = points.last else { return nil }
+            let px = x(t)
+            if px <= first.x { return (first.y, first.z) }
+            if px >= last.x { return (last.y, last.z) }
+            let i = points.firstIndex { $0.x >= px } ?? points.count - 1
+            let a = points[i - 1], b = points[i]
+            // Smoothstep between the traced points, so the outline has no corners.
+            var f = (px - a.x) / max(1e-5, b.x - a.x)
+            f = f * f * (3 - 2 * f)
+            return (a.y + (b.y - a.y) * f, a.z + (b.z - a.z) * f)
+        }
 
         func halfHeight(_ t: Float) -> Float {
+            if let edge = traced(t) {
+                // Round the very tip of the snout off.
+                let tip = min(1, (1 - t) * 14).squareRoot()
+                return max(0.004, (edge.top - edge.bottom) / 2 * max(0.15, tip))
+            }
             let a = log(0.5) / log(max(0.05, min(0.95, shape.deepest)))
             let arc = max(0, sin(.pi * pow(t, a)))
             // In front of the deepest point the head rounds off rather than
@@ -577,7 +672,10 @@ enum WaterTankBuiltInFish {
         }
 
         /// The body's midline: the nose sits a little low, like most fish.
-        func center(_ t: Float) -> Float { -0.012 * t * t }
+        func center(_ t: Float) -> Float {
+            if let edge = traced(t) { return (edge.top + edge.bottom) / 2 }
+            return -0.012 * t * t
+        }
 
         func thickness(_ t: Float) -> Float { shape.thickness * (0.55 + 0.45 * sin(.pi * min(1, t * 1.15))) }
 
@@ -600,7 +698,7 @@ enum WaterTankBuiltInFish {
         /// fades them out over the head, which has none.
         func scales() -> [(center: CGPoint, radius: CGFloat, strength: CGFloat)] {
             let rows = max(6, Int((2 * shape.height / (shape.scale * 0.62)).rounded()))
-            let length = 0.5 - tailStart
+            let length = shape.nose - tailStart
             var result: [(CGPoint, CGFloat, CGFloat)] = []
             var columns: [[(CGPoint, CGFloat, CGFloat)]] = []
             for row in 0..<rows {
@@ -628,7 +726,8 @@ enum WaterTankBuiltInFish {
 
         /// Where the eye sits: along the body, its height (−1 belly … 1 back), and its radius.
         var eyePlacement: (t: Float, y: Float, radius: Float) {
-            (0.89, 0.22, max(0.017, shape.height * 0.14))
+            if let eye = shape.eye { return (eye.x, eye.y, eye.z) }
+            return (0.89, 0.22, max(0.017, shape.height * 0.14))
         }
 
         /// The body's height map, for its normal map: overlapping scales,
@@ -682,7 +781,9 @@ enum WaterTankBuiltInFish {
             }
             ctx.restoreGState()
 
-            // Fin rays stand out from the membrane between them.
+            // Fin rays stand out from the membrane between them (a photo
+            // skin's fins don't follow the painted rays, so not on one).
+            guard shape.paintedDetails else { return }
             ctx.saveGState()
             ctx.addRect(CGRect(x: -0.5, y: -0.5, width: 1, height: 1))
             ctx.addPath(outline)
@@ -781,11 +882,14 @@ enum WaterTankBuiltInFish {
             ctx.addPath(outline)
             ctx.clip(using: .evenOdd)
 
-            strokeRays(ctx, color: CGColor(gray: 0, alpha: 0.2), width: 0.0028)
+            if shape.paintedDetails {
+                strokeRays(ctx, color: CGColor(gray: 0, alpha: 0.2), width: 0.0028)
+            }
 
             // Clearer toward the edges: take away some alpha farther out.
             ctx.setBlendMode(.destinationOut)
-            let fade = [CGColor(gray: 0, alpha: 0.12), CGColor(gray: 0, alpha: 0.5)] as CFArray
+            let clearing: CGFloat = shape.paintedDetails ? 1 : 0.5
+            let fade = [CGColor(gray: 0, alpha: 0.12 * clearing), CGColor(gray: 0, alpha: 0.5 * clearing)] as CFArray
             if let g = CGGradient(colorsSpace: CGColorSpaceCreateDeviceGray(), colors: fade, locations: [0, 1]) {
                 ctx.drawRadialGradient(g, startCenter: point(0.5, 0.5), startRadius: CGFloat(shape.height),
                                        endCenter: point(0.5, 0.5), endRadius: 0.75,
@@ -799,7 +903,7 @@ enum WaterTankBuiltInFish {
             var random = Random(state: UInt64(bitPattern: Int64(shape.height * 1e6 + shape.thickness * 1e4)))
 
             // Soft mottling, so the colour isn't perfectly flat.
-            for _ in 0..<70 {
+            for _ in 0..<(shape.paintedDetails ? 70 : 0) {
                 let t = Float(random.next()), s = Float(random.next())
                 let c = point(t, s)
                 let r = CGFloat(shape.height) * (0.15 + 0.3 * random.next())
@@ -820,6 +924,9 @@ enum WaterTankBuiltInFish {
                 ctx.setFillColor(CGColor(gray: 1, alpha: 0.035 * scale.strength))
                 ctx.fillEllipse(in: CGRect(x: c.x - r * 0.6, y: c.y - r * 0.35, width: r * 0.8, height: r * 0.7))
             }
+
+            // A photo skin has its own markings and shading.
+            guard shape.paintedDetails else { return }
 
             // The lateral line: a row of faint pale dots along the upper flank.
             ctx.setFillColor(CGColor(gray: 1, alpha: 0.16))

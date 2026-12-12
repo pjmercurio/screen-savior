@@ -57,8 +57,8 @@ final class WaterTankMeshModel {
     struct Finish {
         /// Paired fins (pectoral, pelvic) flap; their u runs root to tip.
         var flaps = false
-        /// Median fins (dorsal, anal, tail) ripple along their edges.
-        var ripples = false
+        /// How much median fins (dorsal, anal, tail) ripple along their edges; 0 not at all.
+        var ripples: Float = 0
         /// Shininess: 1 for skin.
         var gloss: Float = 1
         /// Surface relief, x and y along the model's x and y (as the skin is projected).
@@ -187,7 +187,7 @@ final class WaterTankMeshFishRenderer {
         let flap = object.fins.x
         for part in model.parts {
             object.color = base * part.color
-            object.fins = SIMD4(part.finish.flaps ? flap : 0, part.finish.gloss, part.finish.ripples ? 1 : 0, 0)
+            object.fins = SIMD4(part.finish.flaps ? flap : 0, part.finish.gloss, part.finish.ripples, 0)
             encoder.setFragmentTexture(part.finish.normalMap ?? flatTexture, index: 1)
             encoder.setVertexBytes(&object, length: MemoryLayout<WaterTankFishObject>.stride, index: 2)
             encoder.setFragmentBytes(&object, length: MemoryLayout<WaterTankFishObject>.stride, index: 2)

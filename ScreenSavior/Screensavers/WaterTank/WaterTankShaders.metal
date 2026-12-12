@@ -235,7 +235,7 @@ struct WaterTankFishObject {
     float4 swim;             // tail sway (model units), wave phase, waves per body length, turn curl
     float4 color;            // multiplies the skin texture
     float4 fins;             // x: paired-fin flap (model units at the tip; only on parts that flap),
-                             // y: gloss, z: 1 where median fins ripple
+                             // y: gloss, z: how much median fins ripple (0: not at all)
 };
 
 struct WaterTankFishVertexIn {
@@ -277,7 +277,7 @@ vertex WaterTankFishVertexOut waterTankFishVertex(WaterTankFishVertexIn in [[sta
     // Median fins ripple along their outer edges, a wave running tailward.
     if (object.fins.z != 0.0) {
         float edge = saturate((abs(p.y) - 0.1) / 0.25) + saturate((-0.32 - p.x) / 0.15);
-        p.z += 0.012 * saturate(edge) * sin(object.swim.y * 0.8 + p.x * 24.0 + abs(p.y) * 15.0);
+        p.z += 0.012 * object.fins.z * saturate(edge) * sin(object.swim.y * 0.8 + p.x * 24.0 + abs(p.y) * 15.0);
     }
     float sway = waterTankSway(p.x, object.swim);
     float slope = (waterTankSway(p.x + 0.01, object.swim) - waterTankSway(p.x - 0.01, object.swim)) / 0.02;

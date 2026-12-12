@@ -44,6 +44,7 @@ FISH = [
     ("Striped Angel", "repeating-linear-gradient(90deg, #eceeea 0 5px, #1a1a1a 5px 8px)"),
     ("Neon", "linear-gradient(180deg, #7d8a72 0 38%, #22d3ff 38% 58%, #e0242a 58%)"),
     ("Two-Tone Gramma", "linear-gradient(90deg, #a03ee0 50%, #fbcb1c 50%)"),
+    ("Melvin", "linear-gradient(135deg, #e9c9d6 0 40%, #2b3566 40% 62%, #d9b26a 62%)"),
 ]
 
 
