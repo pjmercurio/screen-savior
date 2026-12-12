@@ -64,9 +64,6 @@ ask for **Screen Recording** permission, and the photo ones ask for access to **
 
 ## Screenshots
 
-(To add or refresh screenshots, run `python3 scripts/screenshots.py <screensaver>…`
-with a Debug build — see the script for details.)
-
 <!-- screenshots:start -->
 <table>
   <tr>
