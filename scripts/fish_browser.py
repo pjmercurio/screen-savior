@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Exports Water Tank's built-in fish and builds a web page to browse them.
 
-    python3 scripts/fish_browser.py            # export, build the page, open it
+    python3 scripts/fish_browser.py            # export, build, serve and open the page
     python3 scripts/fish_browser.py --no-open  # just build it
+
+The page is served from http://127.0.0.1 (Ctrl-C to stop), since browsers
+are fussy about pages opened straight from disk.
 
 Needs a Debug build of Screen Savior (build it in Xcode first): the app's
 `-exportFish <folder>` launch option writes each fish as a .glb (for the
@@ -18,7 +21,9 @@ The page loads three.js from a CDN, so it needs an internet connection.
 """
 
 import base64
+import functools
 import glob
+import http.server
 import json
 import os
 import shutil
@@ -89,7 +94,24 @@ def main():
     print("wrote", os.path.relpath(index, ROOT))
 
     if "--no-open" not in sys.argv:
-        subprocess.run(["open", index])
+        serve()
+
+
+def serve():
+    handler = functools.partial(QuietHandler, directory=OUT)
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    url = "http://127.0.0.1:%d/" % server.server_address[1]
+    print("serving the fish browser at", url, "(Ctrl-C to stop)")
+    subprocess.run(["open", url])
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print()
+
+
+class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
 
 
 if __name__ == "__main__":
