@@ -168,7 +168,38 @@ enum WaterTankBuiltInFish {
 
     // MARK: Building
 
+    /// A fish's mesh and skins, before they go to the GPU: the body, the
+    /// median fins (dorsal, anal, tail) sharing the body's skin, and the
+    /// paired fins with their own skin, which flap.
+    struct Built {
+        struct Part {
+            let name: String
+            let indices: [UInt32]
+            let skin: CGImage
+            let flaps: Bool
+        }
+        let name: String
+        let motion: WaterTankMeshSpecies.Motion
+        let vertices: [WaterTankMeshVertex]
+        let parts: [Part]
+    }
+
+    /// Every built-in fish, built (for exporting them; see `WaterTankFishExport`).
+    static func builtAll() -> [Built] { kinds.compactMap(build) }
+
     private static func makeModel(_ kind: Kind, renderer: WaterTankMeshFishRenderer) -> WaterTankMeshModel? {
+        guard let built = build(kind) else { return nil }
+        var parts: [(indices: [UInt32], texture: MTLTexture?, color: SIMD4<Float>)] = []
+        var flapping = Set<Int>()
+        for part in built.parts {
+            guard let texture = renderer.texture(from: part.skin) else { return nil }
+            if part.flaps { flapping.insert(parts.count) }
+            parts.append((part.indices, texture, SIMD4(1, 1, 1, 1)))
+        }
+        return WaterTankMeshModel(device: renderer.device, vertices: built.vertices, parts: parts, flapping: flapping)
+    }
+
+    private static func build(_ kind: Kind) -> Built? {
         let profile = Profile(shape: kind.shape)
         var vertices: [WaterTankMeshVertex] = []
         var body: [UInt32] = []
@@ -283,13 +314,12 @@ enum WaterTankBuiltInFish {
         pairedFin(at: 0.58, height: 0.06, toward: SIMD3(-1, -0.8, 0.3), length: 0.04 + h * 0.25,
                   rootWidth: 0.01 + h * 0.06, tipWidth: 0.02 + h * 0.15)
 
-        guard let skin = paint(kind, profile: profile).flatMap(renderer.texture(from:)),
-              let finSkin = paintPairedFin(kind.pairedFins).flatMap(renderer.texture(from:)) else { return nil }
-        return WaterTankMeshModel(device: renderer.device, vertices: vertices, parts: [
-            (body, skin, SIMD4(1, 1, 1, 1)),
-            (fins, skin, SIMD4(1, 1, 1, 1)),
-            (paired, finSkin, SIMD4(1, 1, 1, 1))
-        ], flapping: [2])
+        guard let skin = paint(kind, profile: profile), let finSkin = paintPairedFin(kind.pairedFins) else { return nil }
+        return Built(name: kind.name, motion: kind.motion, vertices: vertices, parts: [
+            .init(name: "Body", indices: body, skin: skin, flaps: false),
+            .init(name: "Fins", indices: fins, skin: skin, flaps: false),
+            .init(name: "PairedFins", indices: paired, skin: finSkin, flaps: true)
+        ])
     }
 
     private static func vertex(_ p: SIMD3<Float>, normal: SIMD3<Float>) -> WaterTankMeshVertex {

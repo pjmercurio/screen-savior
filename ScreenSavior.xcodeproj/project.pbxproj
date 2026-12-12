@@ -178,6 +178,7 @@
 		A9E5D91A295E4599AF218540 /* MazeScreensaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB192C64DDBF49E785DBA251 /* MazeScreensaver.swift */; };
 		DF5ABF7AC9224FACA4B1C419 /* MazeSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BEFCB55643A4847B1B48295 /* MazeSettings.swift */; };
 		7F9CC69417C04CECA0C948A4 /* MazeShaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = 56B2F9D807FE422EA8FC4B7E /* MazeShaders.metal */; };
+		DDB8070DED924A11938CFE40 /* WaterTankFishExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9701F8541DE4E2FAF09BBAA /* WaterTankFishExport.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -354,6 +355,7 @@
 		DB192C64DDBF49E785DBA251 /* MazeScreensaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MazeScreensaver.swift; sourceTree = "<group>"; };
 		6BEFCB55643A4847B1B48295 /* MazeSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MazeSettings.swift; sourceTree = "<group>"; };
 		56B2F9D807FE422EA8FC4B7E /* MazeShaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = MazeShaders.metal; sourceTree = "<group>"; };
+		D9701F8541DE4E2FAF09BBAA /* WaterTankFishExport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaterTankFishExport.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -725,6 +727,7 @@
 				D64A9177DA044A3B7BEE9F50 /* WaterTankBuiltInFish.swift */,
 				BED1CED2088E9AC7163E1C60 /* WaterTankMeshFish.swift */,
 				A741B1D6C0BD32F0E024DD39 /* WaterTankFishKinds.swift */,
+				D9701F8541DE4E2FAF09BBAA /* WaterTankFishExport.swift */,
 				2F0B7714878F4C15CF320B5F /* WaterTankOverlayView.swift */,
 				A2BCAD8B25FC042026217B2F /* WaterTankRenderer.swift */,
 				C3ECCFEBC8D4AB8D7FCA11C3 /* WaterTankScreensaver.swift */,
@@ -914,6 +917,7 @@
 				A729A1723A7F41BDBCE5440A /* WaterTankBuiltInFish.swift in Sources */,
 				C7444F0BEB6BE138B5DBA419 /* WaterTankMeshFish.swift in Sources */,
 				79109F8FFCDE9458531E97CA /* WaterTankFishKinds.swift in Sources */,
+				DDB8070DED924A11938CFE40 /* WaterTankFishExport.swift in Sources */,
 				E6B9450330CC58AB53E4E6F0 /* WaterTankOverlayView.swift in Sources */,
 				50A7EE3665E08EE6644D81E7 /* WaterTankRenderer.swift in Sources */,
 				D4446E0FFD6274758D54ECBB /* WaterTankScreensaver.swift in Sources */,

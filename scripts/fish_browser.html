@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water Tank Fish Browser</title>
+<!-- Built by scripts/fish_browser.py from Screen Savior's built-in fish. -->
+<style>
+  :root {
+    --ink: #e8f3f7;
+    --muted: #8fb2c0;
+    --panel: rgba(6, 28, 40, 0.72);
+    --line: rgba(160, 215, 235, 0.16);
+    --accent: #6fd3f5;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    color: var(--ink);
+    background: radial-gradient(ellipse at 50% -10%, #2a7a9a 0%, #0f4560 38%, #06202f 75%, #031119 100%);
+    overflow: hidden;
+  }
+  #stage { position: fixed; inset: 0; }
+  #stage canvas { display: block; }
+  aside {
+    position: fixed; top: 16px; left: 16px; bottom: 16px; width: 248px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  header { padding: 16px 16px 12px; border-bottom: 1px solid var(--line); }
+  h1 { font-size: 15px; margin: 0 0 2px; letter-spacing: 0.01em; }
+  header p { margin: 0; color: var(--muted); font-size: 12px; }
+  ul { list-style: none; margin: 0; padding: 8px; overflow-y: auto; flex: 1; }
+  li button {
+    width: 100%; text-align: left; display: flex; align-items: center; gap: 10px;
+    padding: 9px 10px; border: 0; border-radius: 9px; background: transparent;
+    color: var(--ink); font: inherit; cursor: pointer;
+  }
+  li button:hover { background: rgba(255, 255, 255, 0.06); }
+  li button[aria-current="true"] { background: rgba(111, 211, 245, 0.16); }
+  li .swatch { width: 26px; height: 26px; border-radius: 50%; flex: none;
+               box-shadow: inset 0 -4px 8px rgba(0, 0, 0, 0.35); }
+  li .num { margin-left: auto; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+  footer { padding: 12px 16px 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+  footer kbd { font: 11px ui-monospace, Menlo, monospace; padding: 1px 5px; border-radius: 4px;
+               border: 1px solid var(--line); color: var(--ink); }
+  .card {
+    position: fixed; right: 16px; bottom: 16px; width: 280px; padding: 14px 16px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  }
+  .card h2 { margin: 0 0 8px; font-size: 18px; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 0 0 12px; font-size: 12.5px; }
+  dt { color: var(--muted); }
+  dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+  .controls button, .controls a {
+    font: 12.5px -apple-system, sans-serif; color: var(--ink); text-decoration: none;
+    padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.05); cursor: pointer;
+  }
+  .controls button:hover, .controls a:hover { background: rgba(255, 255, 255, 0.1); }
+  .controls button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+  #status[hidden] { display: none; }
+  #status { position: fixed; inset: 0; display: grid; place-items: center; color: var(--muted); pointer-events: none; }
+</style>
+<script type="importmap">
+{ "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="stage"></div>
+<div id="status">Loading fish…</div>
+
+<aside>
+  <header>
+    <h1>Water Tank Fish</h1>
+    <p>Screen Savior's built-in fish</p>
+  </header>
+  <ul id="list"></ul>
+  <footer>Drag to orbit, scroll to zoom. <kbd>↑</kbd> <kbd>↓</kbd> to switch fish, <kbd>space</kbd> to swim.</footer>
+</aside>
+
+<section class="card" aria-live="polite">
+  <h2 id="name"></h2>
+  <dl>
+    <dt>Length</dt><dd id="length"></dd>
+    <dt>Cruising speed</dt><dd id="cruise"></dd>
+    <dt>Tail beats</dt><dd id="beat"></dd>
+    <dt>Mesh</dt><dd id="mesh"></dd>
+  </dl>
+  <div class="controls">
+    <button id="swim" aria-pressed="true">Swim</button>
+    <button id="spin" aria-pressed="false">Turntable</button>
+    <button id="reset">Reset view</button>
+    <a id="usdz" download>Download .usdz</a>
+  </div>
+</section>
+
+<script>
+// Filled in by scripts/fish_browser.py: [{ name, slug, swatch, glb (base64) }].
+const FISH = /*FISH_DATA*/[];
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const stage = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+stage.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.35;
+// Light from above, as through water, with a cool fill from below.
+scene.add(new THREE.HemisphereLight(0xcdefff, 0x0c3346, 1.4));
+const sun = new THREE.DirectionalLight(0xfff6e6, 2.2);
+sun.position.set(0.3, 2, 1.2);
+scene.add(sun);
+
+const camera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.01, 50);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.minDistance = 0.4;
+controls.maxDistance = 6;
+function resetView() {
+  // A little to the left of the fish, so it sits clear of the list panel.
+  camera.position.set(0.2, 0.12, 2.4);
+  controls.target.set(-0.15, 0, 0);
+  controls.update();
+}
+resetView();
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+const loader = new GLTFLoader();
+function bytes(base64) {
+  const raw = atob(base64), out = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+  return out.buffer;
+}
+
+// Each fish: its root (turned so the nose points left-to-right on screen),
+// and for every part its resting positions, for the swimming deformation.
+const cache = new Map();
+async function load(fish) {
+  if (cache.has(fish.slug)) return cache.get(fish.slug);
+  const gltf = await loader.parseAsync(bytes(fish.glb), '');
+  const root = gltf.scene;
+  const node = root.getObjectByName(fish.name) ?? root.children[0];
+  const parts = [];
+  let triangles = 0;
+  root.traverse(o => {
+    if (!o.isMesh) return;
+    const position = o.geometry.attributes.position;
+    position.setUsage(THREE.DynamicDrawUsage);
+    triangles += (o.geometry.index ? o.geometry.index.count : position.count) / 3;
+    const part = o.geometry.userData.part ?? o.material.name;
+    parts.push({ mesh: o, rest: position.array.slice(), flaps: !!o.geometry.userData.flaps,
+                 body: part === 'Body' });
+    if (o.material.transparent) o.material.depthWrite = false;
+    if (part === 'Body') o.renderOrder = 0; else o.renderOrder = 1;
+  });
+  const entry = { root, parts, extras: node?.userData ?? {}, triangles };
+  cache.set(fish.slug, entry);
+  return entry;
+}
+
+// The same swimming as the app's vertex shader (WaterTankShaders.metal):
+// a travelling wave that grows toward the tail, and paired fins that scull.
+function sway(x, amount, phase) {
+  const back = Math.min(1, Math.max(0, (0.35 - x) / 0.85));
+  const along = 0.5 - x;
+  return amount * Math.pow(back, 1.6) * Math.sin(phase - 0.85 * 2 * Math.PI * along);
+}
+function deform(entry, phase, flap, amount) {
+  for (const part of entry.parts) {
+    const geometry = part.mesh.geometry;
+    const p = geometry.attributes.position.array, rest = part.rest;
+    const uv = geometry.attributes.uv?.array;
+    for (let i = 0, k = 0; i < rest.length; i += 3, k += 2) {
+      let x = rest[i], z = rest[i + 2];
+      if (part.flaps && uv) {
+        const reach = uv[k] * uv[k];
+        z += (z >= 0 ? 1 : -1) * flap * reach;
+        x -= flap * 0.3 * reach;
+      }
+      p[i] = x;
+      p[i + 2] = z + sway(rest[i], amount, phase);
+    }
+    geometry.attributes.position.needsUpdate = true;
+    if (part.body) geometry.computeVertexNormals();
+  }
+}
+
+// UI
+const list = document.getElementById('list');
+const buttons = FISH.map((fish, i) => {
+  const li = document.createElement('li');
+  const b = document.createElement('button');
+  b.innerHTML = `<span class="swatch" style="background:${fish.swatch}"></span><span></span><span class="num">${i + 1}</span>`;
+  b.children[1].textContent = fish.name;
+  b.addEventListener('click', () => show(i));
+  li.appendChild(b);
+  list.appendChild(li);
+  return b;
+});
+
+let current = null, index = -1, swimming = true, spinning = false;
+const swimButton = document.getElementById('swim'), spinButton = document.getElementById('spin');
+function setSwim(on) { swimming = on; swimButton.setAttribute('aria-pressed', on); }
+function setSpin(on) { spinning = on; spinButton.setAttribute('aria-pressed', on); controls.autoRotate = on; }
+swimButton.addEventListener('click', () => setSwim(!swimming));
+spinButton.addEventListener('click', () => setSpin(!spinning));
+document.getElementById('reset').addEventListener('click', resetView);
+addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    show((index + (e.key === 'ArrowDown' ? 1 : FISH.length - 1)) % FISH.length);
+  } else if (e.key === ' ') {
+    e.preventDefault();
+    setSwim(!swimming);
+  }
+});
+
+async function show(i) {
+  index = i;
+  buttons.forEach((b, j) => b.setAttribute('aria-current', j === i));
+  const fish = FISH[i];
+  const entry = await load(fish);
+  if (index !== i) return;
+  if (current) scene.remove(current.root);
+  current = entry;
+  scene.add(entry.root);
+  const x = entry.extras;
+  document.getElementById('name').textContent = fish.name;
+  document.getElementById('length').textContent = x.length ? `${x.length.toFixed(2)} units in the tank` : '—';
+  document.getElementById('cruise').textContent = x.cruise ? `${x.cruise.toFixed(2)} units/s` : '—';
+  document.getElementById('beat').textContent = x.beat ? `${x.beat.toFixed(1)} per second` : '—';
+  document.getElementById('mesh').textContent = `${Math.round(entry.triangles).toLocaleString()} triangles`;
+  const usdz = document.getElementById('usdz');
+  usdz.href = `models/${fish.slug}.usdz`;
+  usdz.setAttribute('download', `${fish.slug}.usdz`);
+  document.getElementById('status').hidden = true;
+}
+
+const clock = new THREE.Clock();
+let phase = 0, finPhase = 0;
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), 0.1);
+  if (current) {
+    const x = current.extras;
+    if (swimming) {
+      phase += dt * (x.beat ?? 2) * 2 * Math.PI;
+      finPhase += dt * 2 * Math.PI * 1.4;
+    }
+    const flutter = 0.35;
+    deform(current, phase, 0.035 * flutter * (0.5 + 0.5 * Math.sin(finPhase)), swimming ? (x.sway ?? 0.07) : 0);
+  }
+  controls.update();
+  renderer.render(scene, camera);
+});
+
+if (FISH.length) show(0);
+else document.getElementById('status').textContent = 'No fish: run scripts/fish_browser.py';
+</script>
+</body>
+</html>

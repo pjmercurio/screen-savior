@@ -53,6 +53,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory) // no Dock icon, no app menu (belt-and-suspenders with LSUIElement)
 
+        #if DEBUG
+        // `-exportFish <folder>` writes Water Tank's built-in fish out as 3D
+        // files and quits (see scripts/fish_browser.py).
+        if let folder = UserDefaults.standard.string(forKey: "exportFish") {
+            do {
+                try WaterTankFishExport.export(to: URL(fileURLWithPath: folder))
+                exit(0)
+            } catch {
+                NSLog("Screen Savior: fish export failed: \(error)")
+                exit(1)
+            }
+        }
+        #endif
+
         statusItemController = StatusItemController()
         statusItemController.onStartNow = { [weak self] in self?.beginScreensaver() }
         statusItemController.onQuit = { NSApp.terminate(nil) }
