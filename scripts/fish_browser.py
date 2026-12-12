@@ -4,7 +4,7 @@
     python3 scripts/fish_browser.py            # export, build, serve and open the page
     python3 scripts/fish_browser.py --no-open  # just build it
 
-The page is served from http://127.0.0.1 (Ctrl-C to stop), since browsers
+The page is served at http://127.0.0.1:8765/ (Ctrl-C to stop), since browsers
 are fussy about pages opened straight from disk.
 
 Needs a Debug build of Screen Savior (build it in Xcode first): the app's
@@ -34,6 +34,7 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "build", "fish-browser")
 TEMPLATE = os.path.join(ROOT, "scripts", "fish_browser.html")
+PORT = 8765  # the page is at http://127.0.0.1:8765/ while the script runs
 
 # The fish in the order the app lists them, with a colour for the list.
 FISH = [
@@ -99,7 +100,10 @@ def main():
 
 def serve():
     handler = functools.partial(QuietHandler, directory=OUT)
-    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    try:
+        server = http.server.ThreadingHTTPServer(("127.0.0.1", PORT), handler)
+    except OSError:  # already in use: take any free port
+        server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
     url = "http://127.0.0.1:%d/" % server.server_address[1]
     print("serving the fish browser at", url, "(Ctrl-C to stop)")
     subprocess.run(["open", url])

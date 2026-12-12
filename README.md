@@ -261,8 +261,8 @@ If the choice has no fish (an empty folder, say), the built-in fish swim instead
 To look at the built-in fish up close, run `python3 scripts/fish_browser.py`
 with a Debug build. It exports each one as a `.usdz` (which Xcode and Quick
 Look open) and a `.glb`, and opens a web page where you can orbit around
-them, watch them swim, and switch between them. The page is served on
-`127.0.0.1` until you press Ctrl-C; everything goes in `build/fish-browser/`.
+them, watch them swim, and switch between them. The page is at
+http://127.0.0.1:8765/ until you press Ctrl-C; everything goes in `build/fish-browser/`.
 
 **Adding your own fish.** Click **Show Fish Folder** in Water Tank's options,
 or open `~/Library/Application Support/Screen Savior/Water Tank Fish/`, and
