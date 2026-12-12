@@ -263,22 +263,27 @@ enum WaterTankBuiltInFish {
                  }
              },
              eyeColor: rgb(0.3, 0.23, 0.22)),
-        // A leopard shark, from a video of one swimming over sand: his
-        // outline is traced from a side-on frame, and the frame, cut out
-        // (leaving his shadow behind), is his skin. The water had taken out
+        // A leopard shark, from two videos of one swimming over sand: his
+        // outline is traced from his skin, which is a side-on frame of his
+        // head and body from the closer, sunlit video, joined to his tail
+        // from the other (the only one that shows it whole), both cut out
+        // leaving his shadow behind. The water had taken out
         // the red, so his colours are rebuilt from the frame's brightness on
         // a leopard shark's own: black saddles and spots on bronze-grey,
         // and a pale belly.
         Kind(name: "Leopard Shark",
              shape: Shape(height: 0.06, peduncle: 0.02, deepest: 0.55, thickness: 1.05, scale: 0.006,
-                          tailStart: -0.36, nose: 0.48,
-                          traced: [SIMD3(-0.36, -0.016, -0.043), SIMD3(-0.3, -0.018, -0.048), SIMD3(-0.25, -0.015, -0.05),
-                                   SIMD3(-0.2, -0.002, -0.048), SIMD3(-0.15, 0.016, -0.043), SIMD3(-0.1, 0.033, -0.037),
-                                   SIMD3(-0.05, 0.034, -0.036), SIMD3(0, 0.04, -0.038), SIMD3(0.05, 0.048, -0.038),
-                                   SIMD3(0.1, 0.054, -0.038), SIMD3(0.15, 0.061, -0.041), SIMD3(0.2, 0.064, -0.044),
-                                   SIMD3(0.25, 0.063, -0.047), SIMD3(0.3, 0.056, -0.045), SIMD3(0.35, 0.046, -0.033),
-                                   SIMD3(0.4, 0.031, -0.029), SIMD3(0.45, 0.019, -0.015), SIMD3(0.48, 0.004, -0.002)],
-                          eye: SIMD3(0.91, 0.4, 0.0075), pectoral: false, pelvic: false, finsFromSkin: true,
+                          tailStart: -0.3, nose: 0.48,
+                          traced: [SIMD3(-0.3, -0.01, -0.038), SIMD3(-0.25, -0.014, -0.043), SIMD3(-0.22, -0.014, -0.046),
+                                   SIMD3(-0.19, -0.01, -0.048), SIMD3(-0.16, -0.002, -0.05), SIMD3(-0.13, 0.004, -0.052),
+                                   SIMD3(-0.1, 0.007, -0.053), SIMD3(-0.07, 0.007, -0.055), SIMD3(-0.04, 0.005, -0.057),
+                                   SIMD3(-0.01, 0.006, -0.059), SIMD3(0.02, 0.009, -0.061), SIMD3(0.05, 0.012, -0.061),
+                                   SIMD3(0.08, 0.015, -0.062), SIMD3(0.11, 0.02, -0.062), SIMD3(0.14, 0.028, -0.061),
+                                   SIMD3(0.17, 0.034, -0.061), SIMD3(0.2, 0.04, -0.061), SIMD3(0.23, 0.043, -0.06),
+                                   SIMD3(0.26, 0.043, -0.058), SIMD3(0.29, 0.043, -0.056), SIMD3(0.32, 0.042, -0.053),
+                                   SIMD3(0.35, 0.04, -0.048), SIMD3(0.38, 0.035, -0.044), SIMD3(0.41, 0.03, -0.037),
+                                   SIMD3(0.44, 0.024, -0.026), SIMD3(0.47, 0.016, -0.01), SIMD3(0.48, 0.008, -0.003)],
+                          eye: SIMD3(0.942, 0.45, 0.0065), pectoral: false, pelvic: false, finsFromSkin: true,
                           paintedDetails: false, ripple: 0.4, bony: false),
              motion: .init(length: 2.6, cruise: 0.55, turnRate: 0.5, beat: 0.9, sway: 0.09, waves: 1.15),
              pairedFins: rgb(0.4, 0.36, 0.3),
