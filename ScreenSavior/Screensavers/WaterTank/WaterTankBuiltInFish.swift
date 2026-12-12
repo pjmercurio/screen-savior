@@ -42,7 +42,9 @@ enum WaterTankBuiltInFish {
         /// The eye's place, if not the usual: along the body (0 tail … 1 nose),
         /// its height (−1 belly … 1 back) and its radius.
         var eye: SIMD3<Float>? = nil
-        /// Pelvic fins as separate flapping fins (off when the skin already shows them).
+        /// Pectoral and pelvic fins as separate flapping fins (off when the
+        /// skin already shows them).
+        var pectoral = true
         var pelvic = true
         /// The median fins as one flat sheet behind the body, cut to shape by
         /// the skin's transparency (for a skin cut out of a photo), instead of
@@ -53,6 +55,10 @@ enum WaterTankBuiltInFish {
         var paintedDetails = true
         /// How much the median fins' edges ripple.
         var ripple: Float = 1
+        /// A bony fish, with overlapping scales, a gill cover and lateral-line
+        /// pores in its relief; off for a shark, whose skin is smooth to the
+        /// eye and whose gills are open slits.
+        var bony = true
     }
 
     private struct Kind {
@@ -256,7 +262,38 @@ enum WaterTankBuiltInFish {
                      }
                  }
              },
-             eyeColor: rgb(0.3, 0.23, 0.22))
+             eyeColor: rgb(0.3, 0.23, 0.22)),
+        // A leopard shark, from a video of one swimming over sand: his
+        // outline is traced from a side-on frame, and the frame, cut out
+        // (leaving his shadow behind), is his skin. The water had taken out
+        // the red, so his colours are rebuilt from the frame's brightness on
+        // a leopard shark's own: black saddles and spots on bronze-grey,
+        // and a pale belly.
+        Kind(name: "Leopard Shark",
+             shape: Shape(height: 0.06, peduncle: 0.02, deepest: 0.55, thickness: 1.05, scale: 0.006,
+                          tailStart: -0.36, nose: 0.48,
+                          traced: [SIMD3(-0.36, -0.016, -0.043), SIMD3(-0.3, -0.018, -0.048), SIMD3(-0.25, -0.015, -0.05),
+                                   SIMD3(-0.2, -0.002, -0.048), SIMD3(-0.15, 0.016, -0.043), SIMD3(-0.1, 0.033, -0.037),
+                                   SIMD3(-0.05, 0.034, -0.036), SIMD3(0, 0.04, -0.038), SIMD3(0.05, 0.048, -0.038),
+                                   SIMD3(0.1, 0.054, -0.038), SIMD3(0.15, 0.061, -0.041), SIMD3(0.2, 0.064, -0.044),
+                                   SIMD3(0.25, 0.063, -0.047), SIMD3(0.3, 0.056, -0.045), SIMD3(0.35, 0.046, -0.033),
+                                   SIMD3(0.4, 0.031, -0.029), SIMD3(0.45, 0.019, -0.015), SIMD3(0.48, 0.004, -0.002)],
+                          eye: SIMD3(0.91, 0.4, 0.0075), pectoral: false, pelvic: false, finsFromSkin: true,
+                          paintedDetails: false, ripple: 0.4, bony: false),
+             motion: .init(length: 2.6, cruise: 0.55, turnRate: 0.5, beat: 0.9, sway: 0.09, waves: 1.15),
+             pairedFins: rgb(0.4, 0.36, 0.3),
+             paint: { ctx, body in
+                 let square = CGRect(x: -0.5, y: -0.5, width: 1, height: 1)
+                 guard let skin = photo("watertank_leopardshark") else {
+                     body.fill(ctx, finColor: rgb(0.45, 0.4, 0.34), finEdge: nil) { ctx in
+                         ctx.setFillColor(rgb(0.45, 0.4, 0.34)); ctx.fill(square)
+                     }
+                     return
+                 }
+                 ctx.draw(skin, in: square)
+                 body.fill(ctx, finColor: nil, finEdge: nil) { ctx in ctx.draw(skin, in: square) }
+             },
+             eyeColor: rgb(0.24, 0.27, 0.17))
     ]
 
     // MARK: Building
@@ -431,8 +468,10 @@ enum WaterTankBuiltInFish {
             }
         }
         let h = kind.shape.height
+        if kind.shape.pectoral {
         pairedFin(at: 0.7, height: 0.38, toward: SIMD3(-1, -0.25, 0.75), length: 0.06 + h * 0.35,
                   rootWidth: 0.012 + h * 0.06, tipWidth: 0.025 + h * 0.22)
+        }
         if kind.shape.pelvic {
         pairedFin(at: 0.58, height: 0.06, toward: SIMD3(-1, -0.8, 0.3), length: 0.04 + h * 0.25,
                   rootWidth: 0.01 + h * 0.06, tipWidth: 0.02 + h * 0.15)
@@ -482,7 +521,7 @@ enum WaterTankBuiltInFish {
             .init(name: "Fins", indices: fins, skin: skin, normalMap: relief, ripples: kind.shape.ripple, gloss: 0.5),
             .init(name: "PairedFins", indices: paired, skin: finSkin, normalMap: finRelief, flaps: true, gloss: 0.5),
             .init(name: "Eyes", indices: eyes, skin: eyeSkin, gloss: 3)
-        ])
+        ].filter { !$0.indices.isEmpty })  // e.g. no paired fins when the skin shows them
     }
 
     private static func vertex(_ p: SIMD3<Float>, normal: SIMD3<Float>) -> WaterTankMeshVertex {
@@ -781,7 +820,7 @@ enum WaterTankBuiltInFish {
             ctx.saveGState()
             ctx.addPath(outline)
             ctx.clip()
-            for scale in scales() where scale.strength > 0 {
+            for scale in scales() where scale.strength > 0 && shape.bony {
                 // Like shingles: each scale rises gently toward its exposed
                 // back edge, which then steps down onto the next one.
                 let c = scale.center, r = scale.radius
@@ -802,6 +841,7 @@ enum WaterTankBuiltInFish {
                 ctx.drawLinearGradient(g, start: CGPoint(x: CGFloat(x(0.74)), y: 0), end: CGPoint(x: CGFloat(x(0.8)), y: 0),
                                        options: [.drawsAfterEndLocation])
             }
+            if shape.bony {
             // The gill cover: a raised edge with a groove behind it.
             let gill = CGMutablePath()
             gill.move(to: point(0.8, 1.02))
@@ -823,6 +863,7 @@ enum WaterTankBuiltInFish {
                 let t = 0.05 + 0.68 * Float(k) / 40
                 let p = point(t, 0.68 + 0.08 * t)
                 ctx.fillEllipse(in: CGRect(x: p.x - 0.0028, y: p.y - 0.002, width: 0.0056, height: 0.004))
+            }
             }
             ctx.restoreGState()
 
@@ -945,6 +986,9 @@ enum WaterTankBuiltInFish {
 
         /// Everything painted over the body's own colours, clipped to it.
         private func finishBody(_ ctx: CGContext) {
+            // Only over what's painted: where the body's outline reaches past
+            // a photo skin's edge, the tints must not show on the empty texture.
+            ctx.setBlendMode(.sourceAtop)
             var random = Random(state: UInt64(bitPattern: Int64(shape.height * 1e6 + shape.thickness * 1e4)))
 
             // Soft mottling, so the colour isn't perfectly flat.
@@ -960,7 +1004,7 @@ enum WaterTankBuiltInFish {
 
             // Scales: each one's exposed back edge a little darker, its
             // middle a touch lighter (the relief map does the rest).
-            for scale in scales() {
+            for scale in shape.bony ? scales() : [] {
                 let c = scale.center, r = scale.radius
                 ctx.setStrokeColor(CGColor(gray: 0, alpha: 0.1 * scale.strength))
                 ctx.setLineWidth(r * 0.16)

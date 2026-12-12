@@ -46,6 +46,7 @@ FISH = [
     ("Two-Tone Gramma", "linear-gradient(90deg, #a03ee0 50%, #fbcb1c 50%)"),
     ("Melvin", "linear-gradient(135deg, #e9c9d6 0 40%, #2b3566 40% 62%, #d9b26a 62%)"),
     ("Clownfish", "linear-gradient(90deg, #d9661a 0 30%, #f2f4f4 30% 45%, #d9661a 45% 70%, #f2f4f4 70% 82%, #f08f00 82%)"),
+    ("Leopard Shark", "radial-gradient(circle at 30% 35%, #1c1814 0 14%, transparent 15%), radial-gradient(circle at 70% 60%, #1c1814 0 12%, transparent 13%), linear-gradient(180deg, #8a8070, #d8d2c6)"),
 ]
 
 

@@ -210,6 +210,8 @@ final class WaterTankMeshSpecies: WaterTankFishSpecies {
         var beat: Float = 2.0
         /// Tail sway at cruise, as a fraction of body length.
         var sway: Float = 0.07
+        /// Waves along the body at once: more for long, sinuous swimmers.
+        var waves: Float = 0.85
     }
 
     let name: String
@@ -296,7 +298,7 @@ final class WaterTankMeshFish: WaterTankFish {
                                        lightDirection: SIMD4(simd_normalize(SIMD3<Float>(0.15, 1, -0.35)), 0),
                                        eye: SIMD4(context.eye, context.time))
         let object = WaterTankFishObject(model: modelMatrix(),
-                                         swim: SIMD4(sway, phase, 0.85, curl),
+                                         swim: SIMD4(sway, phase, motion.waves, curl),
                                          color: SIMD4(1, 1, 1, 1),
                                          fins: SIMD4(0.035 * flutter * (0.5 + 0.5 * sin(finPhase)), 0, 0, 0))
         renderer.draw(model, object: object, frame: frame, in: context)

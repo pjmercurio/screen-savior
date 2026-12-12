@@ -248,15 +248,16 @@ Options: fill level (20–100% of the screen), time to fill (20 s to 5 min), how
 
 The **Fish type** pop-up picks which fish swim in:
 
-- **Built-in Fish** — eight fish made in code (`WaterTankBuiltInFish`):
+- **Built-in Fish** — nine fish made in code (`WaterTankBuiltInFish`):
   a lofted body shaped for each species, see-through fins with rays and
   rippling edges, pectoral and pelvic fins that scull as they swim, and
   glossy domed eyes. The skin is a side-view painting projected through,
   with a relief map giving it real surface detail: overlapping scales, the
   gill cover's edge, lateral-line pores and fin rays all catch the light.
-  Caustics from the water's surface play over them as they swim. Two of
-  them are real fish, Melvin the betta and a clownfish: each body is traced
-  from a video of the fish, and wears a frame of it, cut out, as its skin. They're always
+  Caustics from the water's surface play over them as they swim. Three of
+  them are real fish, Melvin the betta, a clownfish and a leopard shark:
+  each body is traced from a video of the fish, and wears a frame of it,
+  cut out, as its skin. They're always
   available.
 - **My Fish** — your own 3D models (below).
 - **All Fish** — everything available, mixed. The default.
