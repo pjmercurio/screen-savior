@@ -234,6 +234,7 @@ struct WaterTankFishObject {
     float4x4 model;
     float4 swim;             // tail sway (model units), wave phase, waves per body length, turn curl
     float4 color;            // multiplies the skin texture
+    float4 fins;             // x: paired-fin flap (model units at the tip; only on parts that flap)
 };
 
 struct WaterTankFishVertexIn {
@@ -264,6 +265,12 @@ vertex WaterTankFishVertexOut waterTankFishVertex(WaterTankFishVertexIn in [[sta
                                                   constant WaterTankFishObject &object [[buffer(2)]]) {
     float3 p = in.position;
     float3 n = in.normal;
+    // Paired fins swing out from the body and back, more toward their tips.
+    if (object.fins.x != 0.0) {
+        float reach = in.uv.x * in.uv.x;
+        p.z += (p.z >= 0.0 ? 1.0 : -1.0) * object.fins.x * reach;
+        p.x -= object.fins.x * 0.3 * reach;
+    }
     float sway = waterTankSway(p.x, object.swim);
     float slope = (waterTankSway(p.x + 0.01, object.swim) - waterTankSway(p.x - 0.01, object.swim)) / 0.02;
     p.z += sway;
@@ -284,16 +291,30 @@ fragment float4 waterTankFishFragment(WaterTankFishVertexOut in [[stage_in]],
                                       constant WaterTankFishObject &object [[buffer(2)]],
                                       texture2d<float> skin [[texture(0)]],
                                       sampler skinSampler [[sampler(0)]]) {
+    // Skins are premultiplied; so is the result (the pipeline blends with "one").
     float4 base = skin.sample(skinSampler, in.uv) * object.color;
     if (base.a < 0.02) discard_fragment();
+    float3 albedo = base.rgb / base.a;
     float3 toEye = normalize(frame.eye.xyz - in.world);
     float3 n = normalize(in.normal);
     // Lit from whichever side faces the camera, so thin fins look right both ways.
-    if (dot(n, toEye) < 0.0) n = -n;
     float3 l = frame.lightDirection.xyz;
-    float diffuse = max(dot(n, l), 0.0);
-    float rim = pow(1.0 - saturate(dot(n, toEye)), 3.0);
-    float spec = pow(max(dot(n, normalize(l + toEye)), 0.0), 28.0);
-    float3 c = base.rgb * (0.55 + 0.6 * diffuse) + float3(spec * 0.3) + base.rgb * rim * 0.25;
-    return float4(c, base.a);
+    float facingLight = dot(n, l);
+    if (dot(n, toEye) < 0.0) { n = -n; facingLight = -facingLight; }
+    // Light from above through water: a soft wrapped key light, a brighter
+    // sky above than the depths below, and a wet glossy sheen.
+    float diffuse = saturate(facingLight * 0.65 + 0.35);
+    float sky = mix(0.45, 1.0, n.y * 0.5 + 0.5);
+    float3 h = normalize(l + toEye);
+    float nh = max(dot(n, h), 0.0);
+    float facing = saturate(dot(n, toEye));
+    float fresnel = pow(1.0 - facing, 4.0);
+    bool fin = base.a < 0.97;
+    float gloss = fin ? 0.12 : 1.0;
+    float3 c = albedo * (0.4 * sky + 0.78 * diffuse);
+    // Fins glow a little with light coming through them from behind.
+    if (fin) c += albedo * 0.35 * saturate(-facingLight);
+    c += gloss * (pow(nh, 110.0) * 0.35 + pow(nh, 16.0) * 0.05) * float3(1.0, 1.0, 0.97);
+    c += gloss * fresnel * 0.22 * float3(0.75, 0.88, 1.0);
+    return float4(c * base.a, base.a);
 }

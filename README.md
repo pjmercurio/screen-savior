@@ -249,8 +249,10 @@ Options: fill level (20–100% of the screen), time to fill (20 s to 5 min), how
 The **Fish type** pop-up picks which fish swim in:
 
 - **Built-in Fish** — six fish made entirely in code (`WaterTankBuiltInFish`):
-  a lofted body, flat fins and tail, and a side-view painting projected
-  through as the skin. They're always available.
+  a lofted body with a rounded head and a narrow back and belly, see-through
+  fins with rays, pectoral and pelvic fins that scull as they swim, and a
+  side-view painting projected through as the skin (scales, gill cover,
+  lateral line, a mouth and glossy eyes). They're always available.
 - **My Fish** — your own 3D models (below).
 - **All Fish** — everything available, mixed. The default.
 

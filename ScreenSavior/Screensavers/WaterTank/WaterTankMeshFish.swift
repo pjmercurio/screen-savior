@@ -15,6 +15,8 @@ struct WaterTankFishObject {
     var model: simd_float4x4
     var swim: SIMD4<Float>
     var color: SIMD4<Float>
+    /// x: how far the paired fins are flapped out (model units at their tips).
+    var fins: SIMD4<Float> = .zero
 }
 
 /// One vertex of a fish mesh, packed to match the pipeline's vertex descriptor.
@@ -47,25 +49,28 @@ final class WaterTankMeshModel {
         let count: Int
         let texture: MTLTexture?
         let color: SIMD4<Float>
+        /// 1 for paired fins (pectoral, pelvic) that flap; their u runs root to tip.
+        let flaps: Float
     }
 
     let vertexBuffer: MTLBuffer
     let parts: [Part]
 
     init?(device: MTLDevice, vertices: [WaterTankMeshVertex],
-          parts: [(indices: [UInt32], texture: MTLTexture?, color: SIMD4<Float>)]) {
+          parts: [(indices: [UInt32], texture: MTLTexture?, color: SIMD4<Float>)], flapping: Set<Int> = []) {
         guard !vertices.isEmpty,
               let vertexBuffer = device.makeBuffer(bytes: vertices,
                                                    length: vertices.count * MemoryLayout<WaterTankMeshVertex>.stride) else {
             return nil
         }
         self.vertexBuffer = vertexBuffer
-        self.parts = parts.compactMap { part in
+        self.parts = parts.enumerated().compactMap { index, part in
             guard !part.indices.isEmpty,
                   let buffer = device.makeBuffer(bytes: part.indices, length: part.indices.count * MemoryLayout<UInt32>.stride) else {
                 return nil
             }
-            return Part(indexBuffer: buffer, count: part.indices.count, texture: part.texture, color: part.color)
+            return Part(indexBuffer: buffer, count: part.indices.count, texture: part.texture, color: part.color,
+                        flaps: flapping.contains(index) ? 1 : 0)
         }
         if self.parts.isEmpty { return nil }
     }
@@ -118,7 +123,7 @@ final class WaterTankMeshFishRenderer {
         let color = descriptor.colorAttachments[0]!
         color.pixelFormat = .bgra8Unorm
         color.isBlendingEnabled = true
-        color.sourceRGBBlendFactor = .sourceAlpha
+        color.sourceRGBBlendFactor = .one   // skins load premultiplied
         color.destinationRGBBlendFactor = .oneMinusSourceAlpha
         color.sourceAlphaBlendFactor = .one
         color.destinationAlphaBlendFactor = .oneMinusSourceAlpha
@@ -162,8 +167,10 @@ final class WaterTankMeshFishRenderer {
         encoder.setFragmentSamplerState(sampler, index: 0)
         encoder.setVertexBuffer(model.vertexBuffer, offset: 0, index: 0)
         let base = object.color
+        let flap = object.fins.x
         for part in model.parts {
             object.color = base * part.color
+            object.fins.x = flap * part.flaps
             encoder.setVertexBytes(&object, length: MemoryLayout<WaterTankFishObject>.stride, index: 2)
             encoder.setFragmentBytes(&object, length: MemoryLayout<WaterTankFishObject>.stride, index: 2)
             encoder.setFragmentTexture(part.texture ?? whiteTexture, index: 0)
@@ -229,6 +236,8 @@ final class WaterTankMeshFish: WaterTankFish {
     private var curl: Float = 0
     private var bank: Float = 0
     private var sway: Float
+    private var finPhase = Float.random(in: 0..<(2 * .pi))
+    private var flutter: Float = 0.3
 
     init(model: WaterTankMeshModel, motion: WaterTankMeshSpecies.Motion, renderer: WaterTankMeshFishRenderer,
          position: SIMD3<Float>, direction: SIMD3<Float>) {
@@ -256,6 +265,12 @@ final class WaterTankMeshFish: WaterTankFish {
         let turning = max(-1.5, min(1.5, yawChange / dt))
         curl += (-turning * 0.12 - curl) * min(1, dt * 3)
         bank += (turning * 0.25 - bank) * min(1, dt * 2)
+
+        // Paired fins: a gentle steady scull, working harder in turns and when slow.
+        let wanted = 0.35 + 0.5 * min(1, abs(turning)) + 0.3 * max(0, 1 - effort)
+        flutter += (wanted - flutter) * min(1, dt * 2)
+        finPhase += dt * 2 * .pi * (1.1 + 0.9 * flutter)
+        if finPhase > 1000 { finPhase -= 2 * .pi * 100 }
     }
 
     func draw(_ context: WaterTankFishDrawContext) {
@@ -264,7 +279,8 @@ final class WaterTankMeshFish: WaterTankFish {
                                        eye: SIMD4(context.eye, 1))
         let object = WaterTankFishObject(model: modelMatrix(),
                                          swim: SIMD4(sway, phase, 0.85, curl),
-                                         color: SIMD4(1, 1, 1, 1))
+                                         color: SIMD4(1, 1, 1, 1),
+                                         fins: SIMD4(0.035 * flutter * (0.5 + 0.5 * sin(finPhase)), 0, 0, 0))
         renderer.draw(model, object: object, frame: frame, in: context)
     }
 
