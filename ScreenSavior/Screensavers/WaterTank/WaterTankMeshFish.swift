@@ -61,6 +61,8 @@ final class WaterTankMeshModel {
         var ripples: Float = 0
         /// Shininess: 1 for skin.
         var gloss: Float = 1
+        /// A solid fin sheet, lit through from either side like a thin membrane.
+        var twoSided = false
         /// Surface relief, x and y along the model's x and y (as the skin is projected).
         var normalMap: MTLTexture? = nil
     }
@@ -187,7 +189,7 @@ final class WaterTankMeshFishRenderer {
         let flap = object.fins.x
         for part in model.parts {
             object.color = base * part.color
-            object.fins = SIMD4(part.finish.flaps ? flap : 0, part.finish.gloss, part.finish.ripples, 0)
+            object.fins = SIMD4(part.finish.flaps ? flap : 0, part.finish.gloss, part.finish.ripples, part.finish.twoSided ? 1 : 0)
             encoder.setFragmentTexture(part.finish.normalMap ?? flatTexture, index: 1)
             encoder.setVertexBytes(&object, length: MemoryLayout<WaterTankFishObject>.stride, index: 2)
             encoder.setFragmentBytes(&object, length: MemoryLayout<WaterTankFishObject>.stride, index: 2)

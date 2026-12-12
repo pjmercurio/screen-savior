@@ -235,7 +235,8 @@ struct WaterTankFishObject {
     float4 swim;             // tail sway (model units), wave phase, waves per body length, turn curl
     float4 color;            // multiplies the skin texture
     float4 fins;             // x: paired-fin flap (model units at the tip; only on parts that flap),
-                             // y: gloss, z: how much median fins ripple (0: not at all)
+                             // y: gloss, z: how much median fins ripple (0: not at all),
+                             // w: 1 for a solid fin sheet lit through from either side
 };
 
 struct WaterTankFishVertexIn {
@@ -312,6 +313,9 @@ fragment float4 waterTankFishFragment(WaterTankFishVertexOut in [[stage_in]],
     float3 l = frame.lightDirection.xyz;
     float facingLight = dot(n, l);
     if (dot(n, toEye) < 0.0) { n = -n; facingLight = -facingLight; }
+    // A solid fin sheet is a thin membrane: light comes through it from
+    // either side, so it never falls into the dark of an unlit back.
+    if (object.fins.w > 0.0) facingLight = max(abs(facingLight), 0.55);
     // Surface relief (scales, rays): tilt the normal along the skin's x and y.
     float3 bump = relief.sample(skinSampler, in.uv).xyz * 2.0 - 1.0;
     float3 t = normalize(in.tangent - n * dot(n, in.tangent));

@@ -59,6 +59,12 @@ enum WaterTankBuiltInFish {
         /// pores in its relief; off for a shark, whose skin is smooth to the
         /// eye and whose gills are open slits.
         var bony = true
+        /// How much clearer the fins turn toward their edges (0: not at all,
+        /// for solid fins). Unset, painted fins clear fully and a photo skin's
+        /// fins half as much.
+        var finClearing: Float? = nil
+        /// How strongly the scales and other relief stand out.
+        var relief: Float = 9
     }
 
     private struct Kind {
@@ -298,7 +304,36 @@ enum WaterTankBuiltInFish {
                  ctx.draw(skin, in: square)
                  body.fill(ctx, finColor: nil, finEdge: nil) { ctx in ctx.draw(skin, in: square) }
              },
-             eyeColor: rgb(0.24, 0.27, 0.17))
+             eyeColor: rgb(0.24, 0.27, 0.17)),
+        // A garibaldi, from a video of one in the kelp off La Jolla: his
+        // outline is traced from a side-on frame, and the frame, cut out,
+        // is his skin; the scales, gill cover and eye are built on top.
+        Kind(name: "Garibaldi",
+             shape: Shape(height: 0.17, peduncle: 0.06, deepest: 0.55, thickness: 0.45, scale: 0.015,
+                          tailStart: -0.3, nose: 0.47,
+                          traced: [SIMD3(-0.3, 0.075, -0.058), SIMD3(-0.26, 0.07, -0.05), SIMD3(-0.22, 0.105, -0.06),
+                                   SIMD3(-0.18, 0.148, -0.088), SIMD3(-0.14, 0.17, -0.108), SIMD3(-0.1, 0.182, -0.122),
+                                   SIMD3(-0.06, 0.188, -0.132), SIMD3(-0.02, 0.192, -0.137), SIMD3(0.02, 0.194, -0.143),
+                                   SIMD3(0.06, 0.194, -0.148), SIMD3(0.1, 0.192, -0.153), SIMD3(0.14, 0.187, -0.157),
+                                   SIMD3(0.18, 0.18, -0.159), SIMD3(0.22, 0.171, -0.158), SIMD3(0.26, 0.16, -0.155),
+                                   SIMD3(0.3, 0.142, -0.148), SIMD3(0.34, 0.11, -0.13), SIMD3(0.38, 0.06, -0.108),
+                                   SIMD3(0.42, 0.014, -0.085), SIMD3(0.46, -0.026, -0.05), SIMD3(0.47, -0.035, -0.043)],
+                          eye: SIMD3(0.844, 0.08, 0.02), pelvic: false, finsFromSkin: true,
+                          paintedDetails: false, finClearing: 0, relief: 4),
+             motion: .init(length: 1.2, cruise: 0.7, turnRate: 1.4, beat: 2.6, sway: 0.07),
+             pairedFins: rgb(1, 0.55, 0.1).copy(alpha: 0.45)!,
+             paint: { ctx, body in
+                 let square = CGRect(x: -0.5, y: -0.5, width: 1, height: 1)
+                 guard let skin = photo("watertank_garibaldi") else {
+                     body.fill(ctx, finColor: rgb(1, 0.55, 0.08), finEdge: nil) { ctx in
+                         ctx.setFillColor(rgb(1, 0.55, 0.08)); ctx.fill(square)
+                     }
+                     return
+                 }
+                 ctx.draw(skin, in: square)
+                 body.fill(ctx, finColor: nil, finEdge: nil) { ctx in ctx.draw(skin, in: square) }
+             },
+             eyeColor: rgb(0.3, 0.38, 0.52))
     ]
 
     // MARK: Building
@@ -318,6 +353,8 @@ enum WaterTankBuiltInFish {
             var ripples: Float = 0
             /// How shiny: 1 for skin, more for the eyes' corneas, less for fins.
             var gloss: Float = 1
+            /// Lit through from either side (a photo skin's solid fin sheet).
+            var twoSided = false
         }
         let name: String
         let motion: WaterTankMeshSpecies.Motion
@@ -335,7 +372,7 @@ enum WaterTankBuiltInFish {
         for part in built.parts {
             guard let texture = renderer.texture(from: part.skin) else { return nil }
             finishes[parts.count] = .init(flaps: part.flaps, ripples: part.ripples, gloss: part.gloss,
-                                          normalMap: part.normalMap.flatMap(renderer.texture(from:)))
+                                          twoSided: part.twoSided, normalMap: part.normalMap.flatMap(renderer.texture(from:)))
             parts.append((part.indices, texture, SIMD4(1, 1, 1, 1)))
         }
         return WaterTankMeshModel(device: renderer.device, vertices: built.vertices, parts: parts, finishes: finishes)
@@ -519,11 +556,12 @@ enum WaterTankBuiltInFish {
 
         guard let skin = paint(kind, profile: profile), let finSkin = paintPairedFin(kind.pairedFins),
               let eyeSkin = paintEye(kind.eyeColor) else { return nil }
-        let relief = normalMap(size: 1024, strength: 9) { profile.relief($0) }
+        let relief = normalMap(size: 1024, strength: kind.shape.relief) { profile.relief($0) }
         let finRelief = pairedFinRelief()
         return Built(name: kind.name, motion: kind.motion, vertices: vertices, parts: [
             .init(name: "Body", indices: body, skin: skin, normalMap: relief),
-            .init(name: "Fins", indices: fins, skin: skin, normalMap: relief, ripples: kind.shape.ripple, gloss: 0.5),
+            .init(name: "Fins", indices: fins, skin: skin, normalMap: relief, ripples: kind.shape.ripple, gloss: 0.5,
+                  twoSided: kind.shape.finsFromSkin),
             .init(name: "PairedFins", indices: paired, skin: finSkin, normalMap: finRelief, flaps: true, gloss: 0.5),
             .init(name: "Eyes", indices: eyes, skin: eyeSkin, gloss: 3)
         ].filter { !$0.indices.isEmpty })  // e.g. no paired fins when the skin shows them
@@ -766,7 +804,14 @@ enum WaterTankBuiltInFish {
             return -0.012 * t * t
         }
 
-        func thickness(_ t: Float) -> Float { shape.thickness * (0.55 + 0.45 * sin(.pi * min(1, t * 1.15))) }
+        func thickness(_ t: Float) -> Float {
+            let w = shape.thickness * (0.55 + 0.45 * sin(.pi * min(1, t * 1.15)))
+            guard shape.traced != nil else { return w }
+            // A traced body thins to almost nothing where it meets its flat
+            // tail, so there's no step between the two.
+            let f = min(1, t / 0.16)
+            return w * (0.12 + 0.88 * f * f * (3 - 2 * f))
+        }
 
         /// A point on the body's surface at `t`, at height `y` (−1 belly … 1
         /// back) on the given side (+1 or −1 in z). The section is a lens: it
@@ -979,7 +1024,7 @@ enum WaterTankBuiltInFish {
 
             // Clearer toward the edges: take away some alpha farther out.
             ctx.setBlendMode(.destinationOut)
-            let clearing: CGFloat = shape.paintedDetails ? 1 : 0.5
+            let clearing = CGFloat(shape.finClearing ?? (shape.paintedDetails ? 1 : 0.5))
             let fade = [CGColor(gray: 0, alpha: 0.12 * clearing), CGColor(gray: 0, alpha: 0.5 * clearing)] as CFArray
             if let g = CGGradient(colorsSpace: CGColorSpaceCreateDeviceGray(), colors: fade, locations: [0, 1]) {
                 ctx.drawRadialGradient(g, startCenter: point(0.5, 0.5), startRadius: CGFloat(shape.height),
@@ -1011,11 +1056,12 @@ enum WaterTankBuiltInFish {
             // middle a touch lighter (the relief map does the rest).
             for scale in shape.bony ? scales() : [] {
                 let c = scale.center, r = scale.radius
-                ctx.setStrokeColor(CGColor(gray: 0, alpha: 0.1 * scale.strength))
+                let k = scale.strength * CGFloat(shape.relief / 9)
+                ctx.setStrokeColor(CGColor(gray: 0, alpha: 0.1 * k))
                 ctx.setLineWidth(r * 0.16)
                 ctx.addArc(center: c, radius: r * 0.92, startAngle: .pi * 0.6, endAngle: .pi * 1.4, clockwise: false)
                 ctx.strokePath()
-                ctx.setFillColor(CGColor(gray: 1, alpha: 0.035 * scale.strength))
+                ctx.setFillColor(CGColor(gray: 1, alpha: 0.035 * k))
                 ctx.fillEllipse(in: CGRect(x: c.x - r * 0.6, y: c.y - r * 0.35, width: r * 0.8, height: r * 0.7))
             }
 
