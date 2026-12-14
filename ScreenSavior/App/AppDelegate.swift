@@ -241,7 +241,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         for session in ready { session.window.orderFrontRegardless() }
         main.window.makeKeyAndOrderFront(nil)
         main.window.makeFirstResponder(main.view)
-        NSCursor.hide()
+        CursorHider.hide()
         startKeyWatch()
     }
 
@@ -377,7 +377,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// down for good.
     private func releaseControlImmediately() {
         guard !sessions.isEmpty else { return }
-        NSCursor.unhide()
+        CursorHider.show()
         for session in sessions {
             session.window.ignoresMouseEvents = true
             session.window.isOpaque = false
@@ -394,7 +394,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard !windows.isEmpty, !isDismissing else { return }
         isDismissing = true
 
-        NSCursor.unhide()
+        CursorHider.show()
 
         NSAnimationContext.runAnimationGroup({ context in
             context.duration = 0.5
@@ -409,4 +409,58 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             self?.idleMonitor.resetIdleTracking()
         })
     }
+}
+
+/// Hides the cursor while a screensaver runs, even if Screen Savior can't
+/// become the active app. `NSCursor.hide()` only works for the active app,
+/// and macOS sometimes refuses to activate a menu bar app that starts a
+/// screensaver from the background, which left the cursor showing. The
+/// window server's "SetsCursorInBackground" connection property lets the
+/// hide work either way; if it ever goes away, this falls back to the
+/// ordinary hide, which still works whenever activation succeeds.
+///
+/// macOS also shows the cursor again whenever another app comes to the
+/// front, which a notification or another app can do mid-screensaver, so
+/// each switch hides it again.
+enum CursorHider {
+    private static var hidden = false
+    private static var appSwitchObserver: NSObjectProtocol?
+
+    static func hide() {
+        guard !hidden else { return }
+        hidden = true
+        allowHidingInBackground()
+        CGDisplayHideCursor(CGMainDisplayID())
+        appSwitchObserver = NSWorkspace.shared.notificationCenter.addObserver(
+            forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main
+        ) { _ in
+            // Show then hide, so the hide count stays at one.
+            CGDisplayShowCursor(CGMainDisplayID())
+            CGDisplayHideCursor(CGMainDisplayID())
+        }
+    }
+
+    static func show() {
+        guard hidden else { return }
+        hidden = false
+        if let appSwitchObserver { NSWorkspace.shared.notificationCenter.removeObserver(appSwitchObserver) }
+        appSwitchObserver = nil
+        CGDisplayShowCursor(CGMainDisplayID())
+    }
+
+    private static let allowHidingInBackground: () -> Void = {
+        typealias DefaultConnection = @convention(c) () -> Int32
+        typealias SetConnectionProperty = @convention(c) (Int32, Int32, CFString, CFTypeRef) -> Int32
+        let handle = UnsafeMutableRawPointer(bitPattern: -2) // RTLD_DEFAULT
+        guard let connectionSymbol = dlsym(handle, "_CGSDefaultConnection"),
+              let setSymbol = dlsym(handle, "CGSSetConnectionProperty") else { return {} }
+        let connection = unsafeBitCast(connectionSymbol, to: DefaultConnection.self)()
+        let setProperty = unsafeBitCast(setSymbol, to: SetConnectionProperty.self)
+        var done = false
+        return {
+            guard !done else { return }
+            done = true
+            _ = setProperty(connection, connection, "SetsCursorInBackground" as CFString, kCFBooleanTrue)
+        }
+    }()
 }
