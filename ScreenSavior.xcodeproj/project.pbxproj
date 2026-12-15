@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A7E5C0D1F2B3A4C5D6E7F802 /* JetSetterScreensaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7E5C0D1F2B3A4C5D6E7F801 /* JetSetterScreensaver.swift */; };
 		038B4BBFA77CC18C8E07FCEE /* WaterRefractionKernel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56976125925E646E0B6A64F4 /* WaterRefractionKernel.swift */; };
 		04E4C74A0F7AFFD9C65B1478 /* LotsaWaterScreensaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BFCF54F3D1DD19F4489F21D /* LotsaWaterScreensaver.swift */; };
 		060BE61858A4B1E25FF19BC3 /* IdleMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A506704F4BF72B3BFBBF94D /* IdleMonitor.swift */; };
@@ -186,6 +187,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		A7E5C0D1F2B3A4C5D6E7F801 /* JetSetterScreensaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JetSetterScreensaver.swift; sourceTree = "<group>"; };
 		02778F2FA47836DC03210499 /* PhotoTowerOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoTowerOverlayView.swift; sourceTree = "<group>"; };
 		02A99E6F2C3BB7E7AC3FE414 /* LatticeConfigureSheetController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LatticeConfigureSheetController.swift; sourceTree = "<group>"; };
 		037B6E34ED2CA0E94108237C /* BouncingWindowsOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BouncingWindowsOverlayView.swift; sourceTree = "<group>"; };
@@ -381,6 +383,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		A7E5C0D1F2B3A4C5D6E7F803 /* JetSetter */ = {
+			isa = PBXGroup;
+			children = (
+				A7E5C0D1F2B3A4C5D6E7F801 /* JetSetterScreensaver.swift */,
+			);
+			path = JetSetter;
+			sourceTree = "<group>";
+		};
 		01E1AE6D3DC5F94AA5FF19D0 /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -464,6 +474,7 @@
 				AACB3C8BDED1F58649FEDC2E /* FenetresVolantes */,
 				82AE8BEC6E2FBB81EA8449AA /* BouncingWindows */,
 				3ECEFAE3C0C30A2A41A8CFE5 /* Hills */,
+				A7E5C0D1F2B3A4C5D6E7F803 /* JetSetter */,
 				5B257E5C22C00FC902E2DA9E /* Lattice */,
 				4C8455EB5BA52AC7EF410550 /* LotsaGlass */,
 				451DB345CE812FB448E3E5D6 /* LotsaSnow */,
@@ -1010,6 +1021,7 @@
 				3BF76EFF348E1A0499A69FA5 /* HillsRenderer.swift in Sources */,
 				2BF45A56DC4E569FA1938CE3 /* HillsOverlayView.swift in Sources */,
 				6A45767238D42C09D2F0E2D0 /* HillsScreensaver.swift in Sources */,
+				A7E5C0D1F2B3A4C5D6E7F802 /* JetSetterScreensaver.swift in Sources */,
 				EB9B86016D40171AB81DC8EF /* HillsConfigureSheetController.swift in Sources */,
 				7C281C75B4463612C3BD72DF /* LatticeSettings.swift in Sources */,
 				F4188588EEBFBACF0D8A2854 /* LatticeMath.swift in Sources */,

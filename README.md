@@ -25,6 +25,11 @@ Screensavers included (listed alphabetically in the menu):
   leaves, emojis or your own pictures, flying toward you (or away) through
   the dark.
 - **Hills** — a flight over rolling, fogged, grass-textured hills.
+- **Jet Setter** — your flights from the Jet Setter app, flown again one route
+  at a time on a globe, with a few photos from each trip. Listed once Jet Setter
+  has installed its screen saver (Jet Setter › Settings › Screen Saver). Options…
+  picks a globe or a flat map, day or night, and whether to show photos; these are
+  the screen saver's own options, the same ones System Settings › Screen Saver shows.
 - **Lattice** — a flight through an endless grid of shiny torus clusters.
 - **Lotsa Glass** — a tumbling, morphing blob of refractive glass.
 - **Lotsa Snow** — every snowflake is grown by a crystal-growth simulation
@@ -77,16 +82,17 @@ ask for **Screen Recording** permission, and the photo ones ask for access to **
     <td align="center" width="33%"><img src="docs/screenshots/hills.jpg" alt="Hills"><br><sub><b>Hills</b></sub></td>
   </tr>
   <tr>
+    <td align="center" width="33%"><img src="docs/screenshots/jet-setter.jpg" alt="Jet Setter"><br><sub><b>Jet Setter</b></sub></td>
     <td align="center" width="33%"><img src="docs/screenshots/lattice.jpg" alt="Lattice"><br><sub><b>Lattice</b></sub></td>
     <td align="center" width="33%"><img src="docs/screenshots/lotsa-glass.jpg" alt="Lotsa Glass"><br><sub><b>Lotsa Glass</b></sub></td>
-    <td align="center" width="33%"><img src="docs/screenshots/lotsa-snow.jpg" alt="Lotsa Snow"><br><sub><b>Lotsa Snow</b></sub></td>
   </tr>
   <tr>
+    <td align="center" width="33%"><img src="docs/screenshots/lotsa-snow.jpg" alt="Lotsa Snow"><br><sub><b>Lotsa Snow</b></sub></td>
     <td align="center" width="33%"><img src="docs/screenshots/lotsa-water.jpg" alt="Lotsa Water"><br><sub><b>Lotsa Water</b></sub></td>
     <td align="center" width="33%"><img src="docs/screenshots/photo-mosaic.jpg" alt="Photo Mosaic"><br><sub><b>Photo Mosaic</b></sub></td>
-    <td align="center" width="33%"><img src="docs/screenshots/pipes.jpg" alt="Pipes"><br><sub><b>Pipes</b></sub></td>
   </tr>
   <tr>
+    <td align="center" width="33%"><img src="docs/screenshots/pipes.jpg" alt="Pipes"><br><sub><b>Pipes</b></sub></td>
     <td align="center" width="33%"><img src="docs/screenshots/plasma-tunnel.jpg" alt="Plasma Tunnel"><br><sub><b>Plasma Tunnel</b></sub></td>
     <td align="center" width="33%"><img src="docs/screenshots/water-tank.jpg" alt="Water Tank"><br><sub><b>Water Tank</b></sub></td>
   </tr>

@@ -20,6 +20,7 @@ enum ScreensaverKind: String, CaseIterable {
     case waterTank
     case flyingObjects
     case maze
+    case jetSetter
 
     var displayName: String {
         switch self {
@@ -40,6 +41,7 @@ enum ScreensaverKind: String, CaseIterable {
         case .waterTank: return "Water Tank"
         case .flyingObjects: return "Flying Objects"
         case .maze: return "Maze"
+        case .jetSetter: return "Jet Setter"
         }
     }
 
@@ -64,12 +66,14 @@ enum ScreensaverKind: String, CaseIterable {
         case .waterTank: return "spigot"
         case .flyingObjects: return "sparkles"
         case .maze: return "square.grid.3x3.middle.filled"
+        case .jetSetter: return "airplane.circle"
         }
     }
 
     /// Hidden for now: left out of the menu and the random pick, and never
     /// used even if it was the saved choice. The module itself stays.
-    var isHidden: Bool { self == .photoTower }
+    /// Jet Setter is listed once the Jet Setter app has installed its screen saver.
+    var isHidden: Bool { self == .photoTower || (self == .jetSetter && !JetSetterScreensaver.isInstalled) }
 
     /// The screensavers offered in the menu and picked from at random.
     static var visibleCases: [ScreensaverKind] { allCases.filter { !$0.isHidden } }
@@ -176,7 +180,8 @@ enum ScreensaverRegistry {
         .christmasLights: ChristmasLightsScreensaver(),
         .waterTank: WaterTankScreensaver(),
         .flyingObjects: FlyingObjectsScreensaver(),
-        .maze: MazeScreensaver()
+        .maze: MazeScreensaver(),
+        .jetSetter: JetSetterScreensaver()
     ]
 
     static func module(for kind: ScreensaverKind) -> Screensaver {

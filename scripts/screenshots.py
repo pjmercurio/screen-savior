@@ -31,6 +31,7 @@ KINDS = [
     ("fenetresVolantes", "Fenêtres Volantes", "fenetres-volantes", 10, []),
     ("flyingObjects", "Flying Objects", "flying-objects", 6, []),
     ("hills", "Hills", "hills", 8, []),
+    ("jetSetter", "Jet Setter", "jet-setter", 15, []),
     ("lattice", "Lattice", "lattice", 6, []),
     ("lotsaGlass", "Lotsa Glass", "lotsa-glass", 8, []),
     ("lotsaSnow", "Lotsa Snow", "lotsa-snow", 20, ["-lotsaSnow.useDesktop", "NO"]),
